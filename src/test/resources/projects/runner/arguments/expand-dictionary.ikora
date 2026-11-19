@@ -1,0 +1,7 @@
+*** Test Cases ***
+Test 1
+    Log    &{Variables}
+    
+*** Variables ***
+&{Variables}    ${Key}=INFO    message=Test 1
+${Key}    level
