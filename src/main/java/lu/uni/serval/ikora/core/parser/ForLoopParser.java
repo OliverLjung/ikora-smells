@@ -20,18 +20,13 @@ import lu.uni.serval.ikora.core.exception.MalformedVariableException;
 import lu.uni.serval.ikora.core.error.ErrorManager;
 import lu.uni.serval.ikora.core.error.ErrorMessages;
 import lu.uni.serval.ikora.core.model.*;
-import lu.uni.serval.ikora.core.utils.StringUtils;
 
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
-import java.util.Optional;
-import java.util.regex.Pattern;
 
 public class ForLoopParser {
-    private static final Pattern inPattern = Pattern.compile("^IN(\\s?)");
-
     private ForLoopParser() {}
 
     public static ForLoop parse(int indent, LineReader reader, Token forToken, Iterator<Token> tokenIterator, ErrorManager errors) throws IOException {
@@ -99,43 +94,26 @@ public class ForLoopParser {
     }
 
     private static Interval extractInterval(LineReader reader, Iterator<Token> tokenIterator, ErrorManager errors) {
-        if(!tokenIterator.hasNext()){
-            errors.registerInternalError(
-                    reader.getSource(),
-                    ErrorMessages.FOR_LOOP_SHOULD_HAVE_RANGE,
-                    Range.fromLine(reader.getCurrent())
-            );
-
-            return new Interval(Token.empty(), null);
+        if(!tokenIterator.hasNext()) {
+            errors.registerSyntaxError(reader.getSource(), "FOR loop requires an iteration mode and values", Range.fromLine(reader.getCurrent()));
+            return new Interval(Token.empty(), new Literal(Token.empty()));
         }
-
-        Token current = tokenIterator.next();
-        Token inToken;
-
-        if(StringUtils.matchesIgnoreCase(current, "IN")){
-            inToken = current;
-            if(tokenIterator.hasNext()) current = tokenIterator.next();
+        Token mode = tokenIterator.next();
+        String name = mode.getText().replaceAll("(?U)\\s+", " ").toUpperCase(java.util.Locale.ROOT);
+        if(!java.util.Arrays.asList("IN", "IN RANGE", "IN ENUMERATE", "IN ZIP").contains(name))
+            errors.registerSyntaxError(reader.getSource(), "Invalid FOR iteration mode", Range.fromToken(mode));
+        NodeList<SourceNode> values = new NodeList<>();
+        while(tokenIterator.hasNext()) {
+            Token token = tokenIterator.next();
+            if(token.isComment()) continue;
+            values.add(VariableParser.parse(token).map(SourceNode.class::cast).orElseGet(() -> new Literal(token)));
         }
-        else if(StringUtils.matchesIgnoreCase(current, "^IN(\\s?)(.+)")){
-            inToken = current.extract(inPattern);
-            current = current.trim(inPattern);
-        }
-        else {
-            inToken = Token.empty();
-            if(tokenIterator.hasNext()) current = tokenIterator.next();
-        }
-
-        SourceNode range;
-        Optional<Variable> variable = VariableParser.parse(current);
-
-        if(variable.isPresent()){
-            range = variable.get();
-        }
-        else {
-            range = KeywordCallParser.parse(reader, current, tokenIterator, false, errors);
-        }
-
-        return new Interval(inToken, range);
+        if(values.isEmpty())
+            errors.registerSyntaxError(reader.getSource(), "FOR loop requires iteration values", Range.fromToken(mode));
+        // Loop header cells are data, never keyword calls. Retain every value
+        // and its position so dependency and literal visitors see the header.
+        SourceNode interval = values.size() == 1 ? values.get(0) : values;
+        return new Interval(mode, interval);
     }
 
     private static class Interval {

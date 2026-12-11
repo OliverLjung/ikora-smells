@@ -21,11 +21,16 @@ import lu.uni.serval.ikora.core.analytics.visitor.VisitorMemory;
 import lu.uni.serval.ikora.core.types.BaseTypeList;
 
 import java.util.Optional;
+import java.util.Map;
 
 public class TestCase extends KeywordDefinition {
     private TestProcessing setup = null;
     private TestProcessing tearDown = null;
     private TestProcessing template = null;
+    private Map<String, Object> precedingGlobals = Map.of();
+
+    public Map<String, Object> getPrecedingGlobals() { return precedingGlobals; }
+    public void setPrecedingGlobals(Map<String, Object> values) { precedingGlobals = Map.copyOf(values); }
 
     public TestCase(Token name) {
         super(name);

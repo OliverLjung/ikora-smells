@@ -1,0 +1,2286 @@
+{
+  "ikoraProvenance": {
+    "url": "https://devopsspiral.com/KubeLibrary/",
+    "version": "0.8.9",
+    "html_sha256": "6880685d823bbb80fd7b3a9c496aa9444fbd01e145ac9f4e268e09611210efd9",
+    "contents": "Libdoc keyword names and argument specifications only; no Python code or cluster access; keyword semantic types are unknown unless supplied by an Ikora catalog."
+  },
+  "name": "KubeLibrary",
+  "version": "0.8.9",
+  "specversion": 3,
+  "type": "LIBRARY",
+  "keywords": [
+    {
+      "name": "Assert Container Has Env Vars",
+      "args": [
+        {
+          "name": "container",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "container"
+        },
+        {
+          "name": "env_vars_json",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "env_vars_json"
+        }
+      ]
+    },
+    {
+      "name": "Assert Pod Has Annotations",
+      "args": [
+        {
+          "name": "pod",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "pod"
+        },
+        {
+          "name": "annotations_json",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "annotations_json"
+        }
+      ]
+    },
+    {
+      "name": "Assert Pod Has Labels",
+      "args": [
+        {
+          "name": "pod",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "pod"
+        },
+        {
+          "name": "labels_json",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "labels_json"
+        }
+      ]
+    },
+    {
+      "name": "Create",
+      "args": [
+        {
+          "name": "api_version",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "api_version"
+        },
+        {
+          "name": "kind",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "kind"
+        },
+        {
+          "name": "kwargs",
+          "type": null,
+          "defaultValue": null,
+          "kind": "VAR_NAMED",
+          "required": false,
+          "repr": "**kwargs"
+        }
+      ]
+    },
+    {
+      "name": "Create Cron Job In Namespace",
+      "args": [
+        {
+          "name": "namespace",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "namespace"
+        },
+        {
+          "name": "body",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "body"
+        }
+      ]
+    },
+    {
+      "name": "Create Namespaced Cron Job",
+      "args": [
+        {
+          "name": "namespace",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "namespace"
+        },
+        {
+          "name": "body",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "body"
+        }
+      ]
+    },
+    {
+      "name": "Create Namespaced Service Account",
+      "args": [
+        {
+          "name": "namespace",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "namespace"
+        },
+        {
+          "name": "body",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "body"
+        }
+      ]
+    },
+    {
+      "name": "Create Service Account In Namespace",
+      "args": [
+        {
+          "name": "namespace",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "namespace"
+        },
+        {
+          "name": "body",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "body"
+        }
+      ]
+    },
+    {
+      "name": "Delete",
+      "args": [
+        {
+          "name": "api_version",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "api_version"
+        },
+        {
+          "name": "kind",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "kind"
+        },
+        {
+          "name": "kwargs",
+          "type": null,
+          "defaultValue": null,
+          "kind": "VAR_NAMED",
+          "required": false,
+          "repr": "**kwargs"
+        }
+      ]
+    },
+    {
+      "name": "Delete Cron Job In Namespace",
+      "args": [
+        {
+          "name": "name",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "name"
+        },
+        {
+          "name": "namespace",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "namespace"
+        }
+      ]
+    },
+    {
+      "name": "Delete Namespaced Cron Job",
+      "args": [
+        {
+          "name": "name",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "name"
+        },
+        {
+          "name": "namespace",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "namespace"
+        }
+      ]
+    },
+    {
+      "name": "Delete Namespaced Service Account",
+      "args": [
+        {
+          "name": "name",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "name"
+        },
+        {
+          "name": "namespace",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "namespace"
+        }
+      ]
+    },
+    {
+      "name": "Delete Service Account In Namespace",
+      "args": [
+        {
+          "name": "name",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "name"
+        },
+        {
+          "name": "namespace",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "namespace"
+        }
+      ]
+    },
+    {
+      "name": "Evaluate Callable From K8s Client",
+      "args": [
+        {
+          "name": "attr_name",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "attr_name"
+        },
+        {
+          "name": "args",
+          "type": null,
+          "defaultValue": null,
+          "kind": "VAR_POSITIONAL",
+          "required": false,
+          "repr": "*args"
+        },
+        {
+          "name": "kwargs",
+          "type": null,
+          "defaultValue": null,
+          "kind": "VAR_NAMED",
+          "required": false,
+          "repr": "**kwargs"
+        }
+      ]
+    },
+    {
+      "name": "Filter By Key",
+      "args": [
+        {
+          "name": "objects",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "objects"
+        },
+        {
+          "name": "key",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "key"
+        },
+        {
+          "name": "match",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "match"
+        }
+      ]
+    },
+    {
+      "name": "Filter Configmap Names",
+      "args": [
+        {
+          "name": "configmaps",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "configmaps"
+        }
+      ]
+    },
+    {
+      "name": "Filter Containers Images",
+      "args": [
+        {
+          "name": "containers",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "containers"
+        }
+      ]
+    },
+    {
+      "name": "Filter Containers Resources",
+      "args": [
+        {
+          "name": "containers",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "containers"
+        }
+      ]
+    },
+    {
+      "name": "Filter Deployments Names",
+      "args": [
+        {
+          "name": "deployments",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "deployments"
+        }
+      ]
+    },
+    {
+      "name": "Filter Endpoints Names",
+      "args": [
+        {
+          "name": "endpoints",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "endpoints"
+        }
+      ]
+    },
+    {
+      "name": "Filter Names",
+      "args": [
+        {
+          "name": "objects",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "objects"
+        }
+      ]
+    },
+    {
+      "name": "Filter Pods Containers By Name",
+      "args": [
+        {
+          "name": "pods",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "pods"
+        },
+        {
+          "name": "name_pattern",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "name_pattern"
+        }
+      ]
+    },
+    {
+      "name": "Filter Pods Containers Statuses By Name",
+      "args": [
+        {
+          "name": "pods",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "pods"
+        },
+        {
+          "name": "name_pattern",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "name_pattern"
+        }
+      ]
+    },
+    {
+      "name": "Filter Pods Names",
+      "args": [
+        {
+          "name": "pods",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "pods"
+        }
+      ]
+    },
+    {
+      "name": "Filter Replicasets Names",
+      "args": [
+        {
+          "name": "replicasets",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "replicasets"
+        }
+      ]
+    },
+    {
+      "name": "Filter Service Accounts Names",
+      "args": [
+        {
+          "name": "service_accounts",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "service_accounts"
+        }
+      ]
+    },
+    {
+      "name": "Generate Alphanumeric Str",
+      "args": [
+        {
+          "name": "size",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "size"
+        }
+      ]
+    },
+    {
+      "name": "Get",
+      "args": [
+        {
+          "name": "api_version",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "api_version"
+        },
+        {
+          "name": "kind",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "kind"
+        },
+        {
+          "name": "kwargs",
+          "type": null,
+          "defaultValue": null,
+          "kind": "VAR_NAMED",
+          "required": false,
+          "repr": "**kwargs"
+        }
+      ]
+    },
+    {
+      "name": "Get Cluster Custom Object",
+      "args": [
+        {
+          "name": "group",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "group"
+        },
+        {
+          "name": "version",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "version"
+        },
+        {
+          "name": "plural",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "plural"
+        },
+        {
+          "name": "name",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "name"
+        }
+      ]
+    },
+    {
+      "name": "Get Cluster Role Bindings",
+      "args": []
+    },
+    {
+      "name": "Get Cluster Roles",
+      "args": []
+    },
+    {
+      "name": "Get Configmaps In Namespace",
+      "args": [
+        {
+          "name": "name_pattern",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "name_pattern"
+        },
+        {
+          "name": "namespace",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "namespace"
+        },
+        {
+          "name": "label_selector",
+          "type": null,
+          "defaultValue": "",
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": false,
+          "repr": "label_selector="
+        }
+      ]
+    },
+    {
+      "name": "Get Cron Job Details In Namespace",
+      "args": [
+        {
+          "name": "name",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "name"
+        },
+        {
+          "name": "namespace",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "namespace"
+        }
+      ]
+    },
+    {
+      "name": "Get Cron Jobs In Namespace",
+      "args": [
+        {
+          "name": "namespace",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "namespace"
+        },
+        {
+          "name": "label_selector",
+          "type": null,
+          "defaultValue": "",
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": false,
+          "repr": "label_selector="
+        }
+      ]
+    },
+    {
+      "name": "Get Custom Object In Namespace",
+      "args": [
+        {
+          "name": "group",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "group"
+        },
+        {
+          "name": "version",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "version"
+        },
+        {
+          "name": "namespace",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "namespace"
+        },
+        {
+          "name": "plural",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "plural"
+        },
+        {
+          "name": "name",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "name"
+        }
+      ]
+    },
+    {
+      "name": "Get Daemonset Details In Namespace",
+      "args": [
+        {
+          "name": "name",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "name"
+        },
+        {
+          "name": "namespace",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "namespace"
+        }
+      ]
+    },
+    {
+      "name": "Get Daemonsets In Namespace",
+      "args": [
+        {
+          "name": "namespace",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "namespace"
+        },
+        {
+          "name": "label_selector",
+          "type": null,
+          "defaultValue": "",
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": false,
+          "repr": "label_selector="
+        }
+      ]
+    },
+    {
+      "name": "Get Deployments In Namespace",
+      "args": [
+        {
+          "name": "name_pattern",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "name_pattern"
+        },
+        {
+          "name": "namespace",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "namespace"
+        },
+        {
+          "name": "label_selector",
+          "type": null,
+          "defaultValue": "",
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": false,
+          "repr": "label_selector="
+        }
+      ]
+    },
+    {
+      "name": "Get Dynamic Resource",
+      "args": [
+        {
+          "name": "api_version",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "api_version"
+        },
+        {
+          "name": "kind",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "kind"
+        }
+      ]
+    },
+    {
+      "name": "Get Endpoints In Namespace",
+      "args": [
+        {
+          "name": "name",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "name"
+        },
+        {
+          "name": "namespace",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "namespace"
+        }
+      ]
+    },
+    {
+      "name": "Get Healthcheck",
+      "args": [
+        {
+          "name": "endpoint",
+          "type": null,
+          "defaultValue": "/readyz",
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": false,
+          "repr": "endpoint=/readyz"
+        },
+        {
+          "name": "verbose",
+          "type": null,
+          "defaultValue": "False",
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": false,
+          "repr": "verbose=False"
+        }
+      ]
+    },
+    {
+      "name": "Get Healthy Nodes Count",
+      "args": [
+        {
+          "name": "label_selector",
+          "type": null,
+          "defaultValue": "",
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": false,
+          "repr": "label_selector="
+        }
+      ]
+    },
+    {
+      "name": "Get Hpa Details In Namespace",
+      "args": [
+        {
+          "name": "name",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "name"
+        },
+        {
+          "name": "namespace",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "namespace"
+        }
+      ]
+    },
+    {
+      "name": "Get Hpas In Namespace",
+      "args": [
+        {
+          "name": "namespace",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "namespace"
+        },
+        {
+          "name": "label_selector",
+          "type": null,
+          "defaultValue": "",
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": false,
+          "repr": "label_selector="
+        }
+      ]
+    },
+    {
+      "name": "Get Ingress Details In Namespace",
+      "args": [
+        {
+          "name": "name",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "name"
+        },
+        {
+          "name": "namespace",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "namespace"
+        }
+      ]
+    },
+    {
+      "name": "Get Ingresses In Namespace",
+      "args": [
+        {
+          "name": "namespace",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "namespace"
+        },
+        {
+          "name": "label_selector",
+          "type": null,
+          "defaultValue": "",
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": false,
+          "repr": "label_selector="
+        }
+      ]
+    },
+    {
+      "name": "Get Jobs In Namespace",
+      "args": [
+        {
+          "name": "name_pattern",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "name_pattern"
+        },
+        {
+          "name": "namespace",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "namespace"
+        },
+        {
+          "name": "label_selector",
+          "type": null,
+          "defaultValue": "",
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": false,
+          "repr": "label_selector="
+        }
+      ]
+    },
+    {
+      "name": "Get Kubelet Version",
+      "args": [
+        {
+          "name": "label_selector",
+          "type": null,
+          "defaultValue": "",
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": false,
+          "repr": "label_selector="
+        }
+      ]
+    },
+    {
+      "name": "Get Namespaced Custom Object",
+      "args": [
+        {
+          "name": "group",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "group"
+        },
+        {
+          "name": "version",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "version"
+        },
+        {
+          "name": "namespace",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "namespace"
+        },
+        {
+          "name": "plural",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "plural"
+        },
+        {
+          "name": "name",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "name"
+        }
+      ]
+    },
+    {
+      "name": "Get Namespaced Pod Exec",
+      "args": [
+        {
+          "name": "name",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "name"
+        },
+        {
+          "name": "namespace",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "namespace"
+        },
+        {
+          "name": "argv_cmd",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "argv_cmd"
+        },
+        {
+          "name": "container",
+          "type": null,
+          "defaultValue": "None",
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": false,
+          "repr": "container=None"
+        }
+      ]
+    },
+    {
+      "name": "Get Namespaces",
+      "args": [
+        {
+          "name": "label_selector",
+          "type": null,
+          "defaultValue": "",
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": false,
+          "repr": "label_selector="
+        }
+      ]
+    },
+    {
+      "name": "Get No Proxy",
+      "args": []
+    },
+    {
+      "name": "Get Pod Logs",
+      "args": [
+        {
+          "name": "name",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "name"
+        },
+        {
+          "name": "namespace",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "namespace"
+        },
+        {
+          "name": "container",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "container"
+        }
+      ]
+    },
+    {
+      "name": "Get Pod Names In Namespace",
+      "args": [
+        {
+          "name": "name_pattern",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "name_pattern"
+        },
+        {
+          "name": "namespace",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "namespace"
+        },
+        {
+          "name": "label_selector",
+          "type": null,
+          "defaultValue": "",
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": false,
+          "repr": "label_selector="
+        }
+      ]
+    },
+    {
+      "name": "Get Pod Status In Namespace",
+      "args": [
+        {
+          "name": "name",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "name"
+        },
+        {
+          "name": "namespace",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "namespace"
+        }
+      ]
+    },
+    {
+      "name": "Get Pods In Namespace",
+      "args": [
+        {
+          "name": "name_pattern",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "name_pattern"
+        },
+        {
+          "name": "namespace",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "namespace"
+        },
+        {
+          "name": "label_selector",
+          "type": null,
+          "defaultValue": "",
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": false,
+          "repr": "label_selector="
+        }
+      ]
+    },
+    {
+      "name": "Get Proxy",
+      "args": []
+    },
+    {
+      "name": "Get Pvc Capacity",
+      "args": [
+        {
+          "name": "name",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "name"
+        },
+        {
+          "name": "namespace",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "namespace"
+        }
+      ]
+    },
+    {
+      "name": "Get Pvc In Namespace",
+      "args": [
+        {
+          "name": "namespace",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "namespace"
+        },
+        {
+          "name": "label_selector",
+          "type": null,
+          "defaultValue": "",
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": false,
+          "repr": "label_selector="
+        }
+      ]
+    },
+    {
+      "name": "Get Replicasets In Namespace",
+      "args": [
+        {
+          "name": "name_pattern",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "name_pattern"
+        },
+        {
+          "name": "namespace",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "namespace"
+        },
+        {
+          "name": "label_selector",
+          "type": null,
+          "defaultValue": "",
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": false,
+          "repr": "label_selector="
+        }
+      ]
+    },
+    {
+      "name": "Get Role Bindings In Namespace",
+      "args": [
+        {
+          "name": "namespace",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "namespace"
+        }
+      ]
+    },
+    {
+      "name": "Get Roles In Namespace",
+      "args": [
+        {
+          "name": "namespace",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "namespace"
+        }
+      ]
+    },
+    {
+      "name": "Get Secrets In Namespace",
+      "args": [
+        {
+          "name": "name_pattern",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "name_pattern"
+        },
+        {
+          "name": "namespace",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "namespace"
+        },
+        {
+          "name": "label_selector",
+          "type": null,
+          "defaultValue": "",
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": false,
+          "repr": "label_selector="
+        }
+      ]
+    },
+    {
+      "name": "Get Service Accounts In Namespace",
+      "args": [
+        {
+          "name": "name_pattern",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "name_pattern"
+        },
+        {
+          "name": "namespace",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "namespace"
+        },
+        {
+          "name": "label_selector",
+          "type": null,
+          "defaultValue": "",
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": false,
+          "repr": "label_selector="
+        }
+      ]
+    },
+    {
+      "name": "Get Service Details In Namespace",
+      "args": [
+        {
+          "name": "name",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "name"
+        },
+        {
+          "name": "namespace",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "namespace"
+        }
+      ]
+    },
+    {
+      "name": "Get Services In Namespace",
+      "args": [
+        {
+          "name": "namespace",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "namespace"
+        },
+        {
+          "name": "label_selector",
+          "type": null,
+          "defaultValue": "",
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": false,
+          "repr": "label_selector="
+        }
+      ]
+    },
+    {
+      "name": "K8s Api Ping",
+      "args": []
+    },
+    {
+      "name": "K8s Version",
+      "args": []
+    },
+    {
+      "name": "List Cluster Custom Object",
+      "args": [
+        {
+          "name": "group",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "group"
+        },
+        {
+          "name": "version",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "version"
+        },
+        {
+          "name": "plural",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "plural"
+        }
+      ]
+    },
+    {
+      "name": "List Cluster Custom Objects",
+      "args": [
+        {
+          "name": "group",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "group"
+        },
+        {
+          "name": "version",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "version"
+        },
+        {
+          "name": "plural",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "plural"
+        }
+      ]
+    },
+    {
+      "name": "List Cluster Role",
+      "args": []
+    },
+    {
+      "name": "List Cluster Role Binding",
+      "args": []
+    },
+    {
+      "name": "List Namespace",
+      "args": [
+        {
+          "name": "label_selector",
+          "type": null,
+          "defaultValue": "",
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": false,
+          "repr": "label_selector="
+        }
+      ]
+    },
+    {
+      "name": "List Namespaced Config Map By Pattern",
+      "args": [
+        {
+          "name": "name_pattern",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "name_pattern"
+        },
+        {
+          "name": "namespace",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "namespace"
+        },
+        {
+          "name": "label_selector",
+          "type": null,
+          "defaultValue": "",
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": false,
+          "repr": "label_selector="
+        }
+      ]
+    },
+    {
+      "name": "List Namespaced Cron Job",
+      "args": [
+        {
+          "name": "namespace",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "namespace"
+        },
+        {
+          "name": "label_selector",
+          "type": null,
+          "defaultValue": "",
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": false,
+          "repr": "label_selector="
+        }
+      ]
+    },
+    {
+      "name": "List Namespaced Custom Object",
+      "args": [
+        {
+          "name": "group",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "group"
+        },
+        {
+          "name": "version",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "version"
+        },
+        {
+          "name": "namespace",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "namespace"
+        },
+        {
+          "name": "plural",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "plural"
+        }
+      ]
+    },
+    {
+      "name": "List Namespaced Daemon Set",
+      "args": [
+        {
+          "name": "namespace",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "namespace"
+        },
+        {
+          "name": "label_selector",
+          "type": null,
+          "defaultValue": "",
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": false,
+          "repr": "label_selector="
+        }
+      ]
+    },
+    {
+      "name": "List Namespaced Deployment By Pattern",
+      "args": [
+        {
+          "name": "name_pattern",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "name_pattern"
+        },
+        {
+          "name": "namespace",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "namespace"
+        },
+        {
+          "name": "label_selector",
+          "type": null,
+          "defaultValue": "",
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": false,
+          "repr": "label_selector="
+        }
+      ]
+    },
+    {
+      "name": "List Namespaced Horizontal Pod Autoscaler",
+      "args": [
+        {
+          "name": "namespace",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "namespace"
+        },
+        {
+          "name": "label_selector",
+          "type": null,
+          "defaultValue": "",
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": false,
+          "repr": "label_selector="
+        }
+      ]
+    },
+    {
+      "name": "List Namespaced Ingress",
+      "args": [
+        {
+          "name": "namespace",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "namespace"
+        },
+        {
+          "name": "label_selector",
+          "type": null,
+          "defaultValue": "",
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": false,
+          "repr": "label_selector="
+        }
+      ]
+    },
+    {
+      "name": "List Namespaced Job By Pattern",
+      "args": [
+        {
+          "name": "name_pattern",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "name_pattern"
+        },
+        {
+          "name": "namespace",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "namespace"
+        },
+        {
+          "name": "label_selector",
+          "type": null,
+          "defaultValue": "",
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": false,
+          "repr": "label_selector="
+        }
+      ]
+    },
+    {
+      "name": "List Namespaced Persistent Volume Claim",
+      "args": [
+        {
+          "name": "namespace",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "namespace"
+        },
+        {
+          "name": "label_selector",
+          "type": null,
+          "defaultValue": "",
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": false,
+          "repr": "label_selector="
+        }
+      ]
+    },
+    {
+      "name": "List Namespaced Persistent Volume Claim By Pattern",
+      "args": [
+        {
+          "name": "name_pattern",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "name_pattern"
+        },
+        {
+          "name": "namespace",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "namespace"
+        },
+        {
+          "name": "label_selector",
+          "type": null,
+          "defaultValue": "",
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": false,
+          "repr": "label_selector="
+        }
+      ]
+    },
+    {
+      "name": "List Namespaced Pod By Pattern",
+      "args": [
+        {
+          "name": "name_pattern",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "name_pattern"
+        },
+        {
+          "name": "namespace",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "namespace"
+        },
+        {
+          "name": "label_selector",
+          "type": null,
+          "defaultValue": "",
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": false,
+          "repr": "label_selector="
+        }
+      ]
+    },
+    {
+      "name": "List Namespaced Replica Set By Pattern",
+      "args": [
+        {
+          "name": "name_pattern",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "name_pattern"
+        },
+        {
+          "name": "namespace",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "namespace"
+        },
+        {
+          "name": "label_selector",
+          "type": null,
+          "defaultValue": "",
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": false,
+          "repr": "label_selector="
+        }
+      ]
+    },
+    {
+      "name": "List Namespaced Role",
+      "args": [
+        {
+          "name": "namespace",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "namespace"
+        }
+      ]
+    },
+    {
+      "name": "List Namespaced Role Binding",
+      "args": [
+        {
+          "name": "namespace",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "namespace"
+        }
+      ]
+    },
+    {
+      "name": "List Namespaced Secret By Pattern",
+      "args": [
+        {
+          "name": "name_pattern",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "name_pattern"
+        },
+        {
+          "name": "namespace",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "namespace"
+        },
+        {
+          "name": "label_selector",
+          "type": null,
+          "defaultValue": "",
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": false,
+          "repr": "label_selector="
+        }
+      ]
+    },
+    {
+      "name": "List Namespaced Service",
+      "args": [
+        {
+          "name": "namespace",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "namespace"
+        },
+        {
+          "name": "label_selector",
+          "type": null,
+          "defaultValue": "",
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": false,
+          "repr": "label_selector="
+        }
+      ]
+    },
+    {
+      "name": "List Namespaced Service Account By Pattern",
+      "args": [
+        {
+          "name": "name_pattern",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "name_pattern"
+        },
+        {
+          "name": "namespace",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "namespace"
+        },
+        {
+          "name": "label_selector",
+          "type": null,
+          "defaultValue": "",
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": false,
+          "repr": "label_selector="
+        }
+      ]
+    },
+    {
+      "name": "List Namespaced Stateful Set",
+      "args": [
+        {
+          "name": "namespace",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "namespace"
+        },
+        {
+          "name": "label_selector",
+          "type": null,
+          "defaultValue": "",
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": false,
+          "repr": "label_selector="
+        }
+      ]
+    },
+    {
+      "name": "List Namespaced Stateful Set By Pattern",
+      "args": [
+        {
+          "name": "name_pattern",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "name_pattern"
+        },
+        {
+          "name": "namespace",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "namespace"
+        },
+        {
+          "name": "label_selector",
+          "type": null,
+          "defaultValue": "",
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": false,
+          "repr": "label_selector="
+        }
+      ]
+    },
+    {
+      "name": "Patch",
+      "args": [
+        {
+          "name": "api_version",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "api_version"
+        },
+        {
+          "name": "kind",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "kind"
+        },
+        {
+          "name": "kwargs",
+          "type": null,
+          "defaultValue": null,
+          "kind": "VAR_NAMED",
+          "required": false,
+          "repr": "**kwargs"
+        }
+      ]
+    },
+    {
+      "name": "Read Namespaced Cron Job",
+      "args": [
+        {
+          "name": "name",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "name"
+        },
+        {
+          "name": "namespace",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "namespace"
+        }
+      ]
+    },
+    {
+      "name": "Read Namespaced Daemon Set",
+      "args": [
+        {
+          "name": "name",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "name"
+        },
+        {
+          "name": "namespace",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "namespace"
+        }
+      ]
+    },
+    {
+      "name": "Read Namespaced Endpoints",
+      "args": [
+        {
+          "name": "name",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "name"
+        },
+        {
+          "name": "namespace",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "namespace"
+        }
+      ]
+    },
+    {
+      "name": "Read Namespaced Horizontal Pod Autoscaler",
+      "args": [
+        {
+          "name": "name",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "name"
+        },
+        {
+          "name": "namespace",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "namespace"
+        }
+      ]
+    },
+    {
+      "name": "Read Namespaced Ingress",
+      "args": [
+        {
+          "name": "name",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "name"
+        },
+        {
+          "name": "namespace",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "namespace"
+        }
+      ]
+    },
+    {
+      "name": "Read Namespaced Persistent Volume Claim",
+      "args": [
+        {
+          "name": "name",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "name"
+        },
+        {
+          "name": "namespace",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "namespace"
+        }
+      ]
+    },
+    {
+      "name": "Read Namespaced Pod Log",
+      "args": [
+        {
+          "name": "name",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "name"
+        },
+        {
+          "name": "namespace",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "namespace"
+        },
+        {
+          "name": "container",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "container"
+        },
+        {
+          "name": "since_seconds",
+          "type": null,
+          "defaultValue": "None",
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": false,
+          "repr": "since_seconds=None"
+        }
+      ]
+    },
+    {
+      "name": "Read Namespaced Pod Status",
+      "args": [
+        {
+          "name": "name",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "name"
+        },
+        {
+          "name": "namespace",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "namespace"
+        }
+      ]
+    },
+    {
+      "name": "Read Namespaced Service",
+      "args": [
+        {
+          "name": "name",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "name"
+        },
+        {
+          "name": "namespace",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "namespace"
+        }
+      ]
+    },
+    {
+      "name": "Reload Config",
+      "args": [
+        {
+          "name": "kube_config",
+          "type": null,
+          "defaultValue": "None",
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": false,
+          "repr": "kube_config=None"
+        },
+        {
+          "name": "context",
+          "type": null,
+          "defaultValue": "None",
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": false,
+          "repr": "context=None"
+        },
+        {
+          "name": "api_url",
+          "type": null,
+          "defaultValue": "None",
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": false,
+          "repr": "api_url=None"
+        },
+        {
+          "name": "bearer_token",
+          "type": null,
+          "defaultValue": "None",
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": false,
+          "repr": "bearer_token=None"
+        },
+        {
+          "name": "ca_cert",
+          "type": null,
+          "defaultValue": "None",
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": false,
+          "repr": "ca_cert=None"
+        },
+        {
+          "name": "incluster",
+          "type": null,
+          "defaultValue": "False",
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": false,
+          "repr": "incluster=False"
+        },
+        {
+          "name": "cert_validation",
+          "type": null,
+          "defaultValue": "True",
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": false,
+          "repr": "cert_validation=True"
+        }
+      ]
+    },
+    {
+      "name": "Replace",
+      "args": [
+        {
+          "name": "api_version",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "api_version"
+        },
+        {
+          "name": "kind",
+          "type": null,
+          "defaultValue": null,
+          "kind": "POSITIONAL_OR_NAMED",
+          "required": true,
+          "repr": "kind"
+        },
+        {
+          "name": "kwargs",
+          "type": null,
+          "defaultValue": null,
+          "kind": "VAR_NAMED",
+          "required": false,
+          "repr": "**kwargs"
+        }
+      ]
+    }
+  ]
+}

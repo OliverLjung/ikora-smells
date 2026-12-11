@@ -17,6 +17,7 @@
 package lu.uni.serval.ikora.core.analytics.visitor;
 
 import lu.uni.serval.ikora.core.model.Assignment;
+import lu.uni.serval.ikora.core.model.ControlBlock;
 import lu.uni.serval.ikora.core.model.ForLoop;
 import lu.uni.serval.ikora.core.model.KeywordCall;
 
@@ -48,4 +49,10 @@ public class StatementCounterVisitor extends TreeVisitor {
         ++statementCount;
         super.visit(forLoop, memory);
     }
+    @Override
+    public void visit(ControlBlock block, VisitorMemory memory) {
+        if(block.getKind() != ControlBlock.Kind.ELSE && block.getKind() != ControlBlock.Kind.ELSE_IF) ++statementCount;
+        super.visit(block, memory);
+    }
+
 }

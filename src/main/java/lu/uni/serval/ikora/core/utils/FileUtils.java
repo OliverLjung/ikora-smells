@@ -95,6 +95,15 @@ public class FileUtils {
             throw new IOException("Invalid resources provided for copy: " + resources);
         }
 
+        final URI resourceUri = baseUrl.toURI();
+        if ("file".equals(resourceUri.getScheme())) {
+            File source = Paths.get(resourceUri).toFile();
+            destination.mkdirs();
+            org.apache.commons.io.FileUtils.cleanDirectory(destination);
+            if (source.isDirectory()) org.apache.commons.io.FileUtils.copyDirectory(source, destination);
+            else org.apache.commons.io.FileUtils.copyFileToDirectory(source, destination);
+            return;
+        }
         final URI resourceBase = getParentFromSubPath(new File(baseUrl.getFile()), resources).toURI();
         final List<Path> pathList = walk(baseUrl.toURI(), resources);
 
@@ -158,8 +167,15 @@ public class FileUtils {
         final BufferedInputStream dataStream = new BufferedInputStream(new BOMInputStream(Files.newInputStream(f.toPath())));
         detector.setText(dataStream);
 
-        final CharsetMatch match = detector.detect();
-        return match.getReader();
+        CharsetMatch[] matches = detector.detectAll();
+        if(matches.length > 0 && matches[0].getConfidence() >= 80
+                && (matches[0].getName().startsWith("UTF-16") || matches[0].getName().startsWith("UTF-32")))
+            return matches[0].getReader();
+        // Short UTF-8 Robot files may be guessed as a single-byte encoding.
+        for(CharsetMatch match : matches)
+            if(match.getName().equals("UTF-8")) return match.getReader();
+        return matches.length == 0 ? new InputStreamReader(dataStream, java.nio.charset.StandardCharsets.UTF_8)
+                : matches[0].getReader();
     }
 
     private static List<Path> walk(URI uri, final String resources) throws IOException {

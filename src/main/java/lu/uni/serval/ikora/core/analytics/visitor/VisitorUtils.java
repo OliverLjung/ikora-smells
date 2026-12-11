@@ -98,7 +98,9 @@ public class VisitorUtils {
             }
 
             if(memory.isAcceptable(keyword.get())){
-                keyword.get().accept(visitor, memory.getUpdated(keyword.get()));
+                try(SuiteAnalysisContext context = SuiteAnalysisContext.forCall(call, keyword.get())) {
+                    keyword.get().accept(visitor, memory.getUpdated(keyword.get()));
+                }
             }
         }
     }

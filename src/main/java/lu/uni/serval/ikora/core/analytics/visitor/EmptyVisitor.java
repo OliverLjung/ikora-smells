@@ -41,6 +41,16 @@ public class EmptyVisitor implements NodeVisitor{
     }
 
     @Override
+    public void visit(ControlBlock block, VisitorMemory memory) {
+        for(Argument argument: block.getArgumentList()) {
+            VisitorUtils.accept(this, argument, memory.getUpdated(block));
+        }
+        for(Step step: block.getSteps()) {
+            VisitorUtils.accept(this, step, memory.getUpdated(block));
+        }
+    }
+
+    @Override
     public void visit(Step step, VisitorMemory memory) {
         //nothing to do in this node
     }

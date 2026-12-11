@@ -58,16 +58,6 @@ public class ParserUtils {
             );
         }
 
-        if(tokenIterator.hasNext()){
-            errors.registerSyntaxError(
-                    reader.getSource(),
-                    "Keyword definition cannot take arguments",
-                    Range.fromTokens(TokenUtils.accumulate(tokenIterator))
-            );
-
-            return Optional.empty();
-        }
-
         return Optional.ofNullable(keyword);
     }
 
@@ -101,7 +91,10 @@ public class ParserUtils {
             return Token.empty();
         }
 
-        return tokenIterator.next();
+        Token label = tokenIterator.next();
+        if(label.getText().startsWith("[") && label.getText().endsWith("]"))
+            return new Token(label.getText().replaceAll("(?U)\\s+", ""),label.getLine(),label.getStartOffset(),label.getEndOffset(),label.getType());
+        return label;
     }
 
     private static <K> void setEmbeddedVariables(K keyword, LineReader reader, Token token, ErrorManager errors){

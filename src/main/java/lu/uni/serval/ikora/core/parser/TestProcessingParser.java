@@ -28,21 +28,21 @@ public class TestProcessingParser {
     private TestProcessingParser() {}
 
     public static boolean is(Token label, Scope scope, TestProcessing.Phase phase){
-        String scopeString = switch (scope) {
-            case TEST -> "test ";
-            case SUITE -> "suite ";
-            default -> "";
-        };
+        String scopeString;
 
-        String phaseString = switch (phase) {
-            case SETUP -> "setup";
-            case TEARDOWN -> "teardown";
-            case TEMPLATE -> "template";
-            default -> "";
-        };
+        switch (scope){
+            case TEST: scopeString = "test "; break;
+            case SUITE: scopeString = "suite "; break;
+            default: scopeString = ""; break;
+        }
 
-        if(phaseString.isEmpty()){
-            return false;
+        String phaseString;
+
+        switch (phase){
+            case SETUP:  phaseString = "setup"; break;
+            case TEARDOWN: phaseString = "teardown"; break;
+            case TEMPLATE: phaseString = "template"; break;
+            default: return false;
         }
 
         String expression = scopeString + phaseString;
@@ -52,45 +52,18 @@ public class TestProcessingParser {
     }
 
     public static TestProcessing parse(TestProcessing.Phase phase, LineReader reader, Token label, Iterator<Token> tokenIterator, ErrorManager errors) {
-        KeywordCall call;
-
-        if(tokenIterator.hasNext()){
-            try {
-                final Step step = StepParser.parse(0, reader, tokenIterator.next(), tokenIterator, false, errors);
-
-                if(step instanceof KeywordCall keywordCall){
-                    call = keywordCall;
-                }
-                else {
-                    errors.registerSyntaxError(
-                            reader.getSource(),
-                            ErrorMessages.EXPECTED_KEYWORD_CALL,
-                            step.getRange()
-                    );
-
-                    call = null;
-                }
-
-            } catch (IOException e) {
-                errors.registerInternalError(
-                        reader.getSource(),
-                        ErrorMessages.FAILED_TO_PARSE_STEP,
-                        Range.fromToken(label)
-                );
-
-                call = null;
-            }
+        java.util.List<Token> arguments = new java.util.ArrayList<>();
+        tokenIterator.forEachRemaining(token -> {
+            if(!token.isContinuation() && !token.isComment() && !token.isDelimiter()) arguments.add(token);
+        });
+        if(arguments.isEmpty()) return new TestProcessing(phase, label, null);
+        Token first = arguments.remove(0);
+        if(phase == TestProcessing.Phase.TEMPLATE && !arguments.isEmpty()) {
+            errors.registerSyntaxError(reader.getSource(), "Template accepts only one keyword name", Range.fromToken(label));
+            return new TestProcessing(phase, label, null);
         }
-        else{
-            errors.registerSyntaxError(
-                    reader.getSource(),
-                    ErrorMessages.EXPECTED_KEYWORD_CALL,
-                    Range.fromToken(label)
-            );
-
-            call = null;
-        }
-
-        return new TestProcessing(phase, label, call);
+        if(arguments.isEmpty() && (first.getText().equalsIgnoreCase("NONE") || first.getText().equalsIgnoreCase("${NONE}")))
+            return new TestProcessing(phase, label, null);
+        return new TestProcessing(phase, label, KeywordCallParser.parse(reader, first, arguments.iterator(), false, errors));
     }
 }

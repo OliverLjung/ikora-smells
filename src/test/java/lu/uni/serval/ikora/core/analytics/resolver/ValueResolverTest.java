@@ -250,4 +250,35 @@ class ValueResolverTest {
 
         assertTrue(definition instanceof Assignment);
     }
+    @Test
+    void normalizesAsciiAndUnicodeNamesLikeTheResolverPattern() {
+        for(String name : java.util.List.of("Already Normalized", "$" + "{A_B}", "x_y z",
+                " x\tY\nZ\f", "\u0001 HELLO \u0002", "Ö: \u00a0Α_Σ", "😀a b", "")) {
+            String expected = java.util.regex.Pattern.compile("(?U)[\\s_]").matcher(name)
+                    .replaceAll("").toLowerCase(java.util.Locale.ROOT).trim();
+            org.junit.jupiter.api.Assertions.assertEquals(expected, ValueResolver.getGenericVariableName(name), name);
+        }
+    }
+
+    @Test
+    void variableSpansAgreeWithTheOriginalMatcher() {
+        var random = new java.util.Random(417);
+        String[] parts = {"$", "@", "&", "%", "{", "}", "a", " ", "\\", "\n", "\r", "\u0085", "\u2028", "\u2029"};
+        var pattern = java.util.regex.Pattern.compile("(([@$&])\\{)(.*?)(})");
+        for(int sample = 0; sample < 3000; sample++) {
+            var text = new StringBuilder();
+            for(int i = random.nextInt(40); i > 0; i--) text.append(parts[random.nextInt(parts.length)]);
+            String raw = text.toString();
+            Token token = Token.fromString(raw);
+            var expected = new java.util.ArrayList<Token>();
+            var matcher = pattern.matcher(raw);
+            while(matcher.find()) {
+                int before = matcher.start() - 1;
+                while(before >= 0 && raw.charAt(before) == '\\') before--;
+                if((matcher.start() - before - 1) % 2 == 0) expected.add(token.extract(matcher.start(), matcher.end()));
+            }
+            org.junit.jupiter.api.Assertions.assertEquals(expected, ValueResolver.findVariables(token), raw);
+            if(!raw.contains("%{")) org.junit.jupiter.api.Assertions.assertEquals(!expected.isEmpty(), ValueResolver.hasVariable(token), raw);
+        }
+    }
 }

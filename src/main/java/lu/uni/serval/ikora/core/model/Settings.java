@@ -93,7 +93,7 @@ public class Settings extends SourceNode implements Delayable {
         File rootFolder = project.getRootFolder().asFile();
 
         return this.resourcesTable.stream()
-                .filter(r -> FileUtils.isSubDirectory(rootFolder, r.getFile()))
+                .filter(r -> r.isPathResolved() && FileUtils.isSubDirectory(rootFolder, r.getFile()))
                 .toList();
     }
 
@@ -107,7 +107,7 @@ public class Settings extends SourceNode implements Delayable {
         File rootFolder = project.getRootFolder().asFile();
 
         return this.resourcesTable.stream()
-                .filter(r -> !FileUtils.isSubDirectory(rootFolder, r.getFile()))
+                .filter(r -> r.isPathResolved() && !FileUtils.isSubDirectory(rootFolder, r.getFile()))
                 .toList();
     }
 

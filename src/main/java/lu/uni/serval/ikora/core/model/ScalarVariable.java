@@ -39,7 +39,7 @@ public class ScalarVariable extends Variable {
         String generic = ValueResolver.getGenericVariableName(this.name.getText());
         String bareName = ValueResolver.escape(ValueResolver.getBareVariableName(generic));
 
-        String patternString = String.format("^\\$\\{%s(((\\[\\d+\\])*)|([\\+\\-\\*/]\\d+))}$", bareName);
+        String patternString = "^\\$\\{" + bareName + "(((\\[\\d+\\])*)|([\\+\\-\\*/]\\d+))}$";
         this.pattern = Pattern.compile(patternString, Pattern.CASE_INSENSITIVE);
     }
 }

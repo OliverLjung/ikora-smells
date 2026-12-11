@@ -19,21 +19,62 @@ package lu.uni.serval.ikora.core.model;
 import java.io.File;
 import java.net.URI;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.time.Instant;
 import java.util.*;
+import java.util.function.Function;
+import java.util.function.BooleanSupplier;
+import java.util.function.Supplier;
+import lu.uni.serval.ikora.core.builder.RuntimeLibraryImports.ScalarImportEffect;
 
 public class Project implements Comparable<Project> {
     private final List<Suite> suites;
     private final Map<String, SourceFile> files;
     private final Set<Project> dependencies;
     private final Source rootFolder;
+    private final File executionDirectory;
+    @FunctionalInterface
+    public interface RuntimeVariableLoader {
+        Map<String, Object> load(SourceFile source, Path path, List<Object> arguments);
+    }
+    private RuntimeVariableLoader runtimeVariables = (source, path, arguments) -> Map.of();
 
     private Instant date;
     private int loc;
+    private boolean hasSuiteInitializers;
+    private boolean keywordLinksComplete;
+    private boolean staticInputsComplete;
+    private record StaticDeclarationKey(SourceFile source, String name) {}
+    private final Map<StaticDeclarationKey, Optional<StaticVariableLookup.Definition>> staticDeclarations =
+            new java.util.concurrent.ConcurrentHashMap<>();
+    private final Map<UserKeyword, Boolean> scopedKeywords = new java.util.concurrent.ConcurrentHashMap<>();
+    private Function<UserKeyword, ScalarImportEffect> fixedImportEffects = user -> null;
+    private volatile Optional<Set<String>> observedScope;
+    private final Map<UserKeyword, Optional<TerminalScopedWrites.Plan>> terminalScopePlans = new java.util.concurrent.ConcurrentHashMap<>();
+    private record CountedLoopKey(SourceFile suite, UserKeyword keyword) {}
+    private final Map<CountedLoopKey, Optional<CountedLoopSummary.Plan>> countedLoopPlans = new java.util.concurrent.ConcurrentHashMap<>();
+    private record EffectKey(SourceFile suite, UserKeyword keyword) {}
+    private final Map<EffectKey, Optional<StaticEffect>> staticEffects = new java.util.concurrent.ConcurrentHashMap<>();
+    private Map<String, String> importVariables = Map.of();
+
+    public void setImportVariables(Map<String, String> variables) {
+        Map<String, String> normalized = new HashMap<>();
+        variables.forEach((name, value) -> normalized.put(StaticVariableLookup.normalize(name), value));
+        importVariables = Map.copyOf(normalized);
+    }
+
+    public String getImportVariable(String name) { return importVariables.get(name); }
+
+    private final Source identity;
 
     public Project(Source source){
-        rootFolder = source;
+        this(source, null);
+    }
+
+    public Project(Source source, File executionDirectory){
+        identity = source;
+        File input = source.asFile();
+        rootFolder = input != null && input.isFile() ? new Source(input.getAbsoluteFile().getParentFile()) : source;
+        this.executionDirectory = executionDirectory == null ? rootFolder.asFile() : executionDirectory;
         suites = new ArrayList<>();
         files = new HashMap<>();
         dependencies = new HashSet<>();
@@ -45,15 +86,122 @@ public class Project implements Comparable<Project> {
     }
 
     public String getName() {
-        return rootFolder.getName();
+        return identity.getName();
     }
 
     public Source getRootFolder() {
         return rootFolder;
     }
 
+    public File getExecutionDirectory() {
+        return executionDirectory;
+    }
+
+    private File pythonInterpreter;
+
+    public void setPythonInterpreter(String executable) {
+        File file = new File(executable);
+        pythonInterpreter = file.isAbsolute() ? file : null;
+    }
+
+    public boolean isPythonInterpreter(String executable) {
+        return executable != null && new File(executable).equals(pythonInterpreter);
+    }
+
+    public void setRuntimeVariableLoader(RuntimeVariableLoader loader) {
+        runtimeVariables = loader;
+    }
+
+    public Map<String, Object> readRuntimeVariables(SourceFile source, Path path, List<Object> arguments) {
+        return runtimeVariables.load(source, path, arguments);
+    }
+
     public List<Suite> getSuites(){
         return suites;
+    }
+
+    public boolean hasSuiteInitializers() {
+        return hasSuiteInitializers;
+    }
+
+    public boolean hasCompleteKeywordLinks() { return keywordLinksComplete; }
+    public void finishKeywordLinking() { keywordLinksComplete = true; }
+    public void setFixedImportEffects(Function<UserKeyword, ScalarImportEffect> lookup) { fixedImportEffects = lookup; }
+    public ScalarImportEffect fixedImportEffects(UserKeyword user) { return fixedImportEffects.apply(user); }
+    public void finishRuntimeKeywordLinking() {
+        countedLoopPlans.clear();
+        staticEffects.clear();
+        staticInputsComplete = true;
+    }
+
+    public enum StaticEffect { READ_ONLY, OPAQUE_LIBRARY }
+
+    public StaticEffect staticEffect(SourceFile suite, UserKeyword user, Supplier<StaticEffect> prove) {
+        if(!staticInputsComplete) return null;
+        var key = new EffectKey(suite, user);
+        var known = staticEffects.get(key);
+        if(known != null) return known.orElse(null);
+        StaticEffect result = prove.get();
+        if(staticEffects.size() < 32_768) staticEffects.putIfAbsent(key, Optional.ofNullable(result));
+        return result;
+    }
+
+    StaticVariableLookup.Definition staticDeclaration(SourceFile file, String name,
+                                                       Supplier<StaticVariableLookup.Definition> lookup) {
+        if(!staticInputsComplete) return SuiteAnalysisContext.declaration(file, name, lookup);
+        var key = new StaticDeclarationKey(file, name);
+        var known = staticDeclarations.get(key);
+        if(known != null) return known.orElse(null);
+        if(staticDeclarations.size() >= 16_384) return SuiteAnalysisContext.declaration(file, name, lookup);
+        return staticDeclarations.computeIfAbsent(key, ignored -> Optional.ofNullable(lookup.get())).orElse(null);
+    }
+
+    boolean mayWriteScope(UserKeyword user, BooleanSupplier lookup) {
+        return scopedKeywords.computeIfAbsent(user, ignored -> lookup.getAsBoolean());
+    }
+
+    boolean hasCompleteStaticInputs() { return staticInputsComplete; }
+
+    Optional<Set<String>> observedScope() {
+        if(!keywordLinksComplete) return Optional.empty();
+        var known = observedScope;
+        if(known != null) return known;
+        known = ScopedVariableReads.scan(this);
+        observedScope = known;
+        return known;
+    }
+
+    public record TerminalLoop(String counter, long first, long last, int iterations) {}
+
+    CountedLoopSummary.Plan countedLoopPlan(UserKeyword user) {
+        return countedLoopPlan(user, new HashSet<>());
+    }
+
+    CountedLoopSummary.Plan countedLoopPlan(UserKeyword user, Set<UserKeyword> active) {
+        var key = new CountedLoopKey(SuiteAnalysisContext.current(), user);
+        var known = countedLoopPlans.get(key);
+        if(known != null) return known.orElse(null);
+        var plan = CountedLoopSummary.prove(user, this, active);
+        countedLoopPlans.putIfAbsent(key, Optional.ofNullable(plan));
+        return plan;
+    }
+
+    TerminalScopedWrites.Plan terminalScopePlan(UserKeyword user) {
+        var known = terminalScopePlans.get(user);
+        if(known != null) return known.orElse(null);
+        var reads = observedScope();
+        if(reads.isEmpty()) return null;
+        try(var context = SuiteAnalysisContext.restore(null)) {
+            return terminalScopePlan(user, reads.get(), new HashSet<>());
+        }
+    }
+
+    TerminalScopedWrites.Plan terminalScopePlan(UserKeyword user, Set<String> reads, Set<UserKeyword> active) {
+        var known = terminalScopePlans.get(user);
+        if(known != null) return known.orElse(null);
+        var plan = TerminalScopedWrites.prove(user, this, reads, active);
+        terminalScopePlans.putIfAbsent(user, Optional.ofNullable(plan));
+        return plan;
     }
 
     public Instant getDate() {
@@ -199,6 +347,8 @@ public class Project implements Comparable<Project> {
         }
 
         files.put(sourceFile.getName(), sourceFile);
+        if(!sourceFile.getSource().isInMemory() && sourceFile.getSource().asFile().getName().equals("__init__.robot"))
+            hasSuiteInitializers = true;
         updateSuites(sourceFile);
         updateFiles(sourceFile.getSettings());
 
@@ -242,17 +392,9 @@ public class Project implements Comparable<Project> {
             return source.getName();
         }
 
-        File file = this.getRootFolder().asFile();
-
-        if(file.isFile()){
-            file = file.getParentFile();
-        }
-
-        Path base = Paths.get(file.getAbsolutePath().trim());
-
-        Path path = Paths.get(source.getAbsolutePath().trim()).normalize();
-
-        return base.relativize(path).toString();
+        Path base = rootFolder.asFile().toPath().toAbsolutePath().normalize();
+        Path path = source.asFile().toPath().toAbsolutePath().normalize();
+        return base.getRoot().equals(path.getRoot()) ? base.relativize(path).toString() : path.toString();
     }
 
 
@@ -278,7 +420,7 @@ public class Project implements Comparable<Project> {
 
         final Project that = (Project) other;
 
-        return this.date.equals(that.date) && this.rootFolder.equals(that.rootFolder);
+        return this.date.equals(that.date) && this.identity.equals(that.identity);
     }
 
     @Override
@@ -286,7 +428,7 @@ public class Project implements Comparable<Project> {
         int hashCode = 7;
 
         hashCode = 31 * hashCode + (date != null ? date.hashCode() : 0);
-        hashCode = 31 * hashCode + (rootFolder != null ? rootFolder.hashCode() : 0);
+        hashCode = 31 * hashCode + identity.hashCode();
 
         return hashCode;
     }

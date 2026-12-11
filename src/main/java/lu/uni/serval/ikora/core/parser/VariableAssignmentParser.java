@@ -60,17 +60,30 @@ public class VariableAssignmentParser {
     }
 
     public static Optional<Variable> parseName(final Token name) {
-        final Token cleanName = TokenUtils.trimRightEquals(name);
-        return VariableParser.parse(cleanName);
+        Token withoutEquals = TokenUtils.trimRightEquals(name);
+        String stripped = withoutEquals.getText().replaceFirst("(?U)\\s+$", "");
+        final Token cleanName = declarationName(withoutEquals.extract(0, stripped.length()));
+        Optional<Variable> variable = VariableParser.parse(cleanName);
+        if(!cleanName.getText().equals(TokenUtils.trimRightEquals(name).getText())) variable.ifPresent(value -> value.addToken(name));
+        return variable;
+    }
+
+    public static Token declarationName(Token token) {
+        String text = token.getText();
+        if(text.matches("^[$@&]\\{.+: .+}$")) {
+            int type = text.indexOf(": ");
+            String name = text.substring(0, type) + "}";
+            return token.replace(token.getStartOffset(), token.getEndOffset(), name);
+        }
+        return token;
     }
 
     public static void parseValues(final VariableAssignment variable, Iterator<Token> tokenIterator, LineReader reader, ErrorManager errors){
         if(!tokenIterator.hasNext()){
-            errors.registerSyntaxError(
-                    reader.getSource(),
-                    String.format("Empty variable definition: %s", variable.getDefinitionToken()),
-                    Range.fromTokens(variable.getTokens())
-            );
+            if(variable.getVariable() instanceof ScalarVariable){
+                Token name = variable.getDefinitionToken();
+                variable.addValue(new Literal(name.extract(name.length())));
+            }
         }
 
         while (tokenIterator.hasNext()){

@@ -28,6 +28,28 @@ public class VariableFile extends SourceNode {
     private final Token label;
     private final Token filePath;
     private final NodeList<Value> arguments;
+    private String resolvedName;
+    private String loadedName, loadingError;
+    private java.util.Map<String, Object> staticValues = java.util.Collections.emptyMap();
+
+    public String getLoadedName() { return loadedName; }
+    public String getLoadingError() { return loadingError; }
+    public java.util.Map<String, Object> getStaticValues() { return staticValues; }
+    public void setStaticValues(String name, java.util.Map<String, Object> values, String error) {
+        loadedName = name;
+        staticValues = java.util.Collections.unmodifiableMap(new java.util.LinkedHashMap<>(values));
+        loadingError = error;
+    }
+
+    public void setResolvedName(String name) {
+        if(!java.util.Objects.equals(resolvedName, name)) setStaticValues(null, java.util.Collections.emptyMap(), null);
+        resolvedName = name;
+    }
+
+    /** Resolved import identifier; imported values are stored outside the Robot AST. */
+    public String getResolvedName() {
+        return resolvedName;
+    }
 
     public VariableFile(Token label, Token path, NodeList<Value> arguments) {
         this.label = label;
@@ -80,6 +102,7 @@ public class VariableFile extends SourceNode {
     public void accept(NodeVisitor visitor, VisitorMemory memory) {
         visitor.visit(this, memory);
     }
+
 
     public NodeList<Value> getArguments() {
         return arguments;

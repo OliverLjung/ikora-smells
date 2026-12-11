@@ -36,7 +36,7 @@ public class TimeoutParser {
         }
 
         String expression = scopeString + "timeout";
-        if(scope == Scope.KEYWORD) expression = "\\[" + expression + "timeout\\]";
+        if(scope == Scope.KEYWORD) expression = "\\[" + expression + "\\]";
 
         return StringUtils.matchesIgnoreCase(label, expression);
     }

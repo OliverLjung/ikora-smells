@@ -40,7 +40,6 @@ public class ConditionalAssertionCheck implements SmellCheck {
         int totalAssertions = visitor.getNodes().size();
 
         double rawValue = visitor.getNodes().stream()
-                .map(KeywordCall.class::cast)
                 .filter(this::isCallingAssertion)
                 .count();
 
@@ -52,19 +51,29 @@ public class ConditionalAssertionCheck implements SmellCheck {
     @Override
     public Set<SourceNode> collectInstances(SourceFile file, SmellConfiguration configuration) {
         return visit(file, new FileMemory(file)).getNodes().stream()
-                .map(KeywordCall.class::cast)
                 .filter(this::isCallingAssertion)
                 .collect(Collectors.toSet());
     }
 
     private CollectCallsByTypeVisitor visit(SourceNode node, VisitorMemory memory){
-        final CollectCallsByTypeVisitor visitor = new CollectCallsByTypeVisitor(Keyword.Type.BRANCHING);
+        final CollectCallsByTypeVisitor visitor = new CollectCallsByTypeVisitor(Keyword.Type.BRANCHING) {
+            @Override public void visit(ControlBlock block, VisitorMemory memory) {
+                if(block.getKind() == ControlBlock.Kind.IF) addNode(block);
+                super.visit(block, memory);
+            }
+        };
         visitor.visit(node, memory);
 
         return visitor;
     }
 
-    private boolean isCallingAssertion(KeywordCall assertion) {
+    private boolean isCallingAssertion(SourceNode node) {
+        if(node instanceof ControlBlock) {
+            CollectCallsByTypeVisitor assertions = new CollectCallsByTypeVisitor(Keyword.Type.ASSERTION);
+            node.accept(assertions, new PathMemory());
+            return !assertions.getNodes().isEmpty();
+        }
+        KeywordCall assertion = (KeywordCall) node;
         for(Argument argument: assertion.getArgumentList()){
             if(argument.isType(KeywordType.class)){
                 final KeywordCall call = (KeywordCall)argument.getDefinition();

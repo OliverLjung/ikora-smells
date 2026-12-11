@@ -33,14 +33,23 @@ public class ProjectParser {
     private ProjectParser(){}
 
     public static Project parse(File file, BuildConfiguration configuration, DynamicImports dynamicImports, ErrorManager errors) throws InvalidArgumentException {
+        return parse(file, configuration, dynamicImports, errors, false);
+    }
+
+    public static Project parse(File file, BuildConfiguration configuration, DynamicImports dynamicImports, ErrorManager errors,
+                                boolean pythonVariables) throws InvalidArgumentException {
+        // Suite folder construction and CURDIR must share one absolute path basis.
+        file = file.getAbsoluteFile().toPath().normalize().toFile();
         Source source = new Source(file);
-        Project project = new Project(source);
+        Project project = new Project(source, configuration.getExecutionDirectory());
+        project.setPythonInterpreter(configuration.getLibdocPython());
+        project.setImportVariables(configuration.getImportVariables());
 
         if(file.isDirectory()){
             source = addRobotFiles(file, project, configuration);
         }
 
-        parseFiles(source, project, dynamicImports, errors);
+        parseFiles(source, project, dynamicImports, errors, configuration, pythonVariables);
 
         return project;
     }
@@ -54,9 +63,23 @@ public class ProjectParser {
         return project;
     }
 
+    public static void addRuntimeResources(Project project, Collection<java.nio.file.Path> paths,
+                                           BuildConfiguration configuration, ErrorManager errors) {
+        for(var path : paths) project.addFile(new Source(path.toFile()));
+        try {
+            Source source = getNextNotParsedFile(project);
+            if(source != null) parseFiles(source, project, new DynamicImports(), errors, configuration, true);
+        } catch(InvalidArgumentException invalid) {
+            errors.registerIOError(project.getRootFolder(), invalid.getMessage());
+        }
+    }
+
     private static Source addRobotFiles(File directory, Project project, BuildConfiguration configuration) throws InvalidArgumentException {
         String[] extensions = configuration.getExtensions().toArray(new String[0]);
-        List<File> robots = (List<File>) FileUtils.listFiles(directory, extensions, true);
+        String[] suffixes = java.util.Arrays.stream(extensions).map(extension -> "." + extension).toArray(String[]::new);
+        List<File> robots = (List<File>) FileUtils.listFiles(directory,
+                new org.apache.commons.io.filefilter.SuffixFileFilter(suffixes, org.apache.commons.io.IOCase.INSENSITIVE),
+                org.apache.commons.io.filefilter.TrueFileFilter.INSTANCE);
 
         List<File> ignoreList = getIgnoreList(project, configuration.getIgnorePath());
 
@@ -69,14 +92,40 @@ public class ProjectParser {
         return getNextNotParsedFile(project);
     }
 
-    private static void parseFiles(Source source, Project project, DynamicImports dynamicImports, ErrorManager errors) throws InvalidArgumentException {
-        if(source == null){
-            return;
+    private static void parseFiles(Source source, Project project, DynamicImports dynamicImports,
+                                   ErrorManager errors, BuildConfiguration configuration, boolean pythonVariables) throws InvalidArgumentException {
+        ImportPathResolver resolver = new ImportPathResolver(configuration, pythonVariables);
+        project.setRuntimeVariableLoader(resolver::readRuntimeVariables);
+        boolean changed;
+        int passesWithoutParsing = 0;
+        do {
+            boolean parsed = false;
+            while(source != null) {
+                SourceFileParser.parse(source, project, dynamicImports, errors, configuration);
+                parsed = true;
+                source = getNextNotParsedFile(project);
+            }
+            changed = false;
+            // A resource can supply static variables for further imports. Only revisit
+            // import metadata: registering a SourceFile twice would inflate LOC.
+            for(SourceFile file : project.getSourceFiles()) {
+                if(file == null) continue;
+                changed |= resolver.resolve(file, errors, false);
+                if(pythonVariables) for(File resource : resolver.runtimeResourceFiles(file)) project.addFile(new Source(resource));
+                for(lu.uni.serval.ikora.core.model.Resources resource : file.getSettings().getResources()) {
+                    if(resource.isPathResolved()) project.addFile(new Source(resource.getFile()));
+                }
+            }
+            source = getNextNotParsedFile(project);
+            passesWithoutParsing = parsed ? 0 : passesWithoutParsing + 1;
+            if(changed && passesWithoutParsing > project.getFiles().size() + 1) {
+                errors.registerIOError(project.getRootFolder(), "Static import resolution did not converge");
+                break;
+            }
+        } while(source != null || changed);
+        for(SourceFile file : project.getSourceFiles()) {
+            if(file != null) resolver.resolve(file, errors, true);
         }
-
-        SourceFileParser.parse(source, project, dynamicImports, errors);
-
-        parseFiles(getNextNotParsedFile(project), project, dynamicImports, errors);
     }
 
     private static Source getNextNotParsedFile(Project project) throws InvalidArgumentException {

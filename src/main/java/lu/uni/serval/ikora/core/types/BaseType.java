@@ -25,6 +25,17 @@ import java.util.Optional;
 public abstract class BaseType {
     private final String name;
     protected final boolean isOptional;
+    private String signatureDefault;
+    private boolean hasSignature;
+
+    public BaseType withSignatureDefault(String value) {
+        hasSignature = true;
+        signatureDefault = value;
+        return this;
+    }
+
+    public String getDefaultValue() { return signatureDefault; }
+    public boolean hasDefaultValue() { return hasSignature ? signatureDefault != null : isOptional(); }
 
     protected BaseType(String name, boolean isOptional) {
         this.name = name;

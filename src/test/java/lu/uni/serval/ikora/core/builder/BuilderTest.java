@@ -19,10 +19,10 @@ package lu.uni.serval.ikora.core.builder;
 import lu.uni.serval.ikora.core.analytics.resolver.ValueResolver;
 import lu.uni.serval.ikora.core.error.ErrorMessages;
 import lu.uni.serval.ikora.core.error.SyntaxError;
+import lu.uni.serval.ikora.core.libraries.builtin.keywords.RunKeywordIf;
 import lu.uni.serval.ikora.core.model.*;
 import lu.uni.serval.ikora.core.types.ConditionType;
 import lu.uni.serval.ikora.core.types.KeywordType;
-import lu.uni.serval.ikora.core.types.UnresolvedType;
 import lu.uni.serval.ikora.core.utils.FileUtils;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
@@ -102,7 +102,7 @@ class BuilderTest {
         final Optional<SourceFile> sourceFile = project.getSourceFile(FileUtils.IN_MEMORY);
         assertTrue(sourceFile.isPresent());
 
-        assertEquals(8, sourceFile.get().getTokens().size());
+        assertTrue(testCase.getStep(0).getKeywordCall().orElseThrow().getKeyword().isPresent());
     }
 
     @Test
@@ -511,21 +511,21 @@ class BuilderTest {
 
         final KeywordCall call = (KeywordCall)keyword.getStep(0);
         assertEquals(1, call.getArgumentList().size());
-        assertEquals(UnresolvedType.class, call.getArgumentList().get(0).getType().getClass());
+        assertEquals(KeywordType.class, call.getArgumentList().get(0).getType().getClass());
+        KeywordCall target = (KeywordCall) call.getArgumentList().get(0).getDefinition();
+        assertInstanceOf(RunKeywordIf.class, target.getKeyword().orElseThrow());
     }
 
     @Test
     void testTooManyArguments(){
         final String code =
-                "*** Settings ***\n" +
-                "Library    Selenium2Library\n" +
                 "*** Test Cases ***\n" +
                 "Valid Login\n" +
                 "    Open Browser To Login Page\n" +
                 "\n" +
                 "*** Keywords ***\n" +
                 "Open Browser To Login Page\n" +
-                "    Set Selenium Speed    0    Extra argument";
+                "    No Operation    Extra argument";
 
         final BuildResult build = Builder.build(code, true);
         assertFalse(build.getErrors().isEmpty());

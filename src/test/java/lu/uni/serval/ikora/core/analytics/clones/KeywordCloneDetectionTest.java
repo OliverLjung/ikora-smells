@@ -25,6 +25,10 @@ import lu.uni.serval.ikora.core.model.UserKeyword;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.stream.Collectors;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 class KeywordCloneDetectionTest {
@@ -114,6 +118,30 @@ class KeywordCloneDetectionTest {
         assertEquals(2, clones.size(Clones.Type.TYPE_1));
         assertEquals(5, clones.size(Clones.Type.TYPE_2));
         assertEquals(7, clones.size(Clones.Type.TYPE_3));
+    }
+
+    @Test
+    void groupedDetectionMatchesPairwiseClusterMembership() {
+        var keywords = new ArrayList<KeywordDefinition>(project.getUserKeywords());
+        keywords.addAll(project.getTestCases());
+        var expected = new Clones<KeywordDefinition>();
+        for (int i = 0; i < keywords.size(); i++) {
+            var first = keywords.get(i);
+            var firstHash = new KeywordCloneDetection.CloneHash(first);
+            for (int j = i + 1; j < keywords.size(); j++) {
+                var second = keywords.get(j);
+                var type = KeywordCloneDetection.getCloneType(first, second);
+                if (type != Clones.Type.NONE) {
+                    expected.update(first, second, firstHash.getHash(type), type);
+                }
+            }
+        }
+        var actual = KeywordCloneDetection.findClones(project);
+        var expectedClusters = expected.getClusters().stream().collect(Collectors.groupingBy(
+                CloneCluster::getType, Collectors.mapping(HashSet::new, Collectors.toSet())));
+        var actualClusters = actual.getClusters().stream().collect(Collectors.groupingBy(
+                CloneCluster::getType, Collectors.mapping(HashSet::new, Collectors.toSet())));
+        assertEquals(expectedClusters, actualClusters);
     }
 
     @Test

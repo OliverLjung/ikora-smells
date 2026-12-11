@@ -16,20 +16,24 @@
  */
 package lu.uni.serval.ikora.core.builder;
 
-import lu.uni.serval.ikora.core.analytics.resolver.DynamicImports;
 import lu.uni.serval.ikora.core.parser.ProjectParser;
+import lu.uni.serval.ikora.core.analytics.resolver.DynamicImports;
 import lu.uni.serval.ikora.core.analytics.resolver.SymbolResolver;
 import lu.uni.serval.ikora.core.exception.InvalidArgumentException;
 import lu.uni.serval.ikora.core.BuildConfiguration;
 import lu.uni.serval.ikora.core.error.ErrorManager;
 import lu.uni.serval.ikora.core.model.*;
 import lu.uni.serval.ikora.core.analytics.resolver.StaticScope;
+import lu.uni.serval.ikora.core.analytics.resolver.CallResolver;
 import lu.uni.serval.ikora.core.utils.FileUtils;
 
 import java.io.File;
 import java.time.Duration;
 import java.time.Instant;
+import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.Set;
+import java.util.List;
 
 /**
  * Entry point to construct the call graph and AST of a Robot Framework project
@@ -47,7 +51,7 @@ public class Builder {
      */
     public static BuildResult build(Set<File> files, BuildConfiguration configuration, boolean resolve){
         BuildResult result = new BuildResult();
-        ErrorManager errorManager = new ErrorManager();
+        ErrorManager errors = new ErrorManager();
 
         Projects projects = new Projects();
 
@@ -55,7 +59,7 @@ public class Builder {
 
         DynamicImports dynamicImports = new DynamicImports();
         for(File file: files) {
-            Project project = parse(file, configuration, dynamicImports, errorManager);
+            Project project = parse(file, configuration, dynamicImports, errors, resolve);
             projects.addProject(project);
         }
 
@@ -68,14 +72,16 @@ public class Builder {
 
         Instant startResolving = Instant.now();
 
-        for(Project project: projects) {
-                resolve(project, errorManager, resolve);
+        try(AutoLibraryMetadata automatic = new AutoLibraryMetadata(configuration, errors)) {
+            for(Project project: projects) {
+                resolve(project, errors, resolve, automatic, configuration);
+            }
         }
 
         result.setResolveTime(Duration.between(startResolving, Instant.now()).toMillis());
         result.setBuildTime(Duration.between(start, Instant.now()).toMillis());
 
-        result.setErrors(errorManager);
+        result.setErrors(errors);
         result.setProjects(projects);
 
         return result;
@@ -93,9 +99,9 @@ public class Builder {
         final ErrorManager errors = new ErrorManager();
         final Instant start = Instant.now();
         final DynamicImports dynamicImports = new DynamicImports();
-        final Project project = parse(file, configuration, dynamicImports, errors);
+        final Project project = parse(file, configuration, dynamicImports, errors, link);
 
-        return build(project, start, link, errors);
+        return build(project, start, link, errors, configuration);
     }
 
     /**
@@ -111,20 +117,22 @@ public class Builder {
         final DynamicImports dynamicImports = new DynamicImports();
         final Project project = parse(code, dynamicImports, errors);
 
-        return build(project, start, link, errors);
+        return build(project, start, link, errors, new BuildConfiguration());
     }
 
-    private static BuildResult build(Project project, Instant start, boolean link, ErrorManager errorManager){
+    private static BuildResult build(Project project, Instant start, boolean link, ErrorManager errors, BuildConfiguration configuration){
         BuildResult result = new BuildResult();
         result.setParsingTime(Duration.between(start, Instant.now()).toMillis());
 
         Instant startLinking = Instant.now();
-        resolve(project, errorManager, link);
+        try(AutoLibraryMetadata automatic = new AutoLibraryMetadata(configuration, errors)) {
+            resolve(project, errors, link, automatic, configuration);
+        }
         result.setResolveTime(Duration.between(startLinking, Instant.now()).toMillis());
 
         result.setBuildTime(Duration.between(start, Instant.now()).toMillis());
 
-        result.setErrors(errorManager);
+        result.setErrors(errors);
         result.setProjects(new Projects(project));
 
         return result;
@@ -155,24 +163,49 @@ public class Builder {
         project.addDependency(dependency);
     }
 
-    private static LibraryResources loadLibraries(ErrorManager errorManager) {
-        return LibraryLoader.load(errorManager);
-    }
+    private static void resolve(Project project, ErrorManager errors, boolean link, AutoLibraryMetadata automatic,
+                                BuildConfiguration configuration) {
+        LibraryResources libraries = LibraryLoader.load(errors);
+        if(!link) return;
+        RuntimeLibraryImports imports = new RuntimeLibraryImports(project, configuration, libraries);
+        project.setFixedImportEffects(imports::fixedScalarImportEffect);
+        automatic.enrich(project, libraries, imports);
 
-    private static void resolve(Project project, ErrorManager errorManager, boolean resolve) {
-        if(!resolve){
-            return;
+        StaticScope scope = new StaticScope(libraries, project.getSourceFiles(), imports);
+        List<Library> initiallyKnown = imports.libraries().stream().filter(library -> library.getResolvedName() != null).toList();
+        boolean discoverRuntimeImports = imports.needsContextualDiscovery();
+        scope.deferMissingCallDiagnostics();
+        SymbolResolver.resolve(project, scope, errors);
+        // Suite setups can invalidate constants without contributing metric edges.
+        for(SourceFile file : project.getSourceFiles()) {
+            TestProcessing setup = file.getSettings().getSuiteSetup();
+            if(setup != null) setup.getCall().ifPresent(call -> CallResolver.resolveFixtureForAnalysis(scope, call, errors));
         }
-
-        final LibraryResources libraryResources = loadLibraries(errorManager);
-        final StaticScope staticScope = new StaticScope(libraryResources);
-
-        SymbolResolver.resolve(project, staticScope, errorManager);
+        project.finishKeywordLinking();
+        if(discoverRuntimeImports) {
+            imports.discoverComputedPaths(project);
+            List<Library> discovered = new ArrayList<>(imports.libraries().stream()
+                    .filter(library -> !initiallyKnown.contains(library)).toList());
+            List<SourceFile> newFiles = List.of();
+            if(!imports.computedResources().isEmpty()) {
+                var knownFiles = new HashSet<>(project.getSourceFiles());
+                ProjectParser.addRuntimeResources(project, imports.computedResources(), configuration, errors);
+                newFiles = project.getSourceFiles().stream().filter(file -> file != null && !knownFiles.contains(file)).toList();
+                imports.registerComputedResources(project);
+                scope.addRuntimeSourceFiles(newFiles);
+                for(SourceFile file : newFiles) discovered.addAll(file.getSettings().getLibraries());
+            }
+            automatic.enrich(project, libraries, discovered);
+            for(SourceFile file : newFiles) SymbolResolver.resolve(file, scope, errors);
+        }
+        project.finishRuntimeKeywordLinking();
+        lu.uni.serval.ikora.core.analytics.resolver.StaticScalarValues.capturePrecedingSuiteGlobals(project);
+        scope.finishMissingCallDiagnostics(errors);
     }
 
-    private static Project parse(File file, BuildConfiguration configuration, DynamicImports dynamicImports, ErrorManager errors) {
+    private static Project parse(File file, BuildConfiguration configuration, DynamicImports dynamicImports, ErrorManager errors, boolean pythonVariables) {
         try {
-            return ProjectParser.parse(file, configuration, dynamicImports, errors);
+            return ProjectParser.parse(file, configuration, dynamicImports, errors, pythonVariables);
         } catch (InvalidArgumentException e) {
             errors.registerUnhandledError(null, e.getMessage(), e);
             return null;

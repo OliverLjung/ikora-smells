@@ -28,14 +28,17 @@ import opennlp.tools.tokenize.TokenizerModel;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 public class NLPUtils {
     private static final POSTaggerME posTagger;
     private static final Tokenizer tokenizer;
+    private static final int PRONOUN_CACHE_LIMIT = 4096;
+    private static final Map<String, Boolean> pronouns = new LinkedHashMap<>();
 
     static {
-        try {
-            final InputStream tokenModelIn = NLPUtils.class.getResourceAsStream("/en-token.bin");
+        try(InputStream tokenModelIn = NLPUtils.class.getResourceAsStream("/en-token.bin")) {
 
             if(tokenModelIn == null){
                 throw new IOException("Failed to load en-token.bin");
@@ -47,8 +50,7 @@ public class NLPUtils {
             throw new RuntimeException("Failed to initialize TokenizerModel for OpenNLP: " + e.getMessage());
         }
 
-        try {
-            final InputStream posModelIn = NLPUtils.class.getResourceAsStream("/en-pos-maxent.bin");
+        try(InputStream posModelIn = NLPUtils.class.getResourceAsStream("/en-pos-maxent.bin")) {
 
             if(posModelIn == null){
                 throw new IOException("Failed to load en-pos-maxent.bin");
@@ -63,11 +65,21 @@ public class NLPUtils {
 
     private NLPUtils() {}
 
-    public static boolean isUsingPersonalPronoun(String sentence) {
+    public static synchronized boolean isUsingPersonalPronoun(String sentence) {
         if(sentence == null || sentence.isEmpty()){
             return false;
         }
 
+        if(sentence.length() > 512) return classifyPronoun(sentence);
+        Boolean cached = pronouns.get(sentence);
+        if(cached != null) return cached;
+        boolean result = classifyPronoun(sentence);
+        if(pronouns.size() >= PRONOUN_CACHE_LIMIT) pronouns.remove(pronouns.keySet().iterator().next());
+        pronouns.put(sentence, result);
+        return result;
+    }
+
+    private static boolean classifyPronoun(String sentence) {
         final String[] tokens = tokenizer.tokenize(sentence);
 
         for(String tag: posTagger.tag(tokens)) {

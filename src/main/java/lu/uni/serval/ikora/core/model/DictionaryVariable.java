@@ -38,6 +38,10 @@ public class DictionaryVariable extends Variable {
         this.name = name;
 
         String generic = ValueResolver.escape(ValueResolver.getGenericVariableName(this.name.getText()));
-        this.pattern = Pattern.compile(generic, Pattern.CASE_INSENSITIVE);
+        // A dictionary can be read as either its scalar value or an expanded
+        // mapping. Keep the rest of the variable name literal.
+        String scalar = ValueResolver.escape(ValueResolver.getGenericVariableName(
+                "$" + this.name.getText().substring(1)));
+        this.pattern = Pattern.compile("(?:" + generic + "|" + scalar + ")", Pattern.CASE_INSENSITIVE);
     }
 }

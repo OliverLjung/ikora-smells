@@ -34,6 +34,7 @@ public interface NodeVisitor {
     void visit(TimeOut timeOut, VisitorMemory memory);
     void visit(Argument argument, VisitorMemory memory);
     void visit(Step step, VisitorMemory memory);
+    default void visit(ControlBlock block, VisitorMemory memory) { visit((Step) block, memory); }
     void visit(VariableAssignment variableAssignment, VisitorMemory memory);
     void visit(LibraryVariable variable, VisitorMemory memory);
     void visit(TestProcessing testProcessing, VisitorMemory memory);

@@ -21,21 +21,41 @@ import lu.uni.serval.ikora.core.model.*;
 
 import java.io.IOException;
 import java.util.Iterator;
+import java.util.ArrayList;
+import java.util.List;
 
 class StepParser {
+    static final ThreadLocal<Boolean> templateRows = ThreadLocal.withInitial(() -> false);
     private StepParser() {}
 
     public static Step parse(int indent, LineReader reader, Token first, Iterator<Token> tokenIterator, boolean allowGherkin, ErrorManager errors) throws IOException {
         Step step;
+        List<Token> tokens = new ArrayList<>();
+        tokenIterator.forEachRemaining(tokens::add);
+        if(ControlBlockParser.isStart(first)) tokens.removeIf(Token::isComment);
+        tokenIterator = tokens.iterator();
+        if(ControlBlockParser.isStart(first)) return ControlBlockParser.parse(indent, reader, first, tokens, errors);
+        if(templateRows.get()) return TemplateCallParser.parse(first, tokenIterator);
+        if(isAssignmentTarget(first)) {
+            int inline = 0;
+            while(inline < tokens.size() && !tokens.get(inline).getText().equals("IF")) inline++;
+            if(inline < tokens.size() && tokens.subList(0, inline).stream().allMatch(t ->
+                    VariableParser.parse(lu.uni.serval.ikora.core.utils.TokenUtils.trimRightEquals(t)).isPresent())) {
+                List<Token> assignment = new ArrayList<>();
+                assignment.add(first);
+                assignment.addAll(tokens.subList(0, inline));
+                return ControlBlockParser.parseIf(indent, reader, tokens.get(inline), tokens.subList(inline + 1, tokens.size()), assignment, errors);
+            }
+        }
 
         if(first.isForLoop()) {
             step = ForLoopParser.parse(indent, reader, first, tokenIterator, errors);
         }
-        else if (first.isAssignment() || first.isVariable()){
+        else if (isAssignmentTarget(first)){
             step = AssignmentParser.parse(reader, first, tokenIterator, errors);
         }
         else {
-            step = KeywordCallParser.parse(reader, first, tokenIterator, allowGherkin, errors);
+            step=KeywordCallParser.parse(reader,first,tokenIterator,allowGherkin,errors);
         }
 
         if(step == null){
@@ -43,5 +63,21 @@ class StepParser {
         }
 
         return step;
+    }
+
+    private static boolean isAssignmentTarget(Token token) {
+        String text = token.getText();
+        if(!text.matches("^[$@&]\\{.*")) return false;
+        int depth = 0;
+        for(int index = 1; index < text.length(); index++) {
+            char character = text.charAt(index);
+            if(character == '\\') { index++; continue; }
+            if(character == '{') depth++;
+            if(character == '}' && --depth == 0) {
+                String suffix = text.substring(index + 1);
+                return suffix.matches("(?U)\\s*=?") || suffix.matches("(?U)(?:\\[.+])+(?:\\s*=)?");
+            }
+        }
+        return false;
     }
 }

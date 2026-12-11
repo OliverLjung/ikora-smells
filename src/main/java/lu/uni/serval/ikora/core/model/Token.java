@@ -20,7 +20,6 @@ import lu.uni.serval.ikora.core.exception.InvalidArgumentException;
 import org.apache.commons.lang3.tuple.Pair;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.regex.Matcher;
@@ -180,17 +179,11 @@ public class Token implements Comparable<Token> {
     }
 
     public Pair<Token, Token> splitLibrary(){
-        List<String> particles = Arrays.asList(this.text.split("\\."));
-
-        if(particles.size() == 1){
-            return Pair.of(Token.empty(), this);
-        }
-
-        String library = particles.size() > 1 ? String.join(".", particles.subList(0, particles.size() - 1)) : "";
-        Token libraryToken = this.extract(0, library.length());
-        Token nameToken = this.extract(library.length() + 1);
-
-        return Pair.of(libraryToken, nameToken);
+        int end = text.length();
+        while(end > 0 && text.charAt(end - 1) == '.') end--;
+        if(end == 0 && !text.isEmpty()) return Pair.of(extract(0, 0), extract(1));
+        int separator = text.lastIndexOf('.', end - 1);
+        return separator < 0 ? Pair.of(Token.empty(), this) : Pair.of(extract(0, separator), extract(separator + 1));
     }
 
     public List<Token> split(String regex) {

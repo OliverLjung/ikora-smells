@@ -55,4 +55,72 @@ class SmellDetectorTest {
 
         assertEquals(NUMBER_METRICS, smellResults.getNumberMetrics());
     }
+    @Test
+    void propagatesFailedChecksInsteadOfReturningPartialResults() {
+        TestCase test = Helpers.getTestCase("*** Test Cases ***\nExample\n    No Operation\n", "Example");
+        SmellConfiguration configuration = new SmellConfiguration() {
+            @Override public int getMaximumStepSize() {
+                throw new IllegalArgumentException("broken configuration");
+            }
+        };
+        SmellDetector detector = new SmellDetector(java.util.Set.of(SmellMetric.Type.LONG_TEST_STEPS));
+        IllegalStateException failure = assertThrows(IllegalStateException.class,
+                () -> detector.computeMetrics(test, configuration));
+        assertInstanceOf(IllegalArgumentException.class, failure.getCause());
+        assertEquals("broken configuration", failure.getCause().getMessage());
+        assertTrue(failure.getMessage().contains("IllegalArgumentException: broken configuration"));
+    }
+
+    @Test
+    void retainsCompletedMetricsAndTheFullCauseOfAFailedCheck() throws InterruptedException {
+        var test = Helpers.getTestCase("*** Test Cases ***\nExample\n    Should Be True    ${TRUE}\n", "Example");
+        var broken = new SmellConfiguration() {
+            @Override public int getMaximumStepSize() {
+                throw new IllegalStateException("outer", new IllegalArgumentException("inner"));
+            }
+        };
+        try(var session = SmellDetector.all().openSession()) {
+            var results = session.computeMetricsRetainingFailures(test, broken);
+            assertEquals(0, results.getRawValue(SmellMetric.Type.MISSING_ASSERTION));
+            assertTrue(Double.isNaN(results.getRawValue(SmellMetric.Type.LONG_TEST_STEPS)));
+            assertTrue(results.getFailures().get(SmellMetric.Type.LONG_TEST_STEPS)
+                    .contains("Caused by: java.lang.IllegalArgumentException: inner"));
+        }
+    }
+
+    @Test
+    void reusableSessionKeepsTestsIsolatedAndSurvivesFailedChecks() throws InterruptedException {
+        var detector = SmellDetector.all();
+        var assertion = Helpers.getTestCase("*** Test Cases ***\nExample\n    Should Be True    ${TRUE}\n", "Example");
+        var noAssertion = Helpers.getTestCase("*** Test Cases ***\nExample\n    No Operation\n", "Example");
+        var defaults = new SmellConfiguration();
+        var broken = new SmellConfiguration() {
+            @Override public int getMaximumStepSize() {
+                throw new IllegalArgumentException("broken configuration");
+            }
+        };
+        try(var session = detector.openSession()) {
+            assertEquals(0, session.computeMetrics(assertion, defaults).getRawValue(SmellMetric.Type.MISSING_ASSERTION));
+            assertThrows(IllegalStateException.class, () -> session.computeMetrics(assertion, broken));
+            assertEquals(1, session.computeMetrics(noAssertion, defaults).getRawValue(SmellMetric.Type.MISSING_ASSERTION));
+            var blocking = new SmellConfiguration() {
+                @Override public int getMaximumStepSize() {
+                    try {
+                        new java.util.concurrent.CountDownLatch(1).await();
+                    } catch(InterruptedException expected) {
+                        Thread.currentThread().interrupt();
+                    }
+                    return super.getMaximumStepSize();
+                }
+            };
+            try {
+                Thread.currentThread().interrupt();
+                assertThrows(InterruptedException.class, () -> session.computeMetrics(noAssertion, blocking));
+            } finally {
+                Thread.interrupted();
+            }
+            assertEquals(NUMBER_METRICS, session.computeMetrics(assertion, defaults).getNumberMetrics());
+        }
+    }
+
 }

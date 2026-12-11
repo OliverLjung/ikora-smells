@@ -16,46 +16,30 @@
  */
 package lu.uni.serval.ikora.core.parser;
 
+import java.io.IOException;
+import java.util.Iterator;
 import lu.uni.serval.ikora.core.error.ErrorManager;
-import lu.uni.serval.ikora.core.error.ErrorMessages;
 import lu.uni.serval.ikora.core.model.*;
 import lu.uni.serval.ikora.core.types.UnresolvedType;
 
-import java.util.Iterator;
-import java.util.Optional;
-
+/** Preserve the original name for fallback when the BDD-stripped name is absent. */
 public class KeywordCallParser {
-    private KeywordCallParser() {}
-
-    public static KeywordCall parse(LineReader reader, Token first, Iterator<Token> tokenIterator, boolean allowGherkin, ErrorManager errors) {
-        if(first == null || first.isEmpty()){
-            errors.registerInternalError(
-                    reader.getSource(),
-                    ErrorMessages.EMPTY_TOKEN_SHOULD_BE_KEYWORD,
-                    Range.fromLine(reader.getCurrent())
-            );
-
+    public static KeywordCall parse(LineReader reader,Token first,Iterator<Token> values,boolean allowGherkin,ErrorManager errors) {
+        if(first==null || first.isEmpty()) {
+            errors.registerInternalError(reader.getSource(),"Empty token should be a keyword call",Range.fromLine(reader.getCurrent()));
             return null;
         }
-
-        final Token name = allowGherkin ? Gherkin.getCleanName(first) : first;
-        final Gherkin gherkin = allowGherkin ? new Gherkin(first) : Gherkin.none();
-        final KeywordCall call = new KeywordCall(name);
-        call.setGherkin(gherkin);
-
-        final NodeList<Argument> arguments = new NodeList<>();
-
-        int position = 0;
-        while(tokenIterator.hasNext()) {
-            final Token token = tokenIterator.next();
-            final Optional<Variable> variable = VariableParser.parse(token);
-            final Argument argument = new Argument(variable.isPresent() ? variable.get() : new Literal(token), UnresolvedType.get(), position);
-            arguments.add(argument);
+        Token localized=reader.localizedBddName(first);
+        Token name=localized!=first?localized:allowGherkin?Gherkin.getCleanName(first):first;
+        Gherkin gherkin=localized!=first?reader.localizedGherkin(first,localized):allowGherkin?new Gherkin(first):Gherkin.none();
+        KeywordCall call=new KeywordCall(name);call.setGherkin(gherkin);call.setOriginalKeywordToken(first);
+        if(name!=first) call.addToken(first);
+        NodeList<Argument> arguments=new NodeList<>();int index=0;
+        while(values.hasNext()) {
+            Token token=values.next();
+            SourceNode value=VariableParser.parse(token).map(SourceNode.class::cast).orElseGet(()->new Literal(token));
+            arguments.add(new Argument(value,UnresolvedType.get(),index++));
         }
-
-        call.setArgumentList(arguments);
-
-        return call;
-
+        call.setArgumentList(arguments);return call;
     }
 }

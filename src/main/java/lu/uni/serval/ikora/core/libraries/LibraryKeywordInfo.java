@@ -17,6 +17,7 @@
 package lu.uni.serval.ikora.core.libraries;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import lu.uni.serval.ikora.core.analytics.resolver.ValueResolver;
 import lu.uni.serval.ikora.core.runner.Runtime;
 import lu.uni.serval.ikora.core.types.BaseTypeList;
 import lu.uni.serval.ikora.core.model.LibraryInfo;
@@ -26,14 +27,18 @@ import org.apache.commons.lang3.NotImplementedException;
 @JsonDeserialize(using = LibraryKeywordInfoReader.class)
 public class LibraryKeywordInfo extends LibraryKeyword {
     private final String name;
+    private final String normalizedName;
     private LibraryInfo library;
 
     public LibraryKeywordInfo(Type type, String name, BaseTypeList argumentTypes) {
         super(type, argumentTypes.toArray(new BaseType[0]));
 
         this.name = name;
+        this.normalizedName = ValueResolver.getGenericVariableName(name);
         this.library = null;
     }
+
+    public String getNormalizedName() { return normalizedName; }
 
     public LibraryInfo getLibrary() {
         return library;

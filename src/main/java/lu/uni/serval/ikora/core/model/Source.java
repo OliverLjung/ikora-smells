@@ -48,7 +48,7 @@ public class Source {
             throw new InvalidArgumentException("Expected source of type file and not in memory");
         }
 
-        this.file = new File(parentFolder.asFile(), name);
+        this.file = parentFolder.asFile().toPath().resolve(name).toFile();
         this.inMemory = null;
     }
 

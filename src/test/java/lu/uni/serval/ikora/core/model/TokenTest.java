@@ -75,4 +75,22 @@ class TokenTest {
         assertEquals(sorted.get(1), token3);
         assertEquals(sorted.get(2), token1);
     }
+
+    @Test
+    void splitsQualifiedNamesLikeDotSplittingIncludingTrailingDots() {
+        for(String text : java.util.List.of("", ".", "...", "Keyword", "Keyword...", ".Keyword",
+                "library.Keyword", "module.library.Keyword...", "library..Keyword", "..Keyword")) {
+            Token token = Token.fromString(text);
+            String[] parts = text.split("\\.");
+            var actual = token.splitLibrary();
+            if(parts.length == 1) {
+                org.junit.jupiter.api.Assertions.assertEquals(Token.empty(), actual.getLeft());
+                org.junit.jupiter.api.Assertions.assertSame(token, actual.getRight());
+            } else {
+                int prefix = parts.length == 0 ? 0 : String.join(".", java.util.Arrays.copyOf(parts, parts.length - 1)).length();
+                org.junit.jupiter.api.Assertions.assertEquals(token.extract(0, prefix), actual.getLeft());
+                org.junit.jupiter.api.Assertions.assertEquals(token.extract(prefix + 1), actual.getRight());
+            }
+        }
+    }
 }

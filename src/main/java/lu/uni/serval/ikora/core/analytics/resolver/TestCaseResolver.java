@@ -16,22 +16,27 @@
  */
 package lu.uni.serval.ikora.core.analytics.resolver;
 
-import lu.uni.serval.ikora.core.error.ErrorManager;
 import lu.uni.serval.ikora.core.model.Step;
+import lu.uni.serval.ikora.core.model.Settings;
 import lu.uni.serval.ikora.core.model.TestCase;
 import lu.uni.serval.ikora.core.model.TestProcessing;
+import lu.uni.serval.ikora.core.error.ErrorManager;
 
 public class TestCaseResolver {
     private TestCaseResolver() {}
 
-    public static void resolve(StaticScope staticScope, TestCase testCase, ErrorManager errorManager) {
-        testCase.getSetup().flatMap(TestProcessing::getCall).ifPresent(c -> CallResolver.resolve(staticScope, c, errorManager));
+    public static void resolve(StaticScope scope, TestCase testCase, ErrorManager errors) {
+        Settings settings = testCase.getSourceFile().getSettings();
+        TestProcessing setup = testCase.getSetup().orElse(settings.getTestSetup());
+        TestProcessing teardown = testCase.getTearDown().orElse(settings.getTestTeardown());
+        TestProcessing template = testCase.getTemplate().orElse(settings.getTestTemplate());
+        if(setup != null) setup.getCall().ifPresent(c -> CallResolver.resolve(scope, c, errors));
 
         for (Step step: testCase) {
-            testCase.getTemplate().flatMap(TestProcessing::getCall).ifPresent(step::setTemplate);
-            step.getKeywordCall().ifPresent(c -> CallResolver.resolve(staticScope, c, errorManager));
+            if(template != null) template.getCall().ifPresent(step::setTemplate);
+            StepResolver.resolve(scope, step, errors);
         }
 
-        testCase.getTearDown().flatMap(TestProcessing::getCall).ifPresent(c -> CallResolver.resolve(staticScope, c, errorManager));
+        if(teardown != null) teardown.getCall().ifPresent(c -> CallResolver.resolve(scope, c, errors));
     }
 }

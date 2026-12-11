@@ -39,11 +39,10 @@ public class VariableResolver {
 
         if(definitions.isEmpty()){
             final SourceFile sourceFile = variable.getSourceFile();
-            definitions.addAll(sourceFile.findVariable(variable.getDefinitionToken()));
+            definitions.addAll(staticScope.findVariables(sourceFile, variable.getDefinitionToken()));
         }
 
         if(definitions.isEmpty()){
-            staticScope.findLibraryVariable(variable).ifPresent(definitions::add);
             staticScope.findLibraryVariable(variable).ifPresent(definitions::add);
         }
 

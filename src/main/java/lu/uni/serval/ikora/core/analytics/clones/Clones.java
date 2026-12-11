@@ -55,6 +55,15 @@ public class Clones<T extends SourceNode> {
         clones.put(hash, cluster);
     }
 
+    void addCluster(int hash, Type type, Collection<T> members) {
+        if (members.size() < 2) {
+            return;
+        }
+        CloneCluster<T> cluster = new CloneCluster<>(type);
+        cluster.addAll(members);
+        cloneMap.get(type).put(hash, cluster);
+    }
+
     public Set<CloneCluster<T>> getClusters(){
         return this.cloneMap.values().stream()
                 .flatMap(c -> c.values().stream())

@@ -26,7 +26,9 @@ class SettingsTableParser {
     private SettingsTableParser(){ }
 
     public static Settings parse(LineReader reader, Tokens blockTokens, ErrorManager errors) throws IOException {
-        Settings settings = new Settings();
+        return parse(reader, blockTokens, errors, new Settings());
+    }
+    public static Settings parse(LineReader reader, Tokens blockTokens, ErrorManager errors, Settings settings) throws IOException {
         settings.setHeader(ParserUtils.parseHeaderName(reader, blockTokens, errors));
 
         while(reader.getCurrent().isValid() && !LexerUtils.isBlock(reader.getCurrent().getText())){
@@ -47,7 +49,10 @@ class SettingsTableParser {
     }
 
     private static void parseContentLine(Settings settings, LineReader reader, Iterator<Token> tokenIterator, ErrorManager errors) {
-        final Token label = ParserUtils.getLabel(reader, tokenIterator, errors);
+        Token label = ParserUtils.getLabel(reader, tokenIterator, errors);
+        label = new Token(label.getText().replaceAll("(?U)\\s", " "),label.getLine(),label.getStartOffset(),label.getEndOffset(),label.getType());
+        if(label.getText().toLowerCase(java.util.Locale.ROOT).startsWith("task "))
+            label = new Token("Test " + label.getText().substring(5),label.getLine(),label.getStartOffset(),label.getEndOffset(),label.getType());
 
         if(DocumentationParser.is(label, Scope.SUITE)){
             final Documentation documentation = DocumentationParser.parse(label, tokenIterator);
@@ -89,7 +94,7 @@ class SettingsTableParser {
             final TestProcessing testTemplate = TestProcessingParser.parse(TestProcessing.Phase.TEMPLATE, reader, label, tokenIterator, errors);
             settings.setTestTemplate(testTemplate);
         }
-        else if(TagsParser.is(label, Scope.SUITE, TagsParser.Type.FORCE)) {
+        else if((TagsParser.is(label, Scope.SUITE, TagsParser.Type.FORCE) || label.getText().equalsIgnoreCase("Test Tags"))) {
             final NodeList<Literal> forceTags = TagsParser.parse(label, tokenIterator);
             settings.setForceTags(forceTags);
         }

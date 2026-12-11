@@ -3603,6 +3603,16 @@
                 "arguments": []
             },
             {
+                "type": "GET",
+                "name": "get element attribute",
+                "arguments": [
+                    {"name": "source", "type": "Object"},
+                    {"name": "name", "type": "String"},
+                    {"name": "xpath", "type": "String", "default": "."},
+                    {"name": "default", "type": "Object", "default": "None"}
+                ]
+            },
+            {
                 "type": "SET",
                 "name": "copy element",
                 "arguments": []

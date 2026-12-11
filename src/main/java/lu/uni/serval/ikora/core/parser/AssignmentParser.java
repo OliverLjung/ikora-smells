@@ -29,11 +29,27 @@ import java.util.Optional;
 public class AssignmentParser {
     private AssignmentParser(){}
 
+    private static Optional<Variable> parseName(Token token) {
+        Token clean = TokenUtils.trimRightEquals(token);
+        String text = clean.getText();
+        int depth = 0, end = -1;
+        for(int i = 1; i < text.length(); i++) {
+            if(text.charAt(i) == '{') depth++;
+            if(text.charAt(i) == '}' && --depth == 0) { end = i + 1; break; }
+        }
+        if(end > 0 && end < text.length() && text.charAt(end) == '[')
+            clean = clean.extract(0, end);
+        Optional<Variable> variable = VariableAssignmentParser.parseName(clean);
+        variable.ifPresent(value -> value.addToken(token));
+        return variable;
+    }
+
+
     public static Assignment parse(LineReader reader, Token first, Iterator<Token> tokenIterator, ErrorManager errors) {
         final List<Variable> returnValues = new ArrayList<>();
 
         Token current = first;
-        Optional<Variable> variable = VariableParser.parse(TokenUtils.trimRightEquals(current));
+        Optional<Variable> variable = parseName(current);
         Token equalSign = TokenUtils.extractEqualSign(current);
         KeywordCall expression = null;
 
@@ -51,7 +67,7 @@ public class AssignmentParser {
 
         while(tokenIterator.hasNext()){
             current = tokenIterator.next();
-            variable = VariableParser.parse(TokenUtils.trimRightEquals(current));
+            variable = parseName(current);
 
             if(variable.isPresent() && equalSign.isEmpty()){
                 returnValues.add(variable.get());

@@ -30,6 +30,28 @@ public class Resources extends SourceNode {
     private final Token label;
     private final Token filePath;
     private final NodeList<Value> arguments;
+    private String resolvedPath;
+    private boolean resolutionAttempted;
+    private record Target(SourceFile owner, Optional<SourceFile> file) {}
+    private volatile Target target;
+
+    public void setResolvedPath(String path) {
+        resolvedPath = path;
+        resolutionAttempted = true;
+        target = null;
+    }
+
+    public String getResolvedPath() {
+        return resolutionAttempted ? resolvedPath : filePath.getText();
+    }
+
+    public boolean isPathResolved() {
+        if(resolutionAttempted) return resolvedPath != null;
+        String raw = filePath.getText();
+        if(raw.contains("${") || raw.contains("%{") || raw.contains("@{") || raw.contains("&{")) return false;
+        try { java.nio.file.Path.of(raw); return true; }
+        catch(java.nio.file.InvalidPathException error) { return false; }
+    }
 
     public Resources(Token label, Token filePath, NodeList<Value> arguments) {
         this.label = label;
@@ -42,7 +64,7 @@ public class Resources extends SourceNode {
     }
 
     public boolean isValid(){
-        if(this.filePath.isEmpty()){
+        if(this.filePath.isEmpty() || !isPathResolved()){
             return false;
         }
 
@@ -50,17 +72,25 @@ public class Resources extends SourceNode {
     }
 
     public File getFile() {
-        final File file = new File(this.filePath.getText());
+        final String path = resolvedPath == null ? this.filePath.getText() : resolvedPath;
+        final File file = new File(path);
 
         if(file.isAbsolute()){
             return file;
         }
 
-        return new File(new File(getSourceFile().getDirectory()), this.filePath.getText());
+        return new File(new File(getSourceFile().getDirectory()), path).toPath().normalize().toFile();
     }
 
     public Optional<SourceFile> getTarget(){
-        return getProject().getSourceFile(getFile().toURI());
+        var owner = getSourceFile();
+        var cached = target;
+        if(cached != null && cached.owner == owner) return cached.file;
+        if(!isPathResolved()) return Optional.empty();
+        var project = getProject();
+        var found = project.getSourceFile(getFile().toURI());
+        if(project.hasCompleteStaticInputs() && found.isPresent()) target = new Target(owner, found);
+        return found;
     }
 
     public Token getFilePath() {
@@ -107,4 +137,5 @@ public class Resources extends SourceNode {
     public void accept(NodeVisitor visitor, VisitorMemory memory) {
         visitor.visit(this, memory);
     }
+
 }

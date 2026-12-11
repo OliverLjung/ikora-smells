@@ -32,6 +32,10 @@ public class ValueResolver {
     private static final Pattern hasVariablePattern;
     private static final Pattern findVariablePattern;
     private static final Pattern escapePattern;
+    private static final Pattern variableDelimiters = Pattern.compile("(^[&@$]\\{)|(}$)");
+    private static final Pattern nameSeparators = Pattern.compile("(?U)[\\s_]");
+    private static final Pattern repeatedLiterals = Pattern.compile("\\(([a-zA-Z0-9]+(?:\\|[a-zA-Z0-9]+)+)\\)([+*])");
+    private static final int EMBEDDED_MATCH_LIMIT = 250_000;
 
     static {
         isVariablePattern = Pattern.compile("^(([@$&])\\{)(.*?)(})$");
@@ -47,9 +51,40 @@ public class ValueResolver {
     }
 
     public static boolean matches(String left, String right) {
-        Pattern match = buildRegex(left);
-        Matcher matcher = match.matcher(right);
-        return matcher.matches();
+        if((left.contains("\\") || right.contains("\\"))
+                && !hasVariable(Token.fromString(left)) && !hasVariable(Token.fromString(right)))
+            return getGenericVariableName(unescapeKeyword(left)).equals(getGenericVariableName(unescapeKeyword(right)));
+        if(!getVariableMatcher(left, Matching.FIND_VARIABLE).find()){
+            return getGenericVariableName(left).equals(getGenericVariableName(right));
+        }
+        try {
+            return buildRegex(left).matcher(new MatchInput(right, 0, right.length(), new int[]{EMBEDDED_MATCH_LIMIT})).matches();
+        } catch(java.util.regex.PatternSyntaxException invalid) {
+            return false;
+        } catch(EmbeddedMatchLimit | StackOverflowError limited) {
+            SuiteAnalysisContext.markEmbeddedMatchLimit(right);
+            return false;
+        }
+    }
+
+    static Map<String, Object> simpleEmbeddedArguments(Token declaration, String name) {
+        if(name == null || declaration.getText().matches("(?s).*\\\\[1-9].*")) return Map.of();
+        try {
+            List<String> variables = new ArrayList<>();
+            var matcher = buildRegex(declaration.getText(), variables)
+                    .matcher(new MatchInput(name, 0, name.length(), new int[]{EMBEDDED_MATCH_LIMIT}));
+            if(variables.isEmpty()) return Map.of();
+            if(!matcher.matches() || matcher.groupCount() != variables.size()) return Map.of();
+            var bindings = new HashMap<String, Object>();
+            for(int i = 0; i < variables.size(); i++)
+                bindings.put(getGenericVariableName("${" + variables.get(i) + "}"), matcher.group(i + 1));
+            return bindings;
+        } catch(java.util.regex.PatternSyntaxException invalid) {
+            return Map.of();
+        } catch(EmbeddedMatchLimit | StackOverflowError limited) {
+            SuiteAnalysisContext.markEmbeddedMatchLimit(name);
+            return Map.of();
+        }
     }
 
     public static boolean isVariable(Token token) {
@@ -62,32 +97,141 @@ public class ValueResolver {
     }
 
     public static boolean hasVariable(Token token) {
-        Matcher matcher = getVariableMatcher(token.getText(), Matching.HAS_VARIABLE);
-        return matcher.matches();
+        if(scanVariables(token, null)) return true;
+        String text = token.getText();
+        for(int at = text.indexOf("%{"); at >= 0; at = text.indexOf("%{", at + 2))
+            if(!escaped(text, at) && text.indexOf('}', at + 2) >= 0) return true;
+        return false;
     }
 
     public static List<Token> findVariables(Token token) {
         List<Token> variables = new ArrayList<>();
-
-        Matcher matcher = getVariableMatcher(token.getText(), Matching.FIND_VARIABLE);
-
-        while (matcher.find()){
-            variables.add(token.extract(matcher.start(), matcher.end()));
-        }
-
+        scanVariables(token, variables);
         return variables;
     }
 
+    // Same non-overlapping spans as [@$&]\{.*?}. An escaped opening still
+    // consumes its span. Java's default regex dot stops at line terminators.
+    private static boolean scanVariables(Token token, List<Token> variables) {
+        String text = token.getText();
+        for(int open = text.indexOf('{', 1); open >= 0; open = text.indexOf('{', open + 1)) {
+            char prefix = text.charAt(open - 1);
+            if(prefix != '$' && prefix != '@' && prefix != '&') continue;
+            int end = open + 1;
+            while(end < text.length() && text.charAt(end) != '}' && !isRegexLineTerminator(text.charAt(end))) end++;
+            if(end == text.length()) break;
+            if(text.charAt(end) == '}' && !escaped(text, open - 1)) {
+                if(variables == null) return true;
+                variables.add(token.extract(open - 1, end + 1));
+            }
+            open = end;
+        }
+        return false;
+    }
+
+    private static boolean isRegexLineTerminator(char value) {
+        return value == '\n' || value == '\r' || value == '\u0085' || value == '\u2028' || value == '\u2029';
+    }
+
+    private static boolean escaped(String text, int index) {
+        int previous = index - 1;
+        while(previous >= 0 && text.charAt(previous) == '\\') previous--;
+        return (index - previous - 1) % 2 != 0;
+    }
+
+    private static String unescapeKeyword(String raw) {
+        StringBuilder result = new StringBuilder(raw.length());
+        for(int i = 0; i < raw.length(); i++) {
+            char ch = raw.charAt(i);
+            if(ch == '\\' && i + 1 < raw.length())
+                ch = switch(raw.charAt(++i)) {
+                    case 'n' -> '\n';
+                    case 'r' -> '\r';
+                    case 't' -> '\t';
+                    default -> raw.charAt(i);
+                };
+            result.append(ch);
+        }
+        return result.toString();
+    }
+
     private static Pattern buildRegex(String name) {
-        Matcher matcher = getVariableMatcher(name, Matching.FIND_VARIABLE);
+        return buildRegex(name, null);
+    }
 
-        String placeholder = "@@@@___VARIABLE__PLACEHOLDER___@@@@";
+    private static Pattern buildRegex(String name, List<String> variables) {
+        String text = name.trim();
+        Matcher matcher = getVariableMatcher(text, Matching.FIND_VARIABLE);
+        StringBuilder pattern = new StringBuilder();
+        int offset = 0;
+        while(matcher.find(offset)) {
+            int start = matcher.start();
+            int end = matcher.end();
+            int colon = matcher.group(3).indexOf(':');
+            if(variables != null) {
+                String variable = colon < 0 ? matcher.group(3) : matcher.group(3).substring(0, colon);
+                if(!matcher.group(2).equals("$") || !variable.matches("[\\w -]+"))
+                    throw new java.util.regex.PatternSyntaxException("Invalid embedded argument name", text, start);
+                variables.add(variable);
+            }
+            pattern.append(Pattern.quote(text.substring(offset, start)));
+            if(matcher.group(2).equals("$") && colon >= 0) {
+                int regexStart = start + 3 + colon;
+                int depth = 0;
+                boolean characterClass = false;
+                for(end = regexStart; end < text.length(); end++) {
+                    char current = text.charAt(end);
+                    if(current == '\\') { end++; continue; }
+                    if(current == '[') characterClass = true;
+                    if(current == ']') characterClass = false;
+                    if(characterClass) continue;
+                    if(current == '{') depth++;
+                    if(current == '}' && depth-- == 0) break;
+                }
+                if(end >= text.length()) throw new java.util.regex.PatternSyntaxException("Unclosed embedded argument", text, start);
+                String custom = text.substring(regexStart, end++);
+                custom = optimizeRepeatedLiterals(custom, end < text.length() ? text.charAt(end) : ' ');
+                pattern.append(variables == null ? "(?:" : "(").append(custom).append(')');
+            } else pattern.append("(.*)");
+            offset = end;
+        }
+        pattern.append(Pattern.quote(text.substring(offset)));
+        return Pattern.compile(pattern.toString(), Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CHARACTER_CLASS);
+    }
 
-        String pattern = matcher.replaceAll(placeholder).trim();
-        pattern = escape(pattern);
-        pattern = pattern.replace(placeholder, "(.*)");
+    private static String optimizeRepeatedLiterals(String regex, char following) {
+        var match = repeatedLiterals.matcher(regex);
+        if(!match.matches()) return regex;
+        String[] tokens = match.group(1).split("\\|");
+        if(tokens.length > 64) return regex;
+        if(Arrays.stream(tokens).allMatch(token -> token.length() == 1))
+            return "[" + match.group(1).replace("|", "") + "]" + match.group(2);
+        // With prefix-free tokens and a separator, repeating another token can never
+        // consume the separator. The possessive quantifier can use an iterative match.
+        if(Character.isLetterOrDigit(following) || following == '$' || following == '@' || following == '&')
+            return regex;
+        Set<String> unique = new HashSet<>();
+        for(String token : tokens) unique.add(token.toLowerCase(Locale.ROOT));
+        for(String token : unique)
+            for(int prefix = 1; prefix < token.length(); prefix++)
+                if(unique.contains(token.substring(0, prefix))) return regex;
+        return "(?:" + match.group(1) + ")" + match.group(2) + "+";
+    }
 
-        return Pattern.compile("^" + pattern + "$", Pattern.CASE_INSENSITIVE);
+    private static final class EmbeddedMatchLimit extends RuntimeException {
+        @Override public synchronized Throwable fillInStackTrace() { return this; }
+    }
+
+    private record MatchInput(String text, int start, int end, int[] remaining) implements CharSequence {
+        @Override public int length() { return end - start; }
+        @Override public char charAt(int index) {
+            if(--remaining[0] < 0) throw new EmbeddedMatchLimit();
+            return text.charAt(start + index);
+        }
+        @Override public CharSequence subSequence(int from, int to) {
+            return new MatchInput(text, start + from, start + to, remaining);
+        }
+        @Override public String toString() { return text.substring(start, end); }
     }
 
     private static Matcher getVariableMatcher(String name, Matching matching) {
@@ -105,11 +249,27 @@ public class ValueResolver {
     }
 
     public static String getBareVariableName(String s){
-        return s.replaceAll("(^[&@$]\\{)|(}$)", "").trim();
+        return variableDelimiters.matcher(s).replaceAll("").trim();
     }
 
     public static String getGenericVariableName(String s){
-        return s.replaceAll("[\\s_]", "").toLowerCase().trim();
+        boolean hasSeparator = false;
+        for(int i = 0; i < s.length(); i++) {
+            char current = s.charAt(i);
+            if(current > 127) return nameSeparators.matcher(s).replaceAll("").toLowerCase(Locale.ROOT).trim();
+            hasSeparator |= asciiNameSeparator(current);
+        }
+        if(!hasSeparator) return s.toLowerCase(Locale.ROOT).trim();
+        var name = new StringBuilder(s.length());
+        for(int i = 0; i < s.length(); i++) {
+            char current = s.charAt(i);
+            if(!asciiNameSeparator(current)) name.append((char)(current >= 'A' && current <= 'Z' ? current + 32 : current));
+        }
+        return name.toString().trim();
+    }
+
+    private static boolean asciiNameSeparator(char character) {
+        return character == '_' || character == ' ' || character >= '\t' && character <= '\r';
     }
 
     public static List<Node> getValueNodes(Argument argument){

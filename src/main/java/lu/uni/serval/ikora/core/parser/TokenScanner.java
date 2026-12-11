@@ -86,13 +86,13 @@ public class TokenScanner implements Iterable<Token> {
                 next = iterator.next();
 
                 while (skipIndent && next != null && next.isDelimiter()){
-                    next = iterator.next();
+                    next = iterator.hasNext() ? iterator.next() : null;
                 }
 
                 skipIndent = false;
 
-                while (next != null && skippedTypes.contains(next.getType())) {
-                    next = iterator.next();
+                while (next != null && (next.isComment() || skippedTypes.contains(next.getType()))) {
+                    next = iterator.hasNext() ? iterator.next() : null;
                 }
             }
 

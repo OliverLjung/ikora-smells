@@ -32,7 +32,12 @@ public abstract class KeywordDefinition extends SourceNode implements Keyword, I
     private NodeList<Literal> tags;
     private TimeOut timeOut;
 
+    private final List<Metadata> metadata = new ArrayList<>();
+    public List<Metadata> getMetadata() { return Collections.unmodifiableList(metadata); }
+    public void addMetadata(Metadata value) { metadata.add(value); addAstChild(value); addTokens(value.getTokens()); }
+
     private final List<Variable> localVariables;
+    private final List<VariableAssignment> localDefinitions = new ArrayList<>();
 
     KeywordDefinition(Token name){
         this.dependencies = new HashSet<>();
@@ -71,6 +76,14 @@ public abstract class KeywordDefinition extends SourceNode implements Keyword, I
 
     public void addLocalVariable(Variable variable){
         localVariables.add(variable);
+    }
+
+    public void addLocalDefinition(VariableAssignment definition) {
+        localDefinitions.add(definition);
+        addAstChild(definition);
+    }
+    public void registerLocalDefinition(VariableAssignment definition) {
+        localDefinitions.add(definition); // Native VAR already owns this AST node.
     }
 
     public NodeList<Literal> getTags() {
@@ -153,6 +166,7 @@ public abstract class KeywordDefinition extends SourceNode implements Keyword, I
         return steps.iterator();
     }
 
+
     @Override
     public List<Edit> differences(SourceNode other) {
         List<Edit> edits = new ArrayList<>();
@@ -195,12 +209,15 @@ public abstract class KeywordDefinition extends SourceNode implements Keyword, I
 
     @Override
     public List<Dependable> findDefinition(Variable variable) {
-        return this.steps.stream()
+        List<Dependable> definitions = this.steps.stream()
+                .flatMap(ControlBlock::descendants)
                 .filter(Assignment.class::isInstance)
                 .map(Assignment.class::cast)
                 .filter(a -> a.isDefinition(variable))
                 .map(Dependable.class::cast)
-                .toList();
+                .collect(Collectors.toList());
+        localDefinitions.stream().filter(d -> d.matches(variable.getDefinitionToken())).forEach(definitions::add);
+        return definitions;
     }
 
     @Override

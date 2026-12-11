@@ -23,11 +23,12 @@ package lu.uni.serval.ikora.smells.utils;
 import lu.uni.serval.ikora.core.analytics.KeywordStatistics;
 import lu.uni.serval.ikora.core.model.TestCase;
 
-import java.util.HashMap;
+import java.util.Collections;
+import java.util.WeakHashMap;
 import java.util.Map;
 
 public class StatementCounter {
-    private static final Map<TestCase, Integer> cache = new HashMap<>();
+    private static final Map<TestCase, Integer> cache = Collections.synchronizedMap(new WeakHashMap<>());
 
     private StatementCounter() {}
 

@@ -19,6 +19,7 @@ package lu.uni.serval.ikora.core.model;
 import lu.uni.serval.ikora.core.analytics.difference.Edit;
 import lu.uni.serval.ikora.core.analytics.visitor.NodeVisitor;
 import lu.uni.serval.ikora.core.analytics.visitor.VisitorMemory;
+import lu.uni.serval.ikora.core.analytics.resolver.CallResolver;
 import lu.uni.serval.ikora.core.utils.LevenshteinDistance;
 
 import java.util.*;
@@ -28,6 +29,12 @@ public class KeywordCall extends Step {
 
     private NodeList<Argument> arguments;
     private Gherkin gherkin;
+    private Token originalKeywordToken;
+    public Token getOriginalKeywordToken() { return originalKeywordToken; }
+    public void setOriginalKeywordToken(Token token) { originalKeywordToken=token; }
+    private Map<SourceFile, Keyword> suiteKeywords = Collections.emptyMap();
+    private java.util.function.Function<String, Optional<Keyword>> dynamicKeywordResolver;
+    private java.util.function.BiFunction<SourceFile, String, Optional<Keyword>> stableKeywordResolver;
 
     public KeywordCall(Token name) {
         super(name);
@@ -74,16 +81,57 @@ public class KeywordCall extends Step {
     }
 
     public Optional<Keyword> getKeyword() {
+        if(dynamicKeywordResolver != null && SuiteAnalysisContext.current() != null)
+            return SuiteAnalysisContext.resolve(this, () -> {
+                String name = CallResolver.expandInvocationValue(this, getDefinitionToken().getText());
+                return name == null ? Optional.empty() : dynamicKeywordResolver.apply(name);
+            });
+        SourceFile suite = SuiteAnalysisContext.current();
+        if(suiteKeywords.containsKey(suite)) return Optional.ofNullable(suiteKeywords.get(suite));
         return link.getNode();
     }
 
+    public void setDynamicKeywordResolver(java.util.function.Function<String, Optional<Keyword>> resolver) {
+        dynamicKeywordResolver = resolver;
+    }
+
+    public Optional<Keyword> resolveDynamicCandidate(String name) {
+        return dynamicKeywordResolver == null ? Optional.empty() : dynamicKeywordResolver.apply(name);
+    }
+
+    public void setStableKeywordResolver(java.util.function.BiFunction<SourceFile, String, Optional<Keyword>> resolver) {
+        stableKeywordResolver = resolver;
+    }
+
+    /** A suite-specific selection that does not depend on executing an import or search-order setter. */
+    public Optional<Keyword> resolveStableCandidate(SourceFile suite, String name) {
+        return stableKeywordResolver == null ? Optional.empty() : stableKeywordResolver.apply(suite, name);
+    }
+
+    public void setSuiteKeywords(Map<SourceFile, Keyword> keywords) {
+        suiteKeywords = Collections.unmodifiableMap(new HashMap<>(keywords));
+    }
+
+    public boolean hasSuiteKeywords() { return !suiteKeywords.isEmpty(); }
+
+    boolean hasOnlySuiteTarget(Keyword target) {
+        return suiteKeywords.values().stream().allMatch(keyword -> keyword == target);
+    }
+
+    public boolean hasUnresolvedSuiteKeywords() { return suiteKeywords.containsValue(null); }
+
     public Keyword.Type getKeywordType(){
-        return link.getNode().map(Keyword::getType).orElse(Keyword.Type.NONE);
+        return getKeyword().map(Keyword::getType).orElse(Keyword.Type.NONE);
     }
 
     public Set<Keyword> getAllPotentialKeywords(Link.Import importType){
+        if(importType != Link.Import.DYNAMIC && dynamicKeywordResolver != null && SuiteAnalysisContext.current() != null)
+            return getKeyword().map(Collections::singleton).orElse(Collections.emptySet());
+        if(importType != Link.Import.DYNAMIC && suiteKeywords.containsKey(SuiteAnalysisContext.current()))
+            return getKeyword().map(Collections::singleton).orElse(Collections.emptySet());
         return link.getAllLinks(importType);
     }
+
 
     @Override
     public List<Edit> differences(SourceNode other) {
@@ -97,7 +145,9 @@ public class KeywordCall extends Step {
 
         List<Edit> edits = new ArrayList<>();
 
-        if(other instanceof KeywordCall call){
+        if(other instanceof KeywordCall){
+            KeywordCall call = (KeywordCall)other;
+
             if(!this.getDefinitionToken().matches(call.getDefinitionToken())){
                 edits.add(Edit.changeStepName(this, call));
             }
@@ -105,7 +155,9 @@ public class KeywordCall extends Step {
             List<Edit> argumentEdits = LevenshteinDistance.getDifferences(this.arguments, call.arguments);
             edits.addAll(argumentEdits);
         }
-        else if(other instanceof Assignment assignment){
+        else if(other instanceof Assignment){
+            final Assignment assignment = (Assignment)other;
+
             edits.addAll(this.differences(assignment.getKeywordCall().orElse(null)));
             edits.addAll(LevenshteinDistance.getDifferences(new NodeList<>(), assignment.getLeftHandOperand()));
         }
@@ -137,6 +189,10 @@ public class KeywordCall extends Step {
 
     @Override
     public Optional<KeywordCall> getKeywordCall() {
-        return Optional.of(Objects.requireNonNullElse(template, this));
+        if(template != null){
+            return Optional.of(template);
+        }
+
+        return Optional.of(this);
     }
 }

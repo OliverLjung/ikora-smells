@@ -72,4 +72,10 @@ public class LevelVisitor extends EmptyVisitor {
     public int getLevel() {
         return level;
     }
+    @Override
+    public void visit(ControlBlock block, VisitorMemory memory) {
+        updateLevel(memory);
+        super.visit(block, memory);
+    }
+
 }

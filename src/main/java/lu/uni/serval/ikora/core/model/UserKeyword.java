@@ -21,15 +21,18 @@ import lu.uni.serval.ikora.core.analytics.visitor.NodeVisitor;
 import lu.uni.serval.ikora.core.analytics.visitor.VisitorMemory;
 import lu.uni.serval.ikora.core.types.BaseTypeList;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 public class UserKeyword extends KeywordDefinition {
     private NodeList<Argument> arguments;
     private NodeList<Value> returnVariables;
 
     private TestProcessing tearDown;
+    private TestProcessing setup;
+    public Optional<TestProcessing> getSetup() { return Optional.ofNullable(setup); }
+    public void setSetup(TestProcessing value) { setup = value; addAstChild(value); addTokens(value.getTokens()); }
 
     public UserKeyword(Token name) {
         super(name);
@@ -79,12 +82,33 @@ public class UserKeyword extends KeywordDefinition {
         }
     }
 
+    public NodeList<Value> getReturnValues() {
+        boolean nativeReturn = getSteps().stream().flatMap(ControlBlock::descendants)
+                .anyMatch(s -> s instanceof ControlBlock && ((ControlBlock) s).getKind() == ControlBlock.Kind.RETURN);
+        if(!nativeReturn) return returnVariables;
+        NodeList<Value> values = new NodeList<>();
+        // Return metadata is a conservative union; each native RETURN keeps its own AST values.
+        returnVariables.forEach(v -> values.add(
+                lu.uni.serval.ikora.core.parser.ValueParser.parseValue(v.getDefinitionToken().copy())));
+        getSteps().stream().flatMap(ControlBlock::descendants).filter(ControlBlock.class::isInstance)
+                .map(ControlBlock.class::cast).filter(b -> b.getKind() == ControlBlock.Kind.RETURN)
+                .flatMap(b -> b.getArgumentList().stream()).forEach(a -> values.add(
+                        lu.uni.serval.ikora.core.parser.VariableParser.parse(a.getDefinitionToken().copy())
+                                .map(Value.class::cast).orElseGet(() -> new Literal(a.getDefinitionToken().copy()))));
+        return values;
+    }
+
+    /** Values from the legacy setting, used only when execution falls through the body. */
+    public NodeList<Value> getDeclaredReturnValues() {
+        return returnVariables;
+    }
+
     @Override
     public BaseTypeList getArgumentTypes() {
         return new BaseTypeList(
                 arguments.stream()
                 .map(Argument::getType)
-                .toList()
+                .collect(Collectors.toList())
         );
     }
 
@@ -95,7 +119,7 @@ public class UserKeyword extends KeywordDefinition {
 
     @Override
     public List<Dependable> findDefinition(Variable variable) {
-        final List<Dependable> definitions = new ArrayList<>(super.findDefinition(variable));
+        final List<Dependable> definitions = super.findDefinition(variable);
 
         if(arguments.stream().anyMatch(v -> v.getDefinition() != variable && v.matches(variable.getDefinitionToken()))){
             definitions.add(this);

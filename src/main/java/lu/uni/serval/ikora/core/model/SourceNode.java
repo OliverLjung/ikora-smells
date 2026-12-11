@@ -24,6 +24,7 @@ import java.util.*;
 
 public abstract class SourceNode implements Node {
     private SourceNode astParent;
+    private volatile SourceFile sourceFile;
     private final List<SourceNode> astChildren;
     private final Tokens tokens;
 
@@ -38,11 +39,20 @@ public abstract class SourceNode implements Node {
     }
 
     public SourceFile getSourceFile() {
-        if(astParent == null){
-            return null;
-        }
+        SourceFile cached = sourceFile;
+        if(cached != null) return cached;
+        return astParent == null ? null : (sourceFile = astParent.getSourceFile());
+    }
 
-        return astParent.getSourceFile();
+    private void setAstParent(SourceNode parent) {
+        astParent = parent;
+        clearSourceFile();
+    }
+
+    private void clearSourceFile() {
+        if(sourceFile == null) return;
+        sourceFile = null;
+        astChildren.forEach(SourceNode::clearSourceFile);
     }
 
     protected void addAstChild(SourceNode astChild){
@@ -50,7 +60,7 @@ public abstract class SourceNode implements Node {
             return;
         }
 
-        astChild.astParent = this;
+        astChild.setAstParent(this);
         astChildren.add(astChild);
     }
 
@@ -59,7 +69,7 @@ public abstract class SourceNode implements Node {
             return;
         }
 
-        astChild.astParent = this;
+        astChild.setAstParent(this);
         astChildren.add(index, astChild);
     }
 
@@ -68,7 +78,7 @@ public abstract class SourceNode implements Node {
             return;
         }
 
-        astChild.astParent = null;
+        astChild.setAstParent(null);
         astChildren.remove(astChild);
     }
 
@@ -77,11 +87,8 @@ public abstract class SourceNode implements Node {
     }
 
     public Source getSource(){
-        if(getSourceFile() == null){
-            return null;
-        }
-
-        return getSourceFile().getSource();
+        SourceFile file = getSourceFile();
+        return file == null ? null : file.getSource();
     }
 
     @Override

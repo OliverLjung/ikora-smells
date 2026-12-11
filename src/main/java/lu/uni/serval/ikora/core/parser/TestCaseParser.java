@@ -30,6 +30,7 @@ class TestCaseParser {
 
     public static TestCase parse(LineReader reader, Tokens nameTokens, DynamicImports dynamicImports, ErrorManager errors) throws IOException {
         final Iterator<Token> tokenNameIterator = TokenScanner.from(nameTokens)
+                .skipTypes(Token.Type.CONTINUATION)
                 .skipIndent(true)
                 .iterator();
 
@@ -42,6 +43,8 @@ class TestCaseParser {
         }
 
         final TestCase testCase = optionalTestCase.get();
+        if(tokenNameIterator.hasNext())
+            parseContentLine(nameTokens.getIndentSize() + 1, testCase, reader, tokenNameIterator, dynamicImports, errors);
 
         while(reader.getCurrent().isValid() && !LexerUtils.isBlock(reader.getCurrent().getText())) {
             if(reader.getCurrent().ignore()) {
@@ -59,7 +62,13 @@ class TestCaseParser {
                     .skipIndent(true)
                     .iterator();
 
-            parseContentLine(contentTokens.getIndentSize(), testCase, reader, contentTokenIterator, dynamicImports, errors);
+            boolean previous = StepParser.templateRows.get();
+            StepParser.templateRows.set(testCase.getTemplate().map(template -> template.getCall().isPresent()).orElse(previous));
+            try {
+                parseContentLine(contentTokens.getIndentSize(), testCase, reader, contentTokenIterator, dynamicImports, errors);
+            } finally {
+                StepParser.templateRows.set(previous);
+            }
         }
 
         return testCase;
@@ -71,6 +80,9 @@ class TestCaseParser {
         if (DocumentationParser.is(label, Scope.KEYWORD)) {
             final Documentation documentation = DocumentationParser.parse(label, tokenIterator);
             testCase.setDocumentation(documentation);
+        }
+        else if (label.getText().equalsIgnoreCase("[Metadata]")) {
+            testCase.addMetadata(MetadataParser.parse(reader,label,tokenIterator,errors));
         }
         else if (TagsParser.is(label, Scope.KEYWORD, TagsParser.Type.NORMAL)) {
             final NodeList<Literal> tags = TagsParser.parse(label, tokenIterator);

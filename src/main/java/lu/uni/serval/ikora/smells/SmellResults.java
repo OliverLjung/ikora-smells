@@ -26,6 +26,7 @@ import java.util.*;
 
 public class SmellResults implements Iterable<SmellResult> {
     private final EnumMap<SmellMetric.Type, SmellResult> results;
+    private final EnumMap<SmellMetric.Type, String> failures = new EnumMap<>(SmellMetric.Type.class);
 
     public SmellResults(){
         this.results = new EnumMap<>(SmellMetric.Type.class);
@@ -33,6 +34,17 @@ public class SmellResults implements Iterable<SmellResult> {
 
     public synchronized void add(SmellResult smellResult){
         this.results.put(smellResult.getType(), smellResult);
+    }
+
+    void addFailure(SmellMetric.Type type, Throwable error) {
+        var stack = new java.io.StringWriter();
+        error.printStackTrace(new java.io.PrintWriter(stack));
+        failures.put(type, stack.toString());
+        add(new SmellResult(type, Double.NaN, Double.NaN, Collections.emptySet()));
+    }
+
+    public java.util.Map<SmellMetric.Type, String> getFailures() {
+        return Collections.unmodifiableMap(failures);
     }
 
     public int getNumberMetrics() {

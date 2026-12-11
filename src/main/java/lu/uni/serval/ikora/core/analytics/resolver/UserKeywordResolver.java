@@ -16,16 +16,20 @@
  */
 package lu.uni.serval.ikora.core.analytics.resolver;
 
-import lu.uni.serval.ikora.core.error.ErrorManager;
 import lu.uni.serval.ikora.core.model.Step;
 import lu.uni.serval.ikora.core.model.UserKeyword;
+import lu.uni.serval.ikora.core.error.ErrorManager;
 
 public class UserKeywordResolver {
     private UserKeywordResolver() {}
 
-    public static void resolve(StaticScope staticScope, UserKeyword keyword, ErrorManager errorManager){
+    public static void resolve(StaticScope scope, UserKeyword keyword, ErrorManager errors){
+        keyword.getSetup().flatMap(lu.uni.serval.ikora.core.model.TestProcessing::getCall)
+                .ifPresent(c -> CallResolver.resolve(scope, c, errors));
+        keyword.getTearDown().flatMap(lu.uni.serval.ikora.core.model.TestProcessing::getCall)
+                .ifPresent(c -> CallResolver.resolve(scope, c, errors));
         for (Step step: keyword) {
-            StepResolver.resolve(staticScope, step, errorManager);
+            StepResolver.resolve(scope, step, errors);
         }
     }
 }

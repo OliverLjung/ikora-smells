@@ -103,6 +103,14 @@ public class ErrorManager {
         libraryErrors.add(new LibraryError(message, library));
     }
 
+    public Map<Source, Errors> getSourceErrors() {
+        return java.util.Collections.unmodifiableMap(sourceErrors);
+    }
+
+    public Set<LibraryError> getLibraryErrors() {
+        return java.util.Collections.unmodifiableSet(libraryErrors);
+    }
+
     public boolean isEmpty() {
         return sourceErrors.isEmpty() && libraryErrors.isEmpty() && inMemory.isEmpty();
     }

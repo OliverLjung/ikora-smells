@@ -28,7 +28,7 @@ class DictionaryVariableTest {
         assertTrue(test1.matches(Token.fromString("&{TEST1}")));
         assertTrue(test1.matches(Token.fromString("&{TEST_1}")));
         assertTrue(test1.matches(Token.fromString("&{TEST 1}")));
-        assertFalse(test1.matches(Token.fromString("${test1}")));
+        assertTrue(test1.matches(Token.fromString("${test1}")));
         assertFalse(test1.matches(Token.fromString("@{test1}")));
     }
 }

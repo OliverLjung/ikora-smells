@@ -23,11 +23,14 @@ package lu.uni.serval.ikora.smells;
 import lu.uni.serval.ikora.smells.checks.*;
 
 import lu.uni.serval.ikora.core.model.TestCase;
+import lu.uni.serval.ikora.core.model.SuiteAnalysisContext;
 
 import java.util.*;
+import java.util.concurrent.Callable;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
-import java.util.concurrent.ThreadPoolExecutor;
-import java.util.concurrent.TimeUnit;
+import java.util.concurrent.Future;
 
 public class SmellDetector {
     private static final EnumMap<SmellMetric.Type, SmellCheck> smellChecks;
@@ -62,19 +65,69 @@ public class SmellDetector {
     }
 
     public SmellResults computeMetrics(TestCase testCase, SmellConfiguration configuration) throws InterruptedException {
-        final SmellResults results = new SmellResults();
+        try(MetricsSession session = openSession()) {
+            return session.computeMetrics(testCase, configuration);
+        }
+    }
 
-        int processors = Runtime.getRuntime().availableProcessors();
-        final ThreadPoolExecutor executor = (ThreadPoolExecutor) Executors.newFixedThreadPool(processors);
+    /** Reuse workers across a batch while keeping each test's invocation state separate. */
+    public MetricsSession openSession() {
+        return new MetricsSession();
+    }
 
-        for(SmellMetric.Type type: smellsToDetect){
-            executor.execute(() -> results.add(smellChecks.get(type).computeMetric(testCase, configuration)));
+    public final class MetricsSession implements AutoCloseable {
+        private final int workers = Math.max(1, Math.min(smellsToDetect.size(), Runtime.getRuntime().availableProcessors()));
+        private ExecutorService executor = Executors.newFixedThreadPool(workers);
+
+        public SmellResults computeMetrics(TestCase testCase, SmellConfiguration configuration) throws InterruptedException {
+            return computeMetrics(testCase, configuration, false);
         }
 
-        executor.shutdown();
-        executor.awaitTermination(5, TimeUnit.HOURS);
+        public SmellResults computeMetricsRetainingFailures(TestCase testCase, SmellConfiguration configuration) throws InterruptedException {
+            return computeMetrics(testCase, configuration, true);
+        }
 
-        return results;
+        private SmellResults computeMetrics(TestCase testCase, SmellConfiguration configuration,
+                                            boolean retainFailures) throws InterruptedException {
+            var invocation = SuiteAnalysisContext.snapshotForTest(testCase);
+            List<Callable<SmellResult>> tasks = new ArrayList<>(smellsToDetect.size());
+            var types = List.copyOf(smellsToDetect);
+            for(SmellMetric.Type type: types) {
+                tasks.add(() -> {
+                    try(SuiteAnalysisContext context = SuiteAnalysisContext.restore(invocation)) {
+                        return smellChecks.get(type).computeMetric(testCase, configuration);
+                    }
+                });
+            }
+
+            var results = new SmellResults();
+            try(var progress = SuiteAnalysisContext.progress(invocation, "smells")) {
+                List<Future<SmellResult>> completed = executor.invokeAll(tasks);
+                for(int i = 0; i < completed.size(); i++) {
+                    try {
+                        results.add(completed.get(i).get());
+                    } catch(ExecutionException e) {
+                        if(!retainFailures) throw new IllegalStateException("Smell detection failed for " + testCase.getName()
+                                + " (" + e.getCause() + ")", e.getCause());
+                        results.addFailure(types.get(i), e.getCause());
+                    }
+                }
+                progress.completed();
+            } catch(InterruptedException e) {
+                restartWorkers();
+                throw e;
+            }
+            return results;
+        }
+
+        private void restartWorkers() {
+            executor.shutdownNow();
+            executor = Executors.newFixedThreadPool(workers);
+        }
+
+        @Override public void close() {
+            executor.shutdownNow();
+        }
     }
 
     public int getNumberMetrics(){

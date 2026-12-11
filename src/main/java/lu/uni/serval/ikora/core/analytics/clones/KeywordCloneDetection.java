@@ -19,6 +19,8 @@ package lu.uni.serval.ikora.core.analytics.clones;
 import lu.uni.serval.ikora.core.model.*;
 
 import java.util.*;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 public class KeywordCloneDetection {
     private final Set<Project> projects;
@@ -50,36 +52,43 @@ public class KeywordCloneDetection {
 
     private Clones<KeywordDefinition> run(){
         List<CloneHash> nodes = new ArrayList<>();
-
-        for(Project project: projects){
-            for(KeywordDefinition testCase: project.getTestCases()){
-                nodes.add(new CloneHash(testCase));
-            }
-
-            for(KeywordDefinition userKeyword: project.getUserKeywords()){
-                nodes.add(new CloneHash(userKeyword));
-            }
+        for (Project project : projects) {
+            Stream.concat(project.getTestCases().stream(), project.getUserKeywords().stream())
+                    .filter(keyword -> keyword.getStepCount() > 1)
+                    .map(CloneHash::new)
+                    .forEach(nodes::add);
         }
 
-        int size = nodes.size();
-
-        for(int i = 0; i < size; ++i){
-            CloneHash c1 = nodes.get(i);
-
-            for(int j = i + 1; j < size; ++j){
-                CloneHash c2 = nodes.get(j);
-
-                Clones.Type cloneType = getCloneType(c1, c2);
-
-                if(cloneType != Clones.Type.NONE){
-                    int hash = c1.getHash(cloneType);
-                    clones.update(c1.keyword, c2.keyword, hash, cloneType);
+        for (Clones.Type type : List.of(Clones.Type.TYPE_1, Clones.Type.TYPE_2, Clones.Type.TYPE_3)) {
+            Map<Integer, List<CloneHash>> groups = nodes.stream().collect(Collectors.groupingBy(node -> node.getHash(type)));
+            for (Map.Entry<Integer, List<CloneHash>> group : groups.entrySet()) {
+                if (group.getValue().size() > 1) {
+                    clones.addCluster(group.getKey(), type, matchingMembers(type, group.getValue()));
                 }
             }
         }
-
         return clones;
     }
+
+    private static List<KeywordDefinition> matchingMembers(Clones.Type type, List<CloneHash> members) {
+        if (type == Clones.Type.TYPE_1) {
+            return members.stream().map(node -> node.keyword).toList();
+        }
+        if (type == Clones.Type.TYPE_2) {
+            int firstType1 = members.get(0).type1;
+            return members.stream().allMatch(node -> node.type1 == firstType1)
+                    ? List.of() : members.stream().map(node -> node.keyword).toList();
+        }
+        // A type 3 member needs a partner differing in both stronger hashes.
+        var sameType1 = members.stream().collect(Collectors.groupingBy(node -> node.type1, Collectors.counting()));
+        var sameType2 = members.stream().collect(Collectors.groupingBy(node -> node.type2, Collectors.counting()));
+        var sameBoth = members.stream().collect(Collectors.groupingBy(CloneHash::strongerHashes, Collectors.counting()));
+        return members.stream()
+                .filter(node -> members.size() > sameType1.get(node.type1) + sameType2.get(node.type2) - sameBoth.get(node.strongerHashes()))
+                .map(node -> node.keyword).toList();
+    }
+
+    private record StrongerHashes(int type1, int type2) {}
 
     private static Clones.Type getCloneType(CloneHash c1, CloneHash c2){
         if(isTooShort(c1.keyword, c2.keyword)){
@@ -114,6 +123,10 @@ public class KeywordCloneDetection {
             this.type1 = hash(Clones.Type.TYPE_1);
             this.type2 = hash(Clones.Type.TYPE_2);
             this.type3 = hash(Clones.Type.TYPE_3);
+        }
+
+        private StrongerHashes strongerHashes() {
+            return new StrongerHashes(type1, type2);
         }
 
         private int hash(Clones.Type type){
@@ -184,6 +197,11 @@ public class KeywordCloneDetection {
         }
 
         private void appendCall(StringBuilder builder, Step step){
+            if(step instanceof ControlBlock){
+                ControlBlock block = (ControlBlock) step;
+                builder.append(block.getKind()).append(":").append(block.getLoopMode()).append(":")
+                        .append(block.getIterators().size()).append(":").append(block.getArgumentList().size()).append("\t");
+            }
             if(step instanceof ForLoop){
                 builder.append("FOR:\t");
             }

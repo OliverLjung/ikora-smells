@@ -1,0 +1,1625 @@
+{
+  "robotVersion": "7.5",
+  "source": "https://github.com/robotframework/robotframework/blob/v7.5/src/robot/libraries/BuiltIn.py",
+  "signatures": {
+    "Call Method": [
+      {
+        "name": "object",
+        "kind": "POSITIONAL_OR_NAMED"
+      },
+      {
+        "name": "method_name",
+        "kind": "POSITIONAL_OR_NAMED"
+      },
+      {
+        "name": "args",
+        "kind": "VAR_POSITIONAL"
+      },
+      {
+        "name": "kwargs",
+        "kind": "VAR_NAMED"
+      }
+    ],
+    "Catenate": [
+      {
+        "name": "items",
+        "kind": "VAR_POSITIONAL"
+      }
+    ],
+    "Comment": [
+      {
+        "name": "messages",
+        "kind": "VAR_POSITIONAL"
+      }
+    ],
+    "Continue For Loop": [],
+    "Continue For Loop If": [
+      {
+        "name": "condition",
+        "kind": "POSITIONAL_OR_NAMED"
+      }
+    ],
+    "Convert To Binary": [
+      {
+        "name": "item",
+        "kind": "POSITIONAL_OR_NAMED"
+      },
+      {
+        "name": "base",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "None"
+      },
+      {
+        "name": "prefix",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "None"
+      },
+      {
+        "name": "length",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "None"
+      }
+    ],
+    "Convert To Boolean": [
+      {
+        "name": "item",
+        "kind": "POSITIONAL_OR_NAMED"
+      }
+    ],
+    "Convert To Bytes": [
+      {
+        "name": "input",
+        "kind": "POSITIONAL_OR_NAMED"
+      },
+      {
+        "name": "input_type",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "text"
+      }
+    ],
+    "Convert To Hex": [
+      {
+        "name": "item",
+        "kind": "POSITIONAL_OR_NAMED"
+      },
+      {
+        "name": "base",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "None"
+      },
+      {
+        "name": "prefix",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "None"
+      },
+      {
+        "name": "length",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "None"
+      },
+      {
+        "name": "lowercase",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "False"
+      }
+    ],
+    "Convert To Integer": [
+      {
+        "name": "item",
+        "kind": "POSITIONAL_OR_NAMED"
+      },
+      {
+        "name": "base",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "None"
+      }
+    ],
+    "Convert To Number": [
+      {
+        "name": "item",
+        "kind": "POSITIONAL_OR_NAMED"
+      },
+      {
+        "name": "precision",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "None"
+      }
+    ],
+    "Convert To Octal": [
+      {
+        "name": "item",
+        "kind": "POSITIONAL_OR_NAMED"
+      },
+      {
+        "name": "base",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "None"
+      },
+      {
+        "name": "prefix",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "None"
+      },
+      {
+        "name": "length",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "None"
+      }
+    ],
+    "Convert To String": [
+      {
+        "name": "item",
+        "kind": "POSITIONAL_OR_NAMED"
+      }
+    ],
+    "Create Dictionary": [
+      {
+        "name": "items",
+        "kind": "VAR_POSITIONAL"
+      }
+    ],
+    "Create List": [
+      {
+        "name": "items",
+        "kind": "VAR_POSITIONAL"
+      }
+    ],
+    "Evaluate": [
+      {
+        "name": "expression",
+        "kind": "POSITIONAL_OR_NAMED"
+      },
+      {
+        "name": "modules",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "None"
+      },
+      {
+        "name": "namespace",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "None"
+      }
+    ],
+    "Exit For Loop": [],
+    "Exit For Loop If": [
+      {
+        "name": "condition",
+        "kind": "POSITIONAL_OR_NAMED"
+      }
+    ],
+    "Fail": [
+      {
+        "name": "msg",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "None"
+      },
+      {
+        "name": "tags",
+        "kind": "VAR_POSITIONAL"
+      }
+    ],
+    "Fatal Error": [
+      {
+        "name": "msg",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "None"
+      }
+    ],
+    "Get Count": [
+      {
+        "name": "container",
+        "kind": "POSITIONAL_OR_NAMED"
+      },
+      {
+        "name": "item",
+        "kind": "POSITIONAL_OR_NAMED"
+      }
+    ],
+    "Get Length": [
+      {
+        "name": "item",
+        "kind": "POSITIONAL_OR_NAMED"
+      }
+    ],
+    "Get Library Instance": [
+      {
+        "name": "name",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "None"
+      },
+      {
+        "name": "all",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "False"
+      }
+    ],
+    "Get Time": [
+      {
+        "name": "format",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "timestamp"
+      },
+      {
+        "name": "time_",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "NOW"
+      }
+    ],
+    "Get Variable Value": [
+      {
+        "name": "name",
+        "kind": "POSITIONAL_OR_NAMED"
+      },
+      {
+        "name": "default",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "None"
+      }
+    ],
+    "Get Variables": [
+      {
+        "name": "no_decoration",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "False"
+      }
+    ],
+    "Import Library": [
+      {
+        "name": "name",
+        "kind": "POSITIONAL_OR_NAMED"
+      },
+      {
+        "name": "args",
+        "kind": "VAR_POSITIONAL"
+      }
+    ],
+    "Import Resource": [
+      {
+        "name": "path",
+        "kind": "POSITIONAL_OR_NAMED"
+      }
+    ],
+    "Import Variables": [
+      {
+        "name": "path",
+        "kind": "POSITIONAL_OR_NAMED"
+      },
+      {
+        "name": "args",
+        "kind": "VAR_POSITIONAL"
+      }
+    ],
+    "Keyword Should Exist": [
+      {
+        "name": "name",
+        "kind": "POSITIONAL_OR_NAMED"
+      },
+      {
+        "name": "msg",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "None"
+      }
+    ],
+    "Length Should Be": [
+      {
+        "name": "item",
+        "kind": "POSITIONAL_OR_NAMED"
+      },
+      {
+        "name": "length",
+        "kind": "POSITIONAL_OR_NAMED"
+      },
+      {
+        "name": "msg",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "None"
+      }
+    ],
+    "Log": [
+      {
+        "name": "message",
+        "kind": "POSITIONAL_OR_NAMED"
+      },
+      {
+        "name": "level",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "INFO"
+      },
+      {
+        "name": "html",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "False"
+      },
+      {
+        "name": "console",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "None"
+      },
+      {
+        "name": "repr",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "DEPRECATED"
+      },
+      {
+        "name": "formatter",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "str"
+      }
+    ],
+    "Log Many": [
+      {
+        "name": "messages",
+        "kind": "VAR_POSITIONAL"
+      }
+    ],
+    "Log To Console": [
+      {
+        "name": "message",
+        "kind": "POSITIONAL_OR_NAMED"
+      },
+      {
+        "name": "stream",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "stdout"
+      },
+      {
+        "name": "no_newline",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "False"
+      },
+      {
+        "name": "format",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "None"
+      }
+    ],
+    "Log Variables": [
+      {
+        "name": "level",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "INFO"
+      }
+    ],
+    "No Operation": [],
+    "Pass Execution": [
+      {
+        "name": "message",
+        "kind": "POSITIONAL_OR_NAMED"
+      },
+      {
+        "name": "tags",
+        "kind": "VAR_POSITIONAL"
+      }
+    ],
+    "Pass Execution If": [
+      {
+        "name": "condition",
+        "kind": "POSITIONAL_OR_NAMED"
+      },
+      {
+        "name": "message",
+        "kind": "POSITIONAL_OR_NAMED"
+      },
+      {
+        "name": "tags",
+        "kind": "VAR_POSITIONAL"
+      }
+    ],
+    "Regexp Escape": [
+      {
+        "name": "strings",
+        "kind": "VAR_POSITIONAL"
+      }
+    ],
+    "Reload Library": [
+      {
+        "name": "name_or_instance",
+        "kind": "POSITIONAL_OR_NAMED"
+      }
+    ],
+    "Remove Tags": [
+      {
+        "name": "tags",
+        "kind": "VAR_POSITIONAL"
+      }
+    ],
+    "Repeat Keyword": [
+      {
+        "name": "repeat",
+        "kind": "POSITIONAL_ONLY"
+      },
+      {
+        "name": "name",
+        "kind": "POSITIONAL_ONLY"
+      },
+      {
+        "name": "args",
+        "kind": "VAR_POSITIONAL"
+      }
+    ],
+    "Replace Variables": [
+      {
+        "name": "text",
+        "kind": "POSITIONAL_OR_NAMED"
+      }
+    ],
+    "Reset Log Level": [],
+    "Return From Keyword": [
+      {
+        "name": "return_values",
+        "kind": "VAR_POSITIONAL"
+      }
+    ],
+    "Return From Keyword If": [
+      {
+        "name": "condition",
+        "kind": "POSITIONAL_OR_NAMED"
+      },
+      {
+        "name": "return_values",
+        "kind": "VAR_POSITIONAL"
+      }
+    ],
+    "Run Keyword": [
+      {
+        "name": "name",
+        "kind": "POSITIONAL_ONLY"
+      },
+      {
+        "name": "args",
+        "kind": "VAR_POSITIONAL"
+      }
+    ],
+    "Run Keyword And Continue On Failure": [
+      {
+        "name": "name",
+        "kind": "POSITIONAL_ONLY"
+      },
+      {
+        "name": "args",
+        "kind": "VAR_POSITIONAL"
+      }
+    ],
+    "Run Keyword And Expect Error": [
+      {
+        "name": "expected_error",
+        "kind": "POSITIONAL_ONLY"
+      },
+      {
+        "name": "name",
+        "kind": "POSITIONAL_ONLY"
+      },
+      {
+        "name": "args",
+        "kind": "VAR_POSITIONAL"
+      }
+    ],
+    "Run Keyword And Ignore Error": [
+      {
+        "name": "name",
+        "kind": "POSITIONAL_ONLY"
+      },
+      {
+        "name": "args",
+        "kind": "VAR_POSITIONAL"
+      }
+    ],
+    "Run Keyword And Return": [
+      {
+        "name": "name",
+        "kind": "POSITIONAL_ONLY"
+      },
+      {
+        "name": "args",
+        "kind": "VAR_POSITIONAL"
+      }
+    ],
+    "Run Keyword And Return If": [
+      {
+        "name": "condition",
+        "kind": "POSITIONAL_ONLY"
+      },
+      {
+        "name": "name",
+        "kind": "POSITIONAL_ONLY"
+      },
+      {
+        "name": "args",
+        "kind": "VAR_POSITIONAL"
+      }
+    ],
+    "Run Keyword And Return Status": [
+      {
+        "name": "name",
+        "kind": "POSITIONAL_ONLY"
+      },
+      {
+        "name": "args",
+        "kind": "VAR_POSITIONAL"
+      }
+    ],
+    "Run Keyword And Warn On Failure": [
+      {
+        "name": "name",
+        "kind": "POSITIONAL_ONLY"
+      },
+      {
+        "name": "args",
+        "kind": "VAR_POSITIONAL"
+      }
+    ],
+    "Run Keyword If": [
+      {
+        "name": "condition",
+        "kind": "POSITIONAL_ONLY"
+      },
+      {
+        "name": "name",
+        "kind": "POSITIONAL_ONLY"
+      },
+      {
+        "name": "args",
+        "kind": "VAR_POSITIONAL"
+      }
+    ],
+    "Run Keyword If All Tests Passed": [
+      {
+        "name": "name",
+        "kind": "POSITIONAL_ONLY"
+      },
+      {
+        "name": "args",
+        "kind": "VAR_POSITIONAL"
+      }
+    ],
+    "Run Keyword If Any Tests Failed": [
+      {
+        "name": "name",
+        "kind": "POSITIONAL_ONLY"
+      },
+      {
+        "name": "args",
+        "kind": "VAR_POSITIONAL"
+      }
+    ],
+    "Run Keyword If Test Failed": [
+      {
+        "name": "name",
+        "kind": "POSITIONAL_ONLY"
+      },
+      {
+        "name": "args",
+        "kind": "VAR_POSITIONAL"
+      }
+    ],
+    "Run Keyword If Test Passed": [
+      {
+        "name": "name",
+        "kind": "POSITIONAL_ONLY"
+      },
+      {
+        "name": "args",
+        "kind": "VAR_POSITIONAL"
+      }
+    ],
+    "Run Keyword If Timeout Occurred": [
+      {
+        "name": "name",
+        "kind": "POSITIONAL_ONLY"
+      },
+      {
+        "name": "args",
+        "kind": "VAR_POSITIONAL"
+      }
+    ],
+    "Run Keyword Unless": [
+      {
+        "name": "condition",
+        "kind": "POSITIONAL_ONLY"
+      },
+      {
+        "name": "name",
+        "kind": "POSITIONAL_ONLY"
+      },
+      {
+        "name": "args",
+        "kind": "VAR_POSITIONAL"
+      }
+    ],
+    "Run Keywords": [
+      {
+        "name": "names_and_args",
+        "kind": "VAR_POSITIONAL"
+      }
+    ],
+    "Set Global Variable": [
+      {
+        "name": "name",
+        "kind": "POSITIONAL_ONLY"
+      },
+      {
+        "name": "values",
+        "kind": "VAR_POSITIONAL"
+      }
+    ],
+    "Set Library Search Order": [
+      {
+        "name": "search_order",
+        "kind": "VAR_POSITIONAL"
+      }
+    ],
+    "Set Local Variable": [
+      {
+        "name": "name",
+        "kind": "POSITIONAL_ONLY"
+      },
+      {
+        "name": "values",
+        "kind": "VAR_POSITIONAL"
+      }
+    ],
+    "Set Log Level": [
+      {
+        "name": "level",
+        "kind": "POSITIONAL_OR_NAMED"
+      }
+    ],
+    "Set Suite Documentation": [
+      {
+        "name": "doc",
+        "kind": "POSITIONAL_OR_NAMED"
+      },
+      {
+        "name": "append",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "False"
+      },
+      {
+        "name": "top",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "False"
+      },
+      {
+        "name": "separator",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "\\ \\"
+      }
+    ],
+    "Set Suite Metadata": [
+      {
+        "name": "name",
+        "kind": "POSITIONAL_OR_NAMED"
+      },
+      {
+        "name": "value",
+        "kind": "POSITIONAL_OR_NAMED"
+      },
+      {
+        "name": "append",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "False"
+      },
+      {
+        "name": "top",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "False"
+      },
+      {
+        "name": "separator",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "\\ \\"
+      }
+    ],
+    "Set Suite Variable": [
+      {
+        "name": "name",
+        "kind": "POSITIONAL_ONLY"
+      },
+      {
+        "name": "values",
+        "kind": "VAR_POSITIONAL"
+      }
+    ],
+    "Set Tags": [
+      {
+        "name": "tags",
+        "kind": "VAR_POSITIONAL"
+      }
+    ],
+    "Set Task Metadata": [
+      {
+        "name": "name",
+        "kind": "POSITIONAL_OR_NAMED"
+      },
+      {
+        "name": "value",
+        "kind": "POSITIONAL_OR_NAMED"
+      },
+      {
+        "name": "append",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "False"
+      },
+      {
+        "name": "separator",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "\\ \\"
+      }
+    ],
+    "Set Task Variable": [
+      {
+        "name": "name",
+        "kind": "POSITIONAL_ONLY"
+      },
+      {
+        "name": "values",
+        "kind": "VAR_POSITIONAL"
+      }
+    ],
+    "Set Test Documentation": [
+      {
+        "name": "doc",
+        "kind": "POSITIONAL_OR_NAMED"
+      },
+      {
+        "name": "append",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "False"
+      },
+      {
+        "name": "separator",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "\\ \\"
+      }
+    ],
+    "Set Test Message": [
+      {
+        "name": "message",
+        "kind": "POSITIONAL_OR_NAMED"
+      },
+      {
+        "name": "append",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "False"
+      },
+      {
+        "name": "separator",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "\\ \\"
+      }
+    ],
+    "Set Test Metadata": [
+      {
+        "name": "name",
+        "kind": "POSITIONAL_OR_NAMED"
+      },
+      {
+        "name": "value",
+        "kind": "POSITIONAL_OR_NAMED"
+      },
+      {
+        "name": "append",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "False"
+      },
+      {
+        "name": "separator",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "\\ \\"
+      }
+    ],
+    "Set Test Variable": [
+      {
+        "name": "name",
+        "kind": "POSITIONAL_ONLY"
+      },
+      {
+        "name": "values",
+        "kind": "VAR_POSITIONAL"
+      }
+    ],
+    "Set Variable": [
+      {
+        "name": "values",
+        "kind": "VAR_POSITIONAL"
+      }
+    ],
+    "Set Variable If": [
+      {
+        "name": "condition",
+        "kind": "POSITIONAL_ONLY"
+      },
+      {
+        "name": "values",
+        "kind": "VAR_POSITIONAL"
+      }
+    ],
+    "Should Be Empty": [
+      {
+        "name": "item",
+        "kind": "POSITIONAL_OR_NAMED"
+      },
+      {
+        "name": "msg",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "None"
+      }
+    ],
+    "Should Be Equal": [
+      {
+        "name": "first",
+        "kind": "POSITIONAL_OR_NAMED"
+      },
+      {
+        "name": "second",
+        "kind": "POSITIONAL_OR_NAMED"
+      },
+      {
+        "name": "msg",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "None"
+      },
+      {
+        "name": "values",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "True"
+      },
+      {
+        "name": "ignore_case",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "False"
+      },
+      {
+        "name": "formatter",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "str"
+      },
+      {
+        "name": "strip_spaces",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "False"
+      },
+      {
+        "name": "collapse_spaces",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "False"
+      },
+      {
+        "name": "type",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "None"
+      },
+      {
+        "name": "types",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "None"
+      }
+    ],
+    "Should Be Equal As Integers": [
+      {
+        "name": "first",
+        "kind": "POSITIONAL_OR_NAMED"
+      },
+      {
+        "name": "second",
+        "kind": "POSITIONAL_OR_NAMED"
+      },
+      {
+        "name": "msg",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "None"
+      },
+      {
+        "name": "values",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "True"
+      },
+      {
+        "name": "base",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "None"
+      }
+    ],
+    "Should Be Equal As Numbers": [
+      {
+        "name": "first",
+        "kind": "POSITIONAL_OR_NAMED"
+      },
+      {
+        "name": "second",
+        "kind": "POSITIONAL_OR_NAMED"
+      },
+      {
+        "name": "msg",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "None"
+      },
+      {
+        "name": "values",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "True"
+      },
+      {
+        "name": "precision",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "6"
+      }
+    ],
+    "Should Be Equal As Strings": [
+      {
+        "name": "first",
+        "kind": "POSITIONAL_OR_NAMED"
+      },
+      {
+        "name": "second",
+        "kind": "POSITIONAL_OR_NAMED"
+      },
+      {
+        "name": "msg",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "None"
+      },
+      {
+        "name": "values",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "True"
+      },
+      {
+        "name": "ignore_case",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "False"
+      },
+      {
+        "name": "strip_spaces",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "False"
+      },
+      {
+        "name": "formatter",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "str"
+      },
+      {
+        "name": "collapse_spaces",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "False"
+      }
+    ],
+    "Should Be True": [
+      {
+        "name": "condition",
+        "kind": "POSITIONAL_OR_NAMED"
+      },
+      {
+        "name": "msg",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "None"
+      }
+    ],
+    "Should Contain": [
+      {
+        "name": "container",
+        "kind": "POSITIONAL_OR_NAMED"
+      },
+      {
+        "name": "item",
+        "kind": "POSITIONAL_OR_NAMED"
+      },
+      {
+        "name": "msg",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "None"
+      },
+      {
+        "name": "values",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "True"
+      },
+      {
+        "name": "ignore_case",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "False"
+      },
+      {
+        "name": "strip_spaces",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "False"
+      },
+      {
+        "name": "collapse_spaces",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "False"
+      }
+    ],
+    "Should Contain Any": [
+      {
+        "name": "container",
+        "kind": "POSITIONAL_OR_NAMED"
+      },
+      {
+        "name": "items",
+        "kind": "VAR_POSITIONAL"
+      },
+      {
+        "name": "msg",
+        "kind": "NAMED_ONLY",
+        "default": "None"
+      },
+      {
+        "name": "values",
+        "kind": "NAMED_ONLY",
+        "default": "True"
+      },
+      {
+        "name": "ignore_case",
+        "kind": "NAMED_ONLY",
+        "default": "False"
+      },
+      {
+        "name": "strip_spaces",
+        "kind": "NAMED_ONLY",
+        "default": "False"
+      },
+      {
+        "name": "collapse_spaces",
+        "kind": "NAMED_ONLY",
+        "default": "False"
+      }
+    ],
+    "Should Contain X Times": [
+      {
+        "name": "container",
+        "kind": "POSITIONAL_OR_NAMED"
+      },
+      {
+        "name": "item",
+        "kind": "POSITIONAL_OR_NAMED"
+      },
+      {
+        "name": "count",
+        "kind": "POSITIONAL_OR_NAMED"
+      },
+      {
+        "name": "msg",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "None"
+      },
+      {
+        "name": "ignore_case",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "False"
+      },
+      {
+        "name": "strip_spaces",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "False"
+      },
+      {
+        "name": "collapse_spaces",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "False"
+      }
+    ],
+    "Should End With": [
+      {
+        "name": "str1",
+        "kind": "POSITIONAL_OR_NAMED"
+      },
+      {
+        "name": "str2",
+        "kind": "POSITIONAL_OR_NAMED"
+      },
+      {
+        "name": "msg",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "None"
+      },
+      {
+        "name": "values",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "True"
+      },
+      {
+        "name": "ignore_case",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "False"
+      },
+      {
+        "name": "strip_spaces",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "False"
+      },
+      {
+        "name": "collapse_spaces",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "False"
+      }
+    ],
+    "Should Match": [
+      {
+        "name": "string",
+        "kind": "POSITIONAL_OR_NAMED"
+      },
+      {
+        "name": "pattern",
+        "kind": "POSITIONAL_OR_NAMED"
+      },
+      {
+        "name": "msg",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "None"
+      },
+      {
+        "name": "values",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "True"
+      },
+      {
+        "name": "ignore_case",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "False"
+      }
+    ],
+    "Should Match Regexp": [
+      {
+        "name": "string",
+        "kind": "POSITIONAL_OR_NAMED"
+      },
+      {
+        "name": "pattern",
+        "kind": "POSITIONAL_OR_NAMED"
+      },
+      {
+        "name": "msg",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "None"
+      },
+      {
+        "name": "values",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "True"
+      },
+      {
+        "name": "flags",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "None"
+      }
+    ],
+    "Should Not Be Empty": [
+      {
+        "name": "item",
+        "kind": "POSITIONAL_OR_NAMED"
+      },
+      {
+        "name": "msg",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "None"
+      }
+    ],
+    "Should Not Be Equal": [
+      {
+        "name": "first",
+        "kind": "POSITIONAL_OR_NAMED"
+      },
+      {
+        "name": "second",
+        "kind": "POSITIONAL_OR_NAMED"
+      },
+      {
+        "name": "msg",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "None"
+      },
+      {
+        "name": "values",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "True"
+      },
+      {
+        "name": "ignore_case",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "False"
+      },
+      {
+        "name": "strip_spaces",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "False"
+      },
+      {
+        "name": "collapse_spaces",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "False"
+      }
+    ],
+    "Should Not Be Equal As Integers": [
+      {
+        "name": "first",
+        "kind": "POSITIONAL_OR_NAMED"
+      },
+      {
+        "name": "second",
+        "kind": "POSITIONAL_OR_NAMED"
+      },
+      {
+        "name": "msg",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "None"
+      },
+      {
+        "name": "values",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "True"
+      },
+      {
+        "name": "base",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "None"
+      }
+    ],
+    "Should Not Be Equal As Numbers": [
+      {
+        "name": "first",
+        "kind": "POSITIONAL_OR_NAMED"
+      },
+      {
+        "name": "second",
+        "kind": "POSITIONAL_OR_NAMED"
+      },
+      {
+        "name": "msg",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "None"
+      },
+      {
+        "name": "values",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "True"
+      },
+      {
+        "name": "precision",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "6"
+      }
+    ],
+    "Should Not Be Equal As Strings": [
+      {
+        "name": "first",
+        "kind": "POSITIONAL_OR_NAMED"
+      },
+      {
+        "name": "second",
+        "kind": "POSITIONAL_OR_NAMED"
+      },
+      {
+        "name": "msg",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "None"
+      },
+      {
+        "name": "values",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "True"
+      },
+      {
+        "name": "ignore_case",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "False"
+      },
+      {
+        "name": "strip_spaces",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "False"
+      },
+      {
+        "name": "collapse_spaces",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "False"
+      }
+    ],
+    "Should Not Be True": [
+      {
+        "name": "condition",
+        "kind": "POSITIONAL_OR_NAMED"
+      },
+      {
+        "name": "msg",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "None"
+      }
+    ],
+    "Should Not Contain": [
+      {
+        "name": "container",
+        "kind": "POSITIONAL_OR_NAMED"
+      },
+      {
+        "name": "item",
+        "kind": "POSITIONAL_OR_NAMED"
+      },
+      {
+        "name": "msg",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "None"
+      },
+      {
+        "name": "values",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "True"
+      },
+      {
+        "name": "ignore_case",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "False"
+      },
+      {
+        "name": "strip_spaces",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "False"
+      },
+      {
+        "name": "collapse_spaces",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "False"
+      }
+    ],
+    "Should Not Contain Any": [
+      {
+        "name": "container",
+        "kind": "POSITIONAL_OR_NAMED"
+      },
+      {
+        "name": "items",
+        "kind": "VAR_POSITIONAL"
+      },
+      {
+        "name": "msg",
+        "kind": "NAMED_ONLY",
+        "default": "None"
+      },
+      {
+        "name": "values",
+        "kind": "NAMED_ONLY",
+        "default": "True"
+      },
+      {
+        "name": "ignore_case",
+        "kind": "NAMED_ONLY",
+        "default": "False"
+      },
+      {
+        "name": "strip_spaces",
+        "kind": "NAMED_ONLY",
+        "default": "False"
+      },
+      {
+        "name": "collapse_spaces",
+        "kind": "NAMED_ONLY",
+        "default": "False"
+      }
+    ],
+    "Should Not End With": [
+      {
+        "name": "str1",
+        "kind": "POSITIONAL_OR_NAMED"
+      },
+      {
+        "name": "str2",
+        "kind": "POSITIONAL_OR_NAMED"
+      },
+      {
+        "name": "msg",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "None"
+      },
+      {
+        "name": "values",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "True"
+      },
+      {
+        "name": "ignore_case",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "False"
+      },
+      {
+        "name": "strip_spaces",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "False"
+      },
+      {
+        "name": "collapse_spaces",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "False"
+      }
+    ],
+    "Should Not Match": [
+      {
+        "name": "string",
+        "kind": "POSITIONAL_OR_NAMED"
+      },
+      {
+        "name": "pattern",
+        "kind": "POSITIONAL_OR_NAMED"
+      },
+      {
+        "name": "msg",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "None"
+      },
+      {
+        "name": "values",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "True"
+      },
+      {
+        "name": "ignore_case",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "False"
+      }
+    ],
+    "Should Not Match Regexp": [
+      {
+        "name": "string",
+        "kind": "POSITIONAL_OR_NAMED"
+      },
+      {
+        "name": "pattern",
+        "kind": "POSITIONAL_OR_NAMED"
+      },
+      {
+        "name": "msg",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "None"
+      },
+      {
+        "name": "values",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "True"
+      },
+      {
+        "name": "flags",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "None"
+      }
+    ],
+    "Should Not Start With": [
+      {
+        "name": "str1",
+        "kind": "POSITIONAL_OR_NAMED"
+      },
+      {
+        "name": "str2",
+        "kind": "POSITIONAL_OR_NAMED"
+      },
+      {
+        "name": "msg",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "None"
+      },
+      {
+        "name": "values",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "True"
+      },
+      {
+        "name": "ignore_case",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "False"
+      },
+      {
+        "name": "strip_spaces",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "False"
+      },
+      {
+        "name": "collapse_spaces",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "False"
+      }
+    ],
+    "Should Start With": [
+      {
+        "name": "str1",
+        "kind": "POSITIONAL_OR_NAMED"
+      },
+      {
+        "name": "str2",
+        "kind": "POSITIONAL_OR_NAMED"
+      },
+      {
+        "name": "msg",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "None"
+      },
+      {
+        "name": "values",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "True"
+      },
+      {
+        "name": "ignore_case",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "False"
+      },
+      {
+        "name": "strip_spaces",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "False"
+      },
+      {
+        "name": "collapse_spaces",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "False"
+      }
+    ],
+    "Skip": [
+      {
+        "name": "msg",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "Skipped with Skip keyword."
+      }
+    ],
+    "Skip If": [
+      {
+        "name": "condition",
+        "kind": "POSITIONAL_OR_NAMED"
+      },
+      {
+        "name": "msg",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "None"
+      }
+    ],
+    "Sleep": [
+      {
+        "name": "time_",
+        "kind": "POSITIONAL_OR_NAMED"
+      },
+      {
+        "name": "reason",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "None"
+      }
+    ],
+    "Variable Should Exist": [
+      {
+        "name": "name",
+        "kind": "POSITIONAL_OR_NAMED"
+      },
+      {
+        "name": "message",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "None"
+      }
+    ],
+    "Variable Should Not Exist": [
+      {
+        "name": "name",
+        "kind": "POSITIONAL_OR_NAMED"
+      },
+      {
+        "name": "message",
+        "kind": "POSITIONAL_OR_NAMED",
+        "default": "None"
+      }
+    ],
+    "Wait Until Keyword Succeeds": [
+      {
+        "name": "retry",
+        "kind": "POSITIONAL_ONLY"
+      },
+      {
+        "name": "retry_interval",
+        "kind": "POSITIONAL_ONLY"
+      },
+      {
+        "name": "name",
+        "kind": "POSITIONAL_ONLY"
+      },
+      {
+        "name": "args",
+        "kind": "VAR_POSITIONAL"
+      }
+    ]
+  }
+}

@@ -41,6 +41,14 @@ public class DependencyVisitor implements NodeVisitor {
     }
 
     @Override
+    public void visit(ControlBlock block, VisitorMemory memory) {
+        VisitorUtils.traverseDependencies(this, block, memory);
+        // Native blocks are lexical containers as well as loop-variable definitions.
+        SourceNode parent = block.getAstParent();
+        if(parent != null) VisitorUtils.accept(this, parent, memory.getUpdated(block));
+    }
+
+    @Override
     public void visit(Step step, VisitorMemory memory) {
         VisitorUtils.traverseDependencies(this, step, memory);
     }

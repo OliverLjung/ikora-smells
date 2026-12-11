@@ -20,6 +20,7 @@ package lu.uni.serval.ikora.smells.visitors;
  * #L%
  */
 
+import lu.uni.serval.ikora.core.libraries.LibraryKeyword;
 import lu.uni.serval.ikora.core.analytics.visitor.VisitorMemory;
 import lu.uni.serval.ikora.core.model.*;
 import org.apache.commons.lang3.NotImplementedException;

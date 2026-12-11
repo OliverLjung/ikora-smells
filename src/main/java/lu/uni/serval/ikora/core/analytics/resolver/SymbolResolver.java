@@ -23,19 +23,21 @@ public class SymbolResolver {
     private SymbolResolver() {}
 
     public static void resolve(Project project, StaticScope staticScope, ErrorManager errorManager) {
-        for (SourceFile sourceFile : project.getSourceFiles()) {
-            for(TestCase testCase: sourceFile.getTestCases()) {
-                TestCaseResolver.resolve(staticScope, testCase, errorManager);
-            }
+        for(SourceFile sourceFile : project.getSourceFiles()) resolve(sourceFile, staticScope, errorManager);
+    }
 
-            for(UserKeyword userKeyword: sourceFile.getUserKeywords()) {
-                UserKeywordResolver.resolve(staticScope, userKeyword, errorManager);
-            }
+    public static void resolve(SourceFile sourceFile, StaticScope staticScope, ErrorManager errorManager) {
+        for(TestCase testCase: sourceFile.getTestCases()) {
+            TestCaseResolver.resolve(staticScope, testCase, errorManager);
+        }
 
-            for(VariableAssignment variableAssignment: sourceFile.getVariables()){
-                for(Argument argument: variableAssignment.getValues()){
-                    ArgumentResolver.resolve(staticScope, argument);
-                }
+        for(UserKeyword userKeyword: sourceFile.getUserKeywords()) {
+            UserKeywordResolver.resolve(staticScope, userKeyword, errorManager);
+        }
+
+        for(VariableAssignment variableAssignment: sourceFile.getVariables()){
+            for(Argument argument: variableAssignment.getValues()){
+                ArgumentResolver.resolve(staticScope, argument);
             }
         }
     }

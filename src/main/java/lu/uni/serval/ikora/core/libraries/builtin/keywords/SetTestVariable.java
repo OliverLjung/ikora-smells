@@ -20,6 +20,7 @@ import lu.uni.serval.ikora.core.analytics.visitor.FindTestCaseVisitor;
 import lu.uni.serval.ikora.core.analytics.visitor.PathMemory;
 import lu.uni.serval.ikora.core.error.ErrorManager;
 import lu.uni.serval.ikora.core.libraries.LibraryKeyword;
+import lu.uni.serval.ikora.core.libraries.builtin.ScopeVariableNames;
 import lu.uni.serval.ikora.core.model.*;
 import lu.uni.serval.ikora.core.runner.Runtime;
 import lu.uni.serval.ikora.core.runner.VariableSetter;
@@ -42,32 +43,19 @@ public class SetTestVariable extends LibraryKeyword implements ScopeModifier {
     }
     @Override
     public void modifyScope(ScopeManager manager, KeywordCall call, ErrorManager errorManager) {
-        NodeList<Argument> argumentList = call.getArgumentList();
+        try {
+            var definition = ScopeVariableNames.forScope(manager, call, errorManager, "test");
+            if(definition.isEmpty()) return;
+            Variable variable = definition.get();
+            FindTestCaseVisitor visitor = new FindTestCaseVisitor();
+            call.accept(visitor, new PathMemory());
 
-        if(argumentList.size() < 2){
-            errorManager.registerInternalError(
-                    call.getSource(),
-                    "Failed to update test scope: no argument found.",
-                    call.getRange()
-            );
-        }
-        else{
-            try {
-                Variable variable = Variable.create(argumentList.get(0).getDefinitionToken());
-
-                FindTestCaseVisitor visitor = new FindTestCaseVisitor();
-                call.accept(visitor, new PathMemory());
-
-                for(TestCase testCase: visitor.getTestCases()){
-                    manager.addToTestScope(testCase, variable);
-                }
-            } catch (Exception e) {
-                errorManager.registerInternalError(
-                        call.getSource(),
-                        "Failed to update test scope: malformed variable.",
-                        call.getRange()
-                );
+            for(TestCase testCase: visitor.getTestCases()){
+                manager.addToTestScope(testCase, variable);
             }
+        } catch (Exception e) {
+            errorManager.registerInternalError(call.getSource(), "Failed to update test scope: malformed variable.",
+                    call.getRange());
         }
     }
 }

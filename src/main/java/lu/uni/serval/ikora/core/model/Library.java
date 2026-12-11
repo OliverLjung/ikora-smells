@@ -30,6 +30,44 @@ public class Library extends SourceNode {
     private final Token label;
     private final Token name;
     private final NodeList<Value> arguments;
+    private String resolvedName;
+    private boolean resolutionAttempted;
+    private String resolvedAlias;
+
+    public String getImportAlias() {
+        if(resolvedAlias != null) return resolvedAlias;
+        return getDeclaredAlias();
+    }
+
+    public String getDeclaredAlias() {
+        int index = arguments.size() - 2;
+        if(index >= 0 && (getArgumentText(index).equalsIgnoreCase("AS")
+                || getArgumentText(index).equalsIgnoreCase("WITH NAME"))) return getArgumentText(index + 1);
+        return null;
+    }
+
+    public String getArgumentText(int index) { return argumentText(arguments.get(index)); }
+
+    private static String argumentText(SourceNode node) {
+        if(node instanceof DictionaryEntry) {
+            DictionaryEntry entry = (DictionaryEntry)node;
+            return argumentText(entry.getKey()) + "=" + argumentText(entry.getValue());
+        }
+        return node.getDefinitionToken().getText();
+    }
+
+    public void setResolvedAlias(String alias) { resolvedAlias = alias; }
+    public boolean hasContextualAlias() { return false; }
+    public Library metadataImport() { return this; }
+
+    public void setResolvedName(String name) {
+        resolvedName = name;
+        resolutionAttempted = true;
+    }
+
+    public String getResolvedName() {
+        return resolutionAttempted ? resolvedName : getName();
+    }
 
     public Library(Token label, Token name, NodeList<Value> arguments) {
         this.label = label;
@@ -86,4 +124,5 @@ public class Library extends SourceNode {
     public void accept(NodeVisitor visitor, VisitorMemory memory) {
         visitor.visit(this, memory);
     }
+
 }

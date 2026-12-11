@@ -1,0 +1,9 @@
+# Dependencies of test_smell_analysis.py itself, not of repositories it analyzes.
+JPype1
+numpy
+pandas
+GitPython
+robotframework>=7.5.1,<7.6
+tqdm
+PyYAML
+python-dotenv>=1.0

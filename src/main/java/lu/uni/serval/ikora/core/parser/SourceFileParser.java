@@ -16,22 +16,32 @@
  */
 package lu.uni.serval.ikora.core.parser;
 
+import lu.uni.serval.ikora.core.BuildConfiguration;
 import lu.uni.serval.ikora.core.analytics.resolver.DynamicImports;
 import lu.uni.serval.ikora.core.error.ErrorManager;
 import lu.uni.serval.ikora.core.model.*;
 
 import java.io.FileNotFoundException;
 import java.io.IOException;
+import java.util.Optional;
 
 class SourceFileParser {
     private SourceFileParser() {}
 
     public static void parse(Source source, Project project, DynamicImports dynamicImports, ErrorManager errors) {
+        parse(source, project, dynamicImports, errors, new BuildConfiguration());
+    }
+
+    public static void parse(Source source, Project project, DynamicImports dynamicImports, ErrorManager errors,
+                             BuildConfiguration configuration) {
         LineReader reader = null;
         SourceFile sourceFile = null;
 
         try {
             sourceFile = new SourceFile(project, source);
+            readSettings(source, sourceFile.getSettings(), errors);
+            boolean suiteTemplate = Optional.ofNullable(sourceFile.getSettings().getTestTemplate())
+                    .flatMap(TestProcessing::getCall).isPresent();
             reader = new LineReader(sourceFile);
             reader.readLine();
 
@@ -41,23 +51,29 @@ class SourceFileParser {
                     continue;
                 }
 
-                final Tokens tokens = LexerUtils.tokenize(reader);
+                Tokens tokens = LexerUtils.tokenize(reader);
+                if(!tokens.isEmpty() && tokens.first().isBlock())
+                    tokens = new Tokens(tokens.first());
 
                 if(isSettings(tokens.toString())){
-                    final Settings settings = SettingsTableParser.parse(reader, tokens, errors);
-                    sourceFile.setSettings(settings);
+                    while(reader.getCurrent().isValid() && !LexerUtils.isBlock(reader.getCurrent().getText()))
+                        reader.readLine();
                 }
                 else if(isTestCases(tokens.toString())){
-                    final SourceNodeTable<TestCase> testCaseTable = TestCaseTableParser.parse(reader, tokens, dynamicImports, errors);
-                    sourceFile.setTestCaseTable(testCaseTable);
+                    boolean previousTemplate = StepParser.templateRows.get();
+                    StepParser.templateRows.set(suiteTemplate);
+                    try {
+                        final SourceNodeTable<TestCase> testCaseTable = TestCaseTableParser.parse(reader, tokens, dynamicImports, errors);
+                        sourceFile.setTestCaseTable(merge(sourceFile.getTestCases(), testCaseTable));
+                    } finally { StepParser.templateRows.set(previousTemplate); }
                 }
                 else if(isKeywords(tokens.toString())){
                     final SourceNodeTable<UserKeyword> nodeTable = KeywordTableParser.parse(reader, tokens, dynamicImports, errors);
-                    sourceFile.setKeywordTable(nodeTable);
+                    sourceFile.setKeywordTable(merge(sourceFile.getUserKeywords(), nodeTable));
                 }
                 else if(isVariable(tokens.toString())){
                     final SourceNodeTable<VariableAssignment> variableTable = VariableTableParser.parse(reader, tokens, errors);
-                    sourceFile.setVariableTable(variableTable);
+                    sourceFile.setVariableTable(merge(sourceFile.getVariables(), variableTable));
                 }
             }
         } catch (FileNotFoundException e) {
@@ -65,6 +81,9 @@ class SourceFileParser {
         } catch (IOException e) {
             errors.registerIOError(source, "Failed to read line");
         } finally {
+            if(sourceFile != null && !source.isInMemory()) {
+                new ImportPathResolver(configuration).resolve(sourceFile, errors, false);
+            }
             project.addSourceFile(sourceFile);
 
             if(reader != null){
@@ -77,12 +96,39 @@ class SourceFileParser {
         }
     }
 
+    private static void readSettings(Source source, Settings settings, ErrorManager errors) throws IOException {
+        // Settings apply to every test table regardless of their position in the file.
+        try(LineReader reader = new LineReader(source, null)) {
+            reader.readLine();
+            while(reader.getCurrent().isValid()) {
+                var line = reader.getCurrent();
+                if(!line.ignore() && LexerUtils.isBlock(line.getText())) {
+                    var header = reader.canonicalize(LexerUtils.peek(line));
+                    if(!header.isEmpty() && isSettings(header.first().getText())) {
+                        SettingsTableParser.parse(reader, LexerUtils.tokenize(reader), errors, settings);
+                        continue;
+                    }
+                }
+                reader.readLine();
+            }
+        }
+    }
+
+    private static <T extends SourceNode> SourceNodeTable<T> merge(java.util.List<T> previous, SourceNodeTable<T> current) {
+        if(previous.isEmpty()) return current;
+        SourceNodeTable<T> merged = new SourceNodeTable<>();
+        merged.setHeader(current.getHeader());
+        previous.forEach(merged::add);
+        current.forEach(merged::add);
+        return merged;
+    }
+
     static boolean isSettings(String block){
         return LexerUtils.isBlock(block, "setting(s?)");
     }
 
     static boolean isTestCases(String block){
-        return LexerUtils.isBlock(block, "test case(s?)");
+        return LexerUtils.isBlock(block, "(?:test case(s?)|task(s?))");
     }
 
     static boolean isKeywords(String block){

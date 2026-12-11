@@ -112,7 +112,7 @@ class SettingsTableParserTest {
     @Test
     void tesTemplate() throws IOException {
         String settingText = "***Settings***\n" +
-                "Test Template    Do Something    ${MESSAGE}";
+                "Test Template    Do Something";
 
         ErrorManager errors = new ErrorManager();
 
@@ -123,7 +123,7 @@ class SettingsTableParserTest {
 
         final Optional<KeywordCall> call = settings.getTestTemplate().getCall();
         assertTrue(call.isPresent());
-        assertEquals("${MESSAGE}", call.get().getArgumentList().get(0).getName());
+        assertTrue(call.get().getArgumentList().isEmpty());
     }
 
     @Test
@@ -138,7 +138,7 @@ class SettingsTableParserTest {
         assertEquals(1, errors.inMemory().getSize());
 
         String errorMessage = errors.inMemory().getSyntaxErrors().iterator().next().getMessage();
-        Assertions.assertEquals(ErrorMessages.EXPECTED_KEYWORD_CALL, errorMessage);
+        Assertions.assertEquals("Template accepts only one keyword name", errorMessage);
     }
 
     @Test
@@ -165,23 +165,23 @@ class SettingsTableParserTest {
         final ErrorManager errors = new ErrorManager();
         final Settings settings = createSettings(settingText, errors);
 
-        assertEquals(1, errors.inMemory().getSize());
+        assertEquals(0, errors.inMemory().getSize());
         assertEquals(1, settings.getMetadataList().size());
     }
 
     @Test
-    void testMetadataWithTooManyValue() throws IOException {
+    void testMetadataWithMultipleValueCells() throws IOException {
         final String settingText = "***Settings***\n" +
                 "Metadata    Version    2.0    Release";
 
         final ErrorManager errors = new ErrorManager();
         final Settings settings = createSettings(settingText, errors);
-        assertEquals(1, errors.inMemory().getSize());
+        assertEquals(0, errors.inMemory().getSize());
 
         assertEquals(1, settings.getMetadataList().size());
         Optional<Value> version = settings.getMetadata("Version");
         assertTrue(version.isPresent());
-        assertEquals("2.0", version.get().getName());
+        assertEquals("2.0 Release", version.get().getName());
     }
 
     @Test

@@ -1,0 +1,1043 @@
+[
+  {
+    "name": "SSHLibrary",
+    "keywords": [
+      {
+        "type": "UNKNOWN",
+        "name": "set default configuration",
+        "arguments": [
+          {
+            "type": "Object",
+            "name": "timeout",
+            "default": "None"
+          },
+          {
+            "type": "Object",
+            "name": "newline",
+            "default": "None"
+          },
+          {
+            "type": "Object",
+            "name": "prompt",
+            "default": "None"
+          },
+          {
+            "type": "Object",
+            "name": "loglevel",
+            "default": "None"
+          },
+          {
+            "type": "Object",
+            "name": "term_type",
+            "default": "None"
+          },
+          {
+            "type": "Object",
+            "name": "width",
+            "default": "None"
+          },
+          {
+            "type": "Object",
+            "name": "height",
+            "default": "None"
+          },
+          {
+            "type": "Object",
+            "name": "path_separator",
+            "default": "None"
+          },
+          {
+            "type": "Object",
+            "name": "encoding",
+            "default": "None"
+          },
+          {
+            "type": "Object",
+            "name": "escape_ansi",
+            "default": "None"
+          },
+          {
+            "type": "Object",
+            "name": "encoding_errors",
+            "default": "None"
+          }
+        ],
+        "signature": true,
+        "variadic": -1,
+        "kwargs": -1,
+        "namedOnly": []
+      },
+      {
+        "type": "UNKNOWN",
+        "name": "set client configuration",
+        "arguments": [
+          {
+            "type": "Object",
+            "name": "timeout",
+            "default": "None"
+          },
+          {
+            "type": "Object",
+            "name": "newline",
+            "default": "None"
+          },
+          {
+            "type": "Object",
+            "name": "prompt",
+            "default": "None"
+          },
+          {
+            "type": "Object",
+            "name": "term_type",
+            "default": "None"
+          },
+          {
+            "type": "Object",
+            "name": "width",
+            "default": "None"
+          },
+          {
+            "type": "Object",
+            "name": "height",
+            "default": "None"
+          },
+          {
+            "type": "Object",
+            "name": "path_separator",
+            "default": "None"
+          },
+          {
+            "type": "Object",
+            "name": "encoding",
+            "default": "None"
+          },
+          {
+            "type": "Object",
+            "name": "escape_ansi",
+            "default": "None"
+          },
+          {
+            "type": "Object",
+            "name": "encoding_errors",
+            "default": "None"
+          }
+        ],
+        "signature": true,
+        "variadic": -1,
+        "kwargs": -1,
+        "namedOnly": []
+      },
+      {
+        "type": "UNKNOWN",
+        "name": "enable ssh logging",
+        "arguments": [
+          {
+            "type": "Object",
+            "name": "logfile"
+          }
+        ],
+        "signature": true,
+        "variadic": -1,
+        "kwargs": -1,
+        "namedOnly": []
+      },
+      {
+        "type": "UNKNOWN",
+        "name": "open connection",
+        "arguments": [
+          {
+            "type": "Object",
+            "name": "host"
+          },
+          {
+            "type": "Object",
+            "name": "alias",
+            "default": "None"
+          },
+          {
+            "type": "Object",
+            "name": "port",
+            "default": "22"
+          },
+          {
+            "type": "Object",
+            "name": "timeout",
+            "default": "None"
+          },
+          {
+            "type": "Object",
+            "name": "newline",
+            "default": "None"
+          },
+          {
+            "type": "Object",
+            "name": "prompt",
+            "default": "None"
+          },
+          {
+            "type": "Object",
+            "name": "term_type",
+            "default": "None"
+          },
+          {
+            "type": "Object",
+            "name": "width",
+            "default": "None"
+          },
+          {
+            "type": "Object",
+            "name": "height",
+            "default": "None"
+          },
+          {
+            "type": "Object",
+            "name": "path_separator",
+            "default": "None"
+          },
+          {
+            "type": "Object",
+            "name": "encoding",
+            "default": "None"
+          },
+          {
+            "type": "Object",
+            "name": "escape_ansi",
+            "default": "None"
+          },
+          {
+            "type": "Object",
+            "name": "encoding_errors",
+            "default": "None"
+          }
+        ],
+        "signature": true,
+        "variadic": -1,
+        "kwargs": -1,
+        "namedOnly": []
+      },
+      {
+        "type": "UNKNOWN",
+        "name": "switch connection",
+        "arguments": [
+          {
+            "type": "Object",
+            "name": "index_or_alias"
+          }
+        ],
+        "signature": true,
+        "variadic": -1,
+        "kwargs": -1,
+        "namedOnly": []
+      },
+      {
+        "type": "UNKNOWN",
+        "name": "close connection",
+        "arguments": [],
+        "signature": true,
+        "variadic": -1,
+        "kwargs": -1,
+        "namedOnly": []
+      },
+      {
+        "type": "UNKNOWN",
+        "name": "close all connections",
+        "arguments": [],
+        "signature": true,
+        "variadic": -1,
+        "kwargs": -1,
+        "namedOnly": []
+      },
+      {
+        "type": "UNKNOWN",
+        "name": "get connection",
+        "arguments": [
+          {
+            "type": "Object",
+            "name": "index_or_alias",
+            "default": "None"
+          },
+          {
+            "type": "Object",
+            "name": "index",
+            "default": "False"
+          },
+          {
+            "type": "Object",
+            "name": "host",
+            "default": "False"
+          },
+          {
+            "type": "Object",
+            "name": "alias",
+            "default": "False"
+          },
+          {
+            "type": "Object",
+            "name": "port",
+            "default": "False"
+          },
+          {
+            "type": "Object",
+            "name": "timeout",
+            "default": "False"
+          },
+          {
+            "type": "Object",
+            "name": "newline",
+            "default": "False"
+          },
+          {
+            "type": "Object",
+            "name": "prompt",
+            "default": "False"
+          },
+          {
+            "type": "Object",
+            "name": "term_type",
+            "default": "False"
+          },
+          {
+            "type": "Object",
+            "name": "width",
+            "default": "False"
+          },
+          {
+            "type": "Object",
+            "name": "height",
+            "default": "False"
+          },
+          {
+            "type": "Object",
+            "name": "encoding",
+            "default": "False"
+          },
+          {
+            "type": "Object",
+            "name": "escape_ansi",
+            "default": "False"
+          }
+        ],
+        "signature": true,
+        "variadic": -1,
+        "kwargs": -1,
+        "namedOnly": []
+      },
+      {
+        "type": "UNKNOWN",
+        "name": "get connections",
+        "arguments": [],
+        "signature": true,
+        "variadic": -1,
+        "kwargs": -1,
+        "namedOnly": []
+      },
+      {
+        "type": "UNKNOWN",
+        "name": "login",
+        "arguments": [
+          {
+            "type": "Object",
+            "name": "username",
+            "default": "None"
+          },
+          {
+            "type": "Object",
+            "name": "password",
+            "default": "None"
+          },
+          {
+            "type": "Object",
+            "name": "allow_agent",
+            "default": "False"
+          },
+          {
+            "type": "Object",
+            "name": "look_for_keys",
+            "default": "False"
+          },
+          {
+            "type": "Object",
+            "name": "delay",
+            "default": "'0.5 seconds'"
+          },
+          {
+            "type": "Object",
+            "name": "proxy_cmd",
+            "default": "None"
+          },
+          {
+            "type": "Object",
+            "name": "read_config",
+            "default": "False"
+          },
+          {
+            "type": "Object",
+            "name": "jumphost_index_or_alias",
+            "default": "None"
+          },
+          {
+            "type": "Object",
+            "name": "keep_alive_interval",
+            "default": "'0 seconds'"
+          }
+        ],
+        "signature": true,
+        "variadic": -1,
+        "kwargs": -1,
+        "namedOnly": []
+      },
+      {
+        "type": "UNKNOWN",
+        "name": "login with public key",
+        "arguments": [
+          {
+            "type": "Object",
+            "name": "username",
+            "default": "None"
+          },
+          {
+            "type": "Object",
+            "name": "keyfile",
+            "default": "None"
+          },
+          {
+            "type": "Object",
+            "name": "password",
+            "default": "''"
+          },
+          {
+            "type": "Object",
+            "name": "allow_agent",
+            "default": "False"
+          },
+          {
+            "type": "Object",
+            "name": "look_for_keys",
+            "default": "False"
+          },
+          {
+            "type": "Object",
+            "name": "delay",
+            "default": "'0.5 seconds'"
+          },
+          {
+            "type": "Object",
+            "name": "proxy_cmd",
+            "default": "None"
+          },
+          {
+            "type": "Object",
+            "name": "jumphost_index_or_alias",
+            "default": "None"
+          },
+          {
+            "type": "Object",
+            "name": "read_config",
+            "default": "False"
+          },
+          {
+            "type": "Object",
+            "name": "keep_alive_interval",
+            "default": "'0 seconds'"
+          }
+        ],
+        "signature": true,
+        "variadic": -1,
+        "kwargs": -1,
+        "namedOnly": []
+      },
+      {
+        "type": "UNKNOWN",
+        "name": "get pre login banner",
+        "arguments": [
+          {
+            "type": "Object",
+            "name": "host",
+            "default": "None"
+          },
+          {
+            "type": "Object",
+            "name": "port",
+            "default": "22"
+          }
+        ],
+        "signature": true,
+        "variadic": -1,
+        "kwargs": -1,
+        "namedOnly": []
+      },
+      {
+        "type": "UNKNOWN",
+        "name": "execute command",
+        "arguments": [
+          {
+            "type": "Object",
+            "name": "command"
+          },
+          {
+            "type": "Object",
+            "name": "return_stdout",
+            "default": "True"
+          },
+          {
+            "type": "Object",
+            "name": "return_stderr",
+            "default": "False"
+          },
+          {
+            "type": "Object",
+            "name": "return_rc",
+            "default": "False"
+          },
+          {
+            "type": "Object",
+            "name": "sudo",
+            "default": "False"
+          },
+          {
+            "type": "Object",
+            "name": "sudo_password",
+            "default": "None"
+          },
+          {
+            "type": "Object",
+            "name": "timeout",
+            "default": "None"
+          },
+          {
+            "type": "Object",
+            "name": "output_during_execution",
+            "default": "False"
+          },
+          {
+            "type": "Object",
+            "name": "output_if_timeout",
+            "default": "False"
+          },
+          {
+            "type": "Object",
+            "name": "invoke_subsystem",
+            "default": "False"
+          },
+          {
+            "type": "Object",
+            "name": "forward_agent",
+            "default": "False"
+          }
+        ],
+        "signature": true,
+        "variadic": -1,
+        "kwargs": -1,
+        "namedOnly": []
+      },
+      {
+        "type": "UNKNOWN",
+        "name": "start command",
+        "arguments": [
+          {
+            "type": "Object",
+            "name": "command"
+          },
+          {
+            "type": "Object",
+            "name": "sudo",
+            "default": "False"
+          },
+          {
+            "type": "Object",
+            "name": "sudo_password",
+            "default": "None"
+          },
+          {
+            "type": "Object",
+            "name": "invoke_subsystem",
+            "default": "False"
+          },
+          {
+            "type": "Object",
+            "name": "forward_agent",
+            "default": "False"
+          }
+        ],
+        "signature": true,
+        "variadic": -1,
+        "kwargs": -1,
+        "namedOnly": []
+      },
+      {
+        "type": "UNKNOWN",
+        "name": "read command output",
+        "arguments": [
+          {
+            "type": "Object",
+            "name": "return_stdout",
+            "default": "True"
+          },
+          {
+            "type": "Object",
+            "name": "return_stderr",
+            "default": "False"
+          },
+          {
+            "type": "Object",
+            "name": "return_rc",
+            "default": "False"
+          },
+          {
+            "type": "Object",
+            "name": "timeout",
+            "default": "None"
+          }
+        ],
+        "signature": true,
+        "variadic": -1,
+        "kwargs": -1,
+        "namedOnly": []
+      },
+      {
+        "type": "UNKNOWN",
+        "name": "create local ssh tunnel",
+        "arguments": [
+          {
+            "type": "Object",
+            "name": "local_port"
+          },
+          {
+            "type": "Object",
+            "name": "remote_host"
+          },
+          {
+            "type": "Object",
+            "name": "remote_port",
+            "default": "22"
+          },
+          {
+            "type": "Object",
+            "name": "bind_address",
+            "default": "None"
+          }
+        ],
+        "signature": true,
+        "variadic": -1,
+        "kwargs": -1,
+        "namedOnly": []
+      },
+      {
+        "type": "UNKNOWN",
+        "name": "write",
+        "arguments": [
+          {
+            "type": "Object",
+            "name": "text"
+          },
+          {
+            "type": "Object",
+            "name": "loglevel",
+            "default": "None"
+          }
+        ],
+        "signature": true,
+        "variadic": -1,
+        "kwargs": -1,
+        "namedOnly": []
+      },
+      {
+        "type": "UNKNOWN",
+        "name": "write bare",
+        "arguments": [
+          {
+            "type": "Object",
+            "name": "text"
+          }
+        ],
+        "signature": true,
+        "variadic": -1,
+        "kwargs": -1,
+        "namedOnly": []
+      },
+      {
+        "type": "UNKNOWN",
+        "name": "write until expected output",
+        "arguments": [
+          {
+            "type": "Object",
+            "name": "text"
+          },
+          {
+            "type": "Object",
+            "name": "expected"
+          },
+          {
+            "type": "Object",
+            "name": "timeout"
+          },
+          {
+            "type": "Object",
+            "name": "retry_interval"
+          },
+          {
+            "type": "Object",
+            "name": "loglevel",
+            "default": "None"
+          }
+        ],
+        "signature": true,
+        "variadic": -1,
+        "kwargs": -1,
+        "namedOnly": []
+      },
+      {
+        "type": "UNKNOWN",
+        "name": "read",
+        "arguments": [
+          {
+            "type": "Object",
+            "name": "loglevel",
+            "default": "None"
+          },
+          {
+            "type": "Object",
+            "name": "delay",
+            "default": "None"
+          }
+        ],
+        "signature": true,
+        "variadic": -1,
+        "kwargs": -1,
+        "namedOnly": []
+      },
+      {
+        "type": "UNKNOWN",
+        "name": "read until",
+        "arguments": [
+          {
+            "type": "Object",
+            "name": "expected"
+          },
+          {
+            "type": "Object",
+            "name": "loglevel",
+            "default": "None"
+          }
+        ],
+        "signature": true,
+        "variadic": -1,
+        "kwargs": -1,
+        "namedOnly": []
+      },
+      {
+        "type": "UNKNOWN",
+        "name": "read until prompt",
+        "arguments": [
+          {
+            "type": "Object",
+            "name": "loglevel",
+            "default": "None"
+          },
+          {
+            "type": "Object",
+            "name": "strip_prompt",
+            "default": "False"
+          }
+        ],
+        "signature": true,
+        "variadic": -1,
+        "kwargs": -1,
+        "namedOnly": []
+      },
+      {
+        "type": "UNKNOWN",
+        "name": "read until regexp",
+        "arguments": [
+          {
+            "type": "Object",
+            "name": "regexp"
+          },
+          {
+            "type": "Object",
+            "name": "loglevel",
+            "default": "None"
+          }
+        ],
+        "signature": true,
+        "variadic": -1,
+        "kwargs": -1,
+        "namedOnly": []
+      },
+      {
+        "type": "UNKNOWN",
+        "name": "get file",
+        "arguments": [
+          {
+            "type": "Object",
+            "name": "source"
+          },
+          {
+            "type": "Object",
+            "name": "destination",
+            "default": "'.'"
+          },
+          {
+            "type": "Object",
+            "name": "scp",
+            "default": "'OFF'"
+          },
+          {
+            "type": "Object",
+            "name": "scp_preserve_times",
+            "default": "False"
+          }
+        ],
+        "signature": true,
+        "variadic": -1,
+        "kwargs": -1,
+        "namedOnly": []
+      },
+      {
+        "type": "UNKNOWN",
+        "name": "get directory",
+        "arguments": [
+          {
+            "type": "Object",
+            "name": "source"
+          },
+          {
+            "type": "Object",
+            "name": "destination",
+            "default": "'.'"
+          },
+          {
+            "type": "Object",
+            "name": "recursive",
+            "default": "False"
+          },
+          {
+            "type": "Object",
+            "name": "scp",
+            "default": "'OFF'"
+          },
+          {
+            "type": "Object",
+            "name": "scp_preserve_times",
+            "default": "False"
+          }
+        ],
+        "signature": true,
+        "variadic": -1,
+        "kwargs": -1,
+        "namedOnly": []
+      },
+      {
+        "type": "UNKNOWN",
+        "name": "put file",
+        "arguments": [
+          {
+            "type": "Object",
+            "name": "source"
+          },
+          {
+            "type": "Object",
+            "name": "destination",
+            "default": "'.'"
+          },
+          {
+            "type": "Object",
+            "name": "mode",
+            "default": "'0744'"
+          },
+          {
+            "type": "Object",
+            "name": "newline",
+            "default": "''"
+          },
+          {
+            "type": "Object",
+            "name": "scp",
+            "default": "'OFF'"
+          },
+          {
+            "type": "Object",
+            "name": "scp_preserve_times",
+            "default": "False"
+          }
+        ],
+        "signature": true,
+        "variadic": -1,
+        "kwargs": -1,
+        "namedOnly": []
+      },
+      {
+        "type": "UNKNOWN",
+        "name": "put directory",
+        "arguments": [
+          {
+            "type": "Object",
+            "name": "source"
+          },
+          {
+            "type": "Object",
+            "name": "destination",
+            "default": "'.'"
+          },
+          {
+            "type": "Object",
+            "name": "mode",
+            "default": "'0744'"
+          },
+          {
+            "type": "Object",
+            "name": "newline",
+            "default": "''"
+          },
+          {
+            "type": "Object",
+            "name": "recursive",
+            "default": "False"
+          },
+          {
+            "type": "Object",
+            "name": "scp",
+            "default": "'OFF'"
+          },
+          {
+            "type": "Object",
+            "name": "scp_preserve_times",
+            "default": "False"
+          }
+        ],
+        "signature": true,
+        "variadic": -1,
+        "kwargs": -1,
+        "namedOnly": []
+      },
+      {
+        "type": "UNKNOWN",
+        "name": "file should exist",
+        "arguments": [
+          {
+            "type": "Object",
+            "name": "path"
+          }
+        ],
+        "signature": true,
+        "variadic": -1,
+        "kwargs": -1,
+        "namedOnly": []
+      },
+      {
+        "type": "UNKNOWN",
+        "name": "file should not exist",
+        "arguments": [
+          {
+            "type": "Object",
+            "name": "path"
+          }
+        ],
+        "signature": true,
+        "variadic": -1,
+        "kwargs": -1,
+        "namedOnly": []
+      },
+      {
+        "type": "UNKNOWN",
+        "name": "directory should exist",
+        "arguments": [
+          {
+            "type": "Object",
+            "name": "path"
+          }
+        ],
+        "signature": true,
+        "variadic": -1,
+        "kwargs": -1,
+        "namedOnly": []
+      },
+      {
+        "type": "UNKNOWN",
+        "name": "directory should not exist",
+        "arguments": [
+          {
+            "type": "Object",
+            "name": "path"
+          }
+        ],
+        "signature": true,
+        "variadic": -1,
+        "kwargs": -1,
+        "namedOnly": []
+      },
+      {
+        "type": "UNKNOWN",
+        "name": "list directory",
+        "arguments": [
+          {
+            "type": "Object",
+            "name": "path"
+          },
+          {
+            "type": "Object",
+            "name": "pattern",
+            "default": "None"
+          },
+          {
+            "type": "Object",
+            "name": "absolute",
+            "default": "False"
+          }
+        ],
+        "signature": true,
+        "variadic": -1,
+        "kwargs": -1,
+        "namedOnly": []
+      },
+      {
+        "type": "UNKNOWN",
+        "name": "list files in directory",
+        "arguments": [
+          {
+            "type": "Object",
+            "name": "path"
+          },
+          {
+            "type": "Object",
+            "name": "pattern",
+            "default": "None"
+          },
+          {
+            "type": "Object",
+            "name": "absolute",
+            "default": "False"
+          }
+        ],
+        "signature": true,
+        "variadic": -1,
+        "kwargs": -1,
+        "namedOnly": []
+      },
+      {
+        "type": "UNKNOWN",
+        "name": "list directories in directory",
+        "arguments": [
+          {
+            "type": "Object",
+            "name": "path"
+          },
+          {
+            "type": "Object",
+            "name": "pattern",
+            "default": "None"
+          },
+          {
+            "type": "Object",
+            "name": "absolute",
+            "default": "False"
+          }
+        ],
+        "signature": true,
+        "variadic": -1,
+        "kwargs": -1,
+        "namedOnly": []
+      }
+    ]
+  }
+]

@@ -20,6 +20,7 @@ package lu.uni.serval.ikora.smells.checks;
  * #L%
  */
 
+import lu.uni.serval.ikora.core.libraries.LibraryKeyword;
 import lu.uni.serval.ikora.smells.SmellCheck;
 import lu.uni.serval.ikora.smells.SmellConfiguration;
 import lu.uni.serval.ikora.smells.SmellMetric;

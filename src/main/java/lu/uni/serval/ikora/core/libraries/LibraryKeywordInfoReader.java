@@ -21,7 +21,6 @@ import com.fasterxml.jackson.core.JsonParser;
 import com.fasterxml.jackson.databind.DeserializationContext;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.deser.std.StdDeserializer;
-import lu.uni.serval.ikora.core.runner.exception.InvalidTypeException;
 import lu.uni.serval.ikora.core.types.*;
 import lu.uni.serval.ikora.core.model.Keyword;
 
@@ -39,42 +38,48 @@ public class LibraryKeywordInfoReader extends StdDeserializer<LibraryKeywordInfo
 
     @Override
     public LibraryKeywordInfo deserialize(JsonParser jsonParser, DeserializationContext deserializationContext) throws IOException {
-        try {
-            final JsonNode node = jsonParser.getCodec().readTree(jsonParser);
+        final JsonNode node = jsonParser.getCodec().readTree(jsonParser);
 
-            final Keyword.Type type = Keyword.Type.valueOf(node.get("type").textValue());
-            final String name = node.get("name").textValue();
+        final Keyword.Type type = Keyword.Type.valueOf(node.get("type").textValue());
+        final String name = node.get("name").textValue();
 
-            final BaseTypeList argumentTypes = new BaseTypeList();
-            for(final JsonNode argumentNode: node.get("arguments")){
-                    argumentTypes.add(createArgumentType(jsonParser, argumentNode));
-            }
-
-            return new LibraryKeywordInfo(type, name, argumentTypes);
-        } catch (InvalidTypeException e) {
-            throw new IOException(String.format("Invalid type detected: %s", e.getMessage()));
+        final BaseTypeList argumentTypes = new BaseTypeList();
+        for(final JsonNode argumentNode: node.get("arguments")){
+            argumentTypes.add(createArgumentType(jsonParser, argumentNode));
         }
+
+        if(node.path("signature").asBoolean(false)){
+            java.util.Set<Integer> namedOnly = new java.util.HashSet<>();
+            for(JsonNode index: node.path("namedOnly")) namedOnly.add(index.asInt());
+            return new SignatureKeyword(type, name, argumentTypes, node.path("variadic").asInt(-1), node.path("kwargs").asInt(-1), namedOnly);
+        }
+        return new LibraryKeywordInfo(type, name, argumentTypes);
     }
 
-    private BaseType createArgumentType(JsonParser jsonParser, JsonNode node) throws JsonParseException, InvalidTypeException {
+    private BaseType createArgumentType(JsonParser jsonParser, JsonNode node) throws IOException {
         String type = node.get("type").textValue();
         String name = node.get("name").textValue();
         String defaultValue = node.has("default") ? node.get("default").textValue() : null;
 
-        return switch (type) {
-            case "Boolean" -> new BooleanType(name, defaultValue);
-            case "Condition" -> new ConditionType(name);
-            case "Dictionary" -> new DictionaryType(name);
-            case "Keyword" -> new KeywordType(name);
-            case "List" -> new ListType(name);
-            case "Locator" -> new LocatorType(name);
-            case "LogLevel" -> new LogLevelType(name, defaultValue);
-            case "Number" -> new NumberType(name, defaultValue);
-            case "Object" -> new ObjectType(name);
-            case "Path" -> new PathType(name);
-            case "String" -> new StringType(name, defaultValue);
-            case "Timeout" -> new TimeoutType(name);
-            default -> throw new JsonParseException(jsonParser, String.format("Invalid argument type: %s", type));
-        };
+        BaseType argumentType;
+
+        switch (type){
+            case "Boolean": argumentType = new BooleanType(name); break;
+            case "Condition": argumentType = new ConditionType(name); break;
+            case "Dictionary": argumentType = new DictionaryType(name); break;
+            case "Keyword": argumentType = new KeywordType(name); break;
+            case "List": argumentType = new ListType(name); break;
+            case "Locator": argumentType = new LocatorType(name); break;
+            case "LogLevel": argumentType = new LogLevelType(name); break;
+            case "Number": argumentType = new NumberType(name); break;
+            case "Object": argumentType = new ObjectType(name); break;
+            case "Path": argumentType = new PathType(name, defaultValue); break;
+            case "String": argumentType = new StringType(name, defaultValue); break;
+            case "Timeout": argumentType = new TimeoutType(name); break;
+
+            default: throw new JsonParseException(jsonParser, String.format("Invalid argument type: %s", type));
+        }
+
+        return argumentType.withSignatureDefault(defaultValue);
     }
 }

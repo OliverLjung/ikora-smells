@@ -30,6 +30,7 @@ class UserKeywordParser {
 
     public static UserKeyword parse(LineReader reader, Tokens nameTokens, DynamicImports dynamicImports, ErrorManager errors) throws IOException {
         final Iterator<Token> tokenNameIterator = TokenScanner.from(nameTokens)
+                .skipTypes(Token.Type.CONTINUATION)
                 .skipIndent(true)
                 .iterator();
 
@@ -42,6 +43,8 @@ class UserKeywordParser {
         }
 
         final UserKeyword userKeyword = optionalUserKeyword.get();
+        if(tokenNameIterator.hasNext())
+            parseContentLine(nameTokens.getIndentSize() + 1, userKeyword, reader, tokenNameIterator, dynamicImports, errors);
 
         while(reader.getCurrent().isValid() && !LexerUtils.isBlock(reader.getCurrent().getText())) {
             if(reader.getCurrent().ignore()) {
@@ -83,6 +86,9 @@ class UserKeywordParser {
         else if (ReturnParser.is(label)) {
             final NodeList<Value> returnValues = ReturnParser.parse(label, tokenIterator);
             userKeyword.setReturnVariables(returnValues);
+        }
+        else if (TestProcessingParser.is(label, Scope.KEYWORD, TestProcessing.Phase.SETUP)) {
+            userKeyword.setSetup(TestProcessingParser.parse(TestProcessing.Phase.SETUP, reader, label, tokenIterator, errors));
         }
         else if (TestProcessingParser.is(label, Scope.KEYWORD, TestProcessing.Phase.TEARDOWN)) {
             final TestProcessing teardown = TestProcessingParser.parse(TestProcessing.Phase.TEARDOWN, reader, label, tokenIterator, errors);

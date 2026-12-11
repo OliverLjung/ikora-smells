@@ -42,7 +42,10 @@ public class TreeVisitor extends EmptyVisitor {
 
     @Override
     public void visit(Step step, VisitorMemory memory) {
-        if(step instanceof KeywordCall call){
+        if(step instanceof ControlBlock block){
+            visit(block, memory);
+        }
+        else if(step instanceof KeywordCall call){
             VisitorUtils.traverseKeywordCall(this, call, memory);
         }
         else if(step instanceof Assignment assignment){

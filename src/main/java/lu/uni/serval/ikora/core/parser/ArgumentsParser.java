@@ -24,8 +24,11 @@ import lu.uni.serval.ikora.core.types.StringType;
 import lu.uni.serval.ikora.core.utils.StringUtils;
 
 import java.util.Iterator;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class ArgumentsParser {
+    private static final Pattern defaultParameter = Pattern.compile("^(\\$\\{[^}]+\\})=");
     private ArgumentsParser() {}
 
     public static boolean is(Token label){
@@ -41,11 +44,12 @@ public class ArgumentsParser {
 
             try {
                 final Argument argument = new Argument(
-                        Variable.create(token),
+                        Variable.create(parameterName(token)),
                         new StringType(token.getText()),
                         position++
                 );
 
+                argument.addToken(token);
                 arguments.add(argument);
 
             } catch (MalformedVariableException e) {
@@ -59,4 +63,11 @@ public class ArgumentsParser {
 
         return arguments;
     }
+
+    private static Token parameterName(Token token) {
+        // Defaults belong to the declaration, not to the variable name.
+        Matcher matcher = defaultParameter.matcher(token.getText());
+        return VariableAssignmentParser.declarationName(matcher.find() ? token.extract(0, matcher.end() - 1) : token);
+    }
+
 }

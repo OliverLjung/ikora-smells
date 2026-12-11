@@ -34,24 +34,25 @@ public class MetadataParser {
     public static Metadata parse(LineReader reader, Token label, Iterator<Token> tokenIterator, ErrorManager errors) {
         final Token key = tokenIterator.hasNext() ? tokenIterator.next() : Token.empty();
 
-        if(!tokenIterator.hasNext()){
-            errors.registerSyntaxError(
-                    reader.getSource(),
-                    ErrorMessages.MISSING_METADATA_VALUE,
-                    Range.fromToken(label)
-            );
+        if(key.isEmpty()) errors.registerSyntaxError(reader.getSource(), "Metadata requires a name", Range.fromToken(label));
+        Tokens sourceTokens=new Tokens();sourceTokens.add(label);
+        if(!key.isEmpty()) sourceTokens.add(key);
+        StringBuilder text = new StringBuilder();
+        Token first = null;
+        while(tokenIterator.hasNext()) {
+            Token token = tokenIterator.next();
+            sourceTokens.add(token);
+            if(token.isComment() || token.isDelimiter()) continue;
+            if(token.isContinuation()) { text.append("\n"); continue; }
+            if(first == null) first = token;
+            if(text.length() > 0 && text.charAt(text.length() - 1) != '\n') text.append(' ');
+            text.append(token.getText());
         }
+        Token joined = first == null ? Token.empty() : first.replace(first.getStartOffset(), first.getEndOffset(), text.toString());
+        final Value value = ValueParser.parseValue(joined);
 
-        final Value value = tokenIterator.hasNext() ? ValueParser.parseValue(tokenIterator.next()) : new Literal(Token.empty());
-
-        if(tokenIterator.hasNext()){
-            errors.registerSyntaxError(
-                    reader.getSource(),
-                    ErrorMessages.TOO_MANY_METADATA_ARGUMENTS,
-                    Range.fromTokens(TokenUtils.accumulate(tokenIterator))
-            );
-        }
-
-        return new Metadata(label, key, value);
+        Metadata metadata=new Metadata(label,key,value);
+        metadata.addTokens(sourceTokens);
+        return metadata;
     }
 }

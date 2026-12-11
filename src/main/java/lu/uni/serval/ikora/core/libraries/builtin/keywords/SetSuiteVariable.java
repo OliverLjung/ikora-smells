@@ -20,6 +20,7 @@ import lu.uni.serval.ikora.core.analytics.visitor.FindSuiteVisitor;
 import lu.uni.serval.ikora.core.analytics.visitor.PathMemory;
 import lu.uni.serval.ikora.core.error.ErrorManager;
 import lu.uni.serval.ikora.core.libraries.LibraryKeyword;
+import lu.uni.serval.ikora.core.libraries.builtin.ScopeVariableNames;
 import lu.uni.serval.ikora.core.model.*;
 import lu.uni.serval.ikora.core.runner.Runtime;
 import lu.uni.serval.ikora.core.runner.VariableSetter;
@@ -27,7 +28,6 @@ import lu.uni.serval.ikora.core.runner.exception.RunnerException;
 import lu.uni.serval.ikora.core.types.ListType;
 import lu.uni.serval.ikora.core.types.StringType;
 
-import java.util.List;
 
 public class SetSuiteVariable extends LibraryKeyword implements ScopeModifier {
     public SetSuiteVariable(){
@@ -45,32 +45,19 @@ public class SetSuiteVariable extends LibraryKeyword implements ScopeModifier {
 
     @Override
     public void modifyScope(ScopeManager scopeManager, KeywordCall call, ErrorManager errorManager) {
-        List<Argument> argumentList = call.getArgumentList();
+        try {
+            var definition = ScopeVariableNames.forScope(scopeManager, call, errorManager, "suite");
+            if(definition.isEmpty()) return;
+            Variable variable = definition.get();
+            FindSuiteVisitor visitor = new FindSuiteVisitor();
+            call.accept(visitor, new PathMemory());
 
-        if(argumentList.size() < 2){
-            errorManager.registerInternalError(
-                    call.getSource(),
-                    "Failed to update suite scope: no argument found.",
-                    call.getRange()
-            );
-        }
-        else{
-            try {
-                Variable variable = Variable.create(argumentList.get(0).getDefinitionToken());
-
-                FindSuiteVisitor visitor = new FindSuiteVisitor();
-                call.accept(visitor, new PathMemory());
-
-                for(String suite: visitor.getSuites()){
-                    scopeManager.addToSuiteScope(suite, variable);
-                }
-            } catch (Exception e) {
-                errorManager.registerInternalError(
-                        call.getSource(),
-                        "Failed to update suite scope: malformed variable.",
-                        call.getRange()
-                );
+            for(String suite: visitor.getSuites()){
+                scopeManager.addToSuiteScope(suite, variable);
             }
+        } catch (Exception e) {
+            errorManager.registerInternalError(call.getSource(), "Failed to update suite scope: malformed variable.",
+                    call.getRange());
         }
     }
 }

@@ -87,7 +87,7 @@ class LexerUtilsTest {
 
     @Test
     void testTokenizeWithComments() throws IOException {
-        String line = "\tSome text #Comments in line";
+        String line = "\tSome text  #Comments in line";
 
         Tokens tokens = LexerUtils.tokenize(Helpers.getLineReader(line));
 
@@ -169,8 +169,8 @@ class LexerUtilsTest {
         assertTrue(LexerUtils.isBlock("***Block"));
         assertTrue(LexerUtils.isBlock("*** Block***"));
         assertTrue(LexerUtils.isBlock("***Block ***"));
-        assertFalse(LexerUtils.isBlock("**Block***"));
-        assertFalse(LexerUtils.isBlock("*Block***"));
+        assertTrue(LexerUtils.isBlock("**Block***"));
+        assertTrue(LexerUtils.isBlock("*Block***"));
         assertFalse(LexerUtils.isBlock("Block***"));
     }
 
