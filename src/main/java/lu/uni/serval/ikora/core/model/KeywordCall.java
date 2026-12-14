@@ -20,6 +20,7 @@ import lu.uni.serval.ikora.core.analytics.difference.Edit;
 import lu.uni.serval.ikora.core.analytics.visitor.NodeVisitor;
 import lu.uni.serval.ikora.core.analytics.visitor.VisitorMemory;
 import lu.uni.serval.ikora.core.analytics.resolver.CallResolver;
+import lu.uni.serval.ikora.core.analytics.resolver.ValueResolver;
 import lu.uni.serval.ikora.core.utils.LevenshteinDistance;
 
 import java.util.*;
@@ -84,7 +85,7 @@ public class KeywordCall extends Step {
         if(dynamicKeywordResolver != null && SuiteAnalysisContext.current() != null)
             return SuiteAnalysisContext.resolve(this, () -> {
                 String name = CallResolver.expandInvocationValue(this, getDefinitionToken().getText());
-                return name == null ? Optional.empty() : dynamicKeywordResolver.apply(name);
+                return name == null ? ValueResolver.localEmbeddedTarget(this) : dynamicKeywordResolver.apply(name);
             });
         SourceFile suite = SuiteAnalysisContext.current();
         if(suiteKeywords.containsKey(suite)) return Optional.ofNullable(suiteKeywords.get(suite));

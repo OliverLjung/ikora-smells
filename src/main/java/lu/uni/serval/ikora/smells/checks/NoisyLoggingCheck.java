@@ -30,6 +30,7 @@ import lu.uni.serval.ikora.core.analytics.KeywordStatistics;
 import lu.uni.serval.ikora.core.analytics.visitor.PathMemory;
 
 import java.util.Collections;
+import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -40,9 +41,11 @@ public class NoisyLoggingCheck implements SmellCheck {
         double rawValue = Double.NaN;
         double normalizedValue = Double.NaN;
 
-        if(testCase.getSetup().isPresent() || testCase.getTearDown().isPresent()){
-            int statements = testCase.getSetup().map(KeywordStatistics::getStatementCount).orElse(1) - 1
-                    + testCase.getTearDown().map(KeywordStatistics::getStatementCount).orElse(1) - 1;
+        Optional<TestProcessing> setup = testCase.getSetup().filter(fixture -> fixture.getCall().isPresent());
+        Optional<TestProcessing> teardown = testCase.getTearDown().filter(fixture -> fixture.getCall().isPresent());
+        if(setup.isPresent() || teardown.isPresent()){
+            int statements = setup.map(KeywordStatistics::getStatementCount).orElse(1) - 1
+                    + teardown.map(KeywordStatistics::getStatementCount).orElse(1) - 1;
 
             nodes = getFixtureLoggingNodes(testCase);
             rawValue = nodes.size();

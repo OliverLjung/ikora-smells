@@ -1082,7 +1082,6 @@ def save_csv(frame: pd.DataFrame, path: Path) -> Path:
             preserve_temporary = True
         message = f"Access denied replacing {path}; results saved to {recovery}."
         logging.error(message)
-        print(message, file=sys.stderr)
         return recovery
     finally:
         if not preserve_temporary:
@@ -1592,7 +1591,6 @@ def main() -> None:
     
     jobs = iter(manifest.groupby("Commit", sort=False))
     job_count = manifest["Commit"].nunique()
-    print(f"Pending: {len(manifest)} test selections across {job_count} commits.")
 
     if job_count:
         selected_jar = str(validated_jar_path())
@@ -1617,7 +1615,7 @@ def main() -> None:
                         free_space_guard(CWD)
                     except InsufficientDiskSpace as error:
                         disk_stop = error
-                        print(str(error), file=sys.stderr)
+                        logging.error('%s', error)
                         return
                 if job is not None:
                     commit_hash, rows = job
@@ -1634,12 +1632,11 @@ def main() -> None:
                             successes, failures = future.result()
                         except InsufficientDiskSpace as error:
                             disk_stop = error
-                            print(str(error), file=sys.stderr)
+                            logging.error('%s', error)
                             continue
                         except CommitWorkerTimeout as error:
                             message = f'{error}; see test_smells_logs/{commit_hash}.log for the last phase'
                             logging.error('Analysis timed out for commit=%s: %s', commit_hash, message)
-                            print(f'{commit_hash}: {message}', file=sys.stderr)
                             failures = rows[metadata_columns].assign(Error=message)
                             failed_tests_df = update_failure_rows(failed_tests_df, failures, tests_df)
                             save_failure_csv(failed_tests_df, CWD / 'failed_tests.csv')

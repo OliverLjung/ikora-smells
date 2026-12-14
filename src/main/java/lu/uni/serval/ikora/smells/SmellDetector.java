@@ -70,14 +70,15 @@ public class SmellDetector {
         }
     }
 
-    /** Reuse workers across a batch while keeping each test's invocation state separate. */
+    /** Reuse the analysis worker across tests in a batch. */
     public MetricsSession openSession() {
         return new MetricsSession();
     }
 
     public final class MetricsSession implements AutoCloseable {
-        private final int workers = Math.max(1, Math.min(smellsToDetect.size(), Runtime.getRuntime().availableProcessors()));
-        private ExecutorService executor = Executors.newFixedThreadPool(workers);
+        // Checks share the test's invocation cache and work budget. Running them
+        // in order avoids charging concurrent evaluations of the same state.
+        private ExecutorService executor = Executors.newSingleThreadExecutor();
 
         public SmellResults computeMetrics(TestCase testCase, SmellConfiguration configuration) throws InterruptedException {
             return computeMetrics(testCase, configuration, false);
@@ -91,7 +92,7 @@ public class SmellDetector {
                                             boolean retainFailures) throws InterruptedException {
             var invocation = SuiteAnalysisContext.snapshotForTest(testCase);
             List<Callable<SmellResult>> tasks = new ArrayList<>(smellsToDetect.size());
-            var types = List.copyOf(smellsToDetect);
+            var types = smellsToDetect.stream().sorted().toList();
             for(SmellMetric.Type type: types) {
                 tasks.add(() -> {
                     try(SuiteAnalysisContext context = SuiteAnalysisContext.restore(invocation)) {
@@ -101,7 +102,7 @@ public class SmellDetector {
             }
 
             var results = new SmellResults();
-            try(var progress = SuiteAnalysisContext.progress(invocation, "smells")) {
+            try {
                 List<Future<SmellResult>> completed = executor.invokeAll(tasks);
                 for(int i = 0; i < completed.size(); i++) {
                     try {
@@ -112,17 +113,16 @@ public class SmellDetector {
                         results.addFailure(types.get(i), e.getCause());
                     }
                 }
-                progress.completed();
             } catch(InterruptedException e) {
-                restartWorkers();
+                restartWorker();
                 throw e;
             }
             return results;
         }
 
-        private void restartWorkers() {
+        private void restartWorker() {
             executor.shutdownNow();
-            executor = Executors.newFixedThreadPool(workers);
+            executor = Executors.newSingleThreadExecutor();
         }
 
         @Override public void close() {

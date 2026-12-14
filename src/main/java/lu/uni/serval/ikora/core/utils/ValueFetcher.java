@@ -20,6 +20,8 @@ package lu.uni.serval.ikora.core.utils;
  * #L%
  */
 
+import lu.uni.serval.ikora.core.analytics.resolver.InvocationArguments;
+import lu.uni.serval.ikora.core.analytics.resolver.StaticScalarValues;
 import lu.uni.serval.ikora.core.analytics.visitor.PathMemory;
 import lu.uni.serval.ikora.core.analytics.visitor.ValueVisitor;
 import lu.uni.serval.ikora.core.analytics.visitor.VisitorMemory;
@@ -38,16 +40,16 @@ public class ValueFetcher {
 
         final Map<Variable, Set<Value>> variableToValue = visitor.getVariableToValue();
 
-        Set<Value> initial;
-
-        if(argument.isVariable()){
-            initial = variableToValue.getOrDefault((Variable) argument.getDefinition(), Collections.emptySet());
+        Variable variable = argument.isVariable() ? (Variable) argument.getDefinition() : null;
+        Set<String> values = fillValues(variable, variableToValue);
+        if(values.isEmpty() && SuiteAnalysisContext.current() != null) {
+            // Embedded arguments are bound in the invocation, outside the positional value graph.
+            return Ast.getParentByType(argument, KeywordCall.class)
+                    .map(call -> StaticScalarValues.expand(call, InvocationArguments.text(argument.getDefinition())))
+                    .map(Set::of)
+                    .orElse(values);
         }
-        else {
-            initial = variableToValue.getOrDefault(null, Collections.emptySet());
-        }
-
-        return fillValues(initial, variableToValue);
+        return values;
     }
 
     private static Set<String> fillValues(Set<Value> values, Map<Variable, Set<Value>> variableToValue){
@@ -70,25 +72,18 @@ public class ValueFetcher {
     }
 
     private static Set<String> fillValues(Literal literal, Map<Variable, Set<Value>> variableToValue){
-        final Set<String> resolved = new HashSet<>();
         final List<Variable> variables = literal.getVariables();
+        if(variables.isEmpty()) return Collections.singleton(literal.getName());
 
-        if(variables.isEmpty()){
-            resolved.add(literal.getName());
+        final List<Set<String>> values = new ArrayList<>(variables.size());
+        for(Variable variable: variables){
+            values.add(fillValues(variable, variableToValue));
         }
-        else {
-            final List<Set<String>> values = new ArrayList<>();
+        if(values.stream().anyMatch(Set::isEmpty)) return Collections.emptySet();
 
-            for(Variable variable: variables){
-                values.add(fillValues(variable, variableToValue));
-            }
-
-            if (values.stream().noneMatch(Set::isEmpty)) {
-                for(List<String> toFill: Permutations.permutations(values)) {
-                    final String filled = fillLiteral(literal, variables, toFill);
-                    resolved.add(filled);
-                }
-            }
+        final Set<String> resolved = new HashSet<>();
+        for(List<String> toFill: Permutations.permutations(values)) {
+            resolved.add(fillLiteral(literal, variables, toFill));
         }
 
         return resolved;

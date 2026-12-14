@@ -28,21 +28,13 @@ public class NodeUtils {
     private NodeUtils() {}
 
     public static boolean isCallType(SourceNode sourceNode, Keyword.Type type, boolean allowIndirectCall){
-        if(sourceNode instanceof KeywordCall){
-            return isType((KeywordCall)sourceNode, type, allowIndirectCall);
-        }
-
-        return false;
+        return sourceNode instanceof KeywordCall call && isType(call, type, allowIndirectCall);
     }
 
     public static boolean isSingleAction(UserKeyword keyword, Set<Keyword.Type> types){
         return keyword.getSteps().stream()
-                .map(Step::getKeywordCall)
-                .filter(Optional::isPresent)
-                .map(Optional::get)
-                .map(KeywordCall::getKeyword)
-                .filter(Optional::isPresent)
-                .map(Optional::get)
+                .flatMap(step -> step.getKeywordCall().stream())
+                .flatMap(call -> call.getKeyword().stream())
                 .map(Keyword::getType)
                 .filter(t -> t != Keyword.Type.LOG)
                 .filter(types::contains)
@@ -50,20 +42,9 @@ public class NodeUtils {
     }
 
     public static boolean isType(KeywordCall call, Keyword.Type type, boolean allowIndirectCall){
-        final Optional<Keyword> keyword = call.getKeyword();
-
-        if(!keyword.isPresent()){
-            return false;
-        }
-
-        if(keyword.get().getType() == type){
-            return true;
-        }
-
-        if(allowIndirectCall && UserKeyword.class.isAssignableFrom(keyword.get().getClass())){
-            return isSingleAction((UserKeyword)keyword.get(), Collections.singleton(type));
-        }
-
-        return false;
+        Keyword keyword = call.getKeyword().orElse(null);
+        if(keyword == null) return false;
+        return keyword.getType() == type || allowIndirectCall && keyword instanceof UserKeyword user
+                && isSingleAction(user, Collections.singleton(type));
     }
 }

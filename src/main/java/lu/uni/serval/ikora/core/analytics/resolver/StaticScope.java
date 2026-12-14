@@ -68,7 +68,7 @@ public class StaticScope implements ScopeManager {
             variablesFound.addAll(findSuiteVariable(suiteName, name));
         }
 
-        variablesFound.addAll(findGlobalVariable(name));
+        variablesFound.addAll(global.findNode(name));
 
         return variablesFound;
     }
@@ -80,36 +80,21 @@ public class StaticScope implements ScopeManager {
 
     @Override
     public void addToSuiteScope(String suite, Variable variable) {
-        this.suite.putIfAbsent(suite, new SourceNodeTable<>());
-        this.suite.get(suite).add(variable);
+        this.suite.computeIfAbsent(suite, ignored -> new SourceNodeTable<>()).add(variable);
     }
 
     @Override
     public void addToTestScope(TestCase testCase, Variable variable) {
-        test.putIfAbsent(testCase, new SourceNodeTable<>());
-        test.get(testCase).add(variable);
+        test.computeIfAbsent(testCase, ignored -> new SourceNodeTable<>()).add(variable);
     }
 
     @Override
     public void addLibraryToScope(KeywordDefinition keyword, List<Argument> argumentList) {
-        if(keyword == null){
-            return;
-        }
+        if(keyword == null || argumentList.isEmpty() || keyword.getSourceFile().getSource().isInMemory()) return;
 
-        if(argumentList.isEmpty()){
-            return;
-        }
-
-        if(keyword.getSourceFile().getSource().isInMemory()){
-            return;
-        }
-
-        dynamicLibrary.putIfAbsent(keyword, new ResourcesTable());
-
+        ResourcesTable imports = dynamicLibrary.computeIfAbsent(keyword, ignored -> new ResourcesTable());
         final Token name = argumentList.get(0).getDefinitionToken();
-
-        final Resources resources = new Resources(Token.empty(), name, DynamicImports.getImportArguments(argumentList));
-        dynamicLibrary.get(keyword).add(resources);
+        imports.add(new Resources(Token.empty(), name, DynamicImports.getImportArguments(argumentList)));
     }
 
     public ResourcesTable getDynamicResources(Node node) {
@@ -129,23 +114,13 @@ public class StaticScope implements ScopeManager {
     }
 
     private Set<Variable> findTestVariable(TestCase testCase, Token name) {
-        if(!test.containsKey(testCase)){
-            return Collections.emptySet();
-        }
-
-        return test.get(testCase).findNode(name);
+        SourceNodeTable<Variable> variables = test.get(testCase);
+        return variables == null ? Collections.emptySet() : variables.findNode(name);
     }
 
     private Set<Variable> findSuiteVariable(String suite, Token name) {
-        if(!this.suite.containsKey(suite)){
-            return Collections.emptySet();
-        }
-
-        return this.suite.get(suite).findNode(name);
-    }
-
-    private Set<Variable> findGlobalVariable(Token name) {
-        return global.findNode(name);
+        SourceNodeTable<Variable> variables = this.suite.get(suite);
+        return variables == null ? Collections.emptySet() : variables.findNode(name);
     }
 
     private final Map<SourceFile, Set<Library>> visibleLibraries = new HashMap<>();

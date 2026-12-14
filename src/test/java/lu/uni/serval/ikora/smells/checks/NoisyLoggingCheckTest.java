@@ -34,6 +34,36 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class NoisyLoggingCheckTest {
     @Test
+    void disabledFixturesDoNotSupplyLoggingCandidates() {
+        var build = Builder.build("""
+                *** Test Cases ***
+                Disabled fixtures
+                    [Setup]    NONE
+                    [Teardown]    NONE
+                    No Operation
+                Enabled setup only
+                    [Setup]    Prepare
+                    [Teardown]    NONE
+                    No Operation
+                *** Keywords ***
+                Prepare
+                    Log    setup
+                    No Operation
+                """, true);
+        var project = build.getProjects().iterator().next();
+        var check = new NoisyLoggingCheck();
+        var configuration = new SmellConfiguration();
+        var disabled = check.computeMetric(project.findTestCase("<IN_MEMORY>", "Disabled fixtures")
+                .iterator().next(), configuration);
+        assertTrue(Double.isNaN(disabled.getRawValue()));
+        assertTrue(Double.isNaN(disabled.getNormalizedValue()));
+        var enabled = check.computeMetric(project.findTestCase("<IN_MEMORY>", "Enabled setup only")
+                .iterator().next(), configuration);
+        assertEquals(1.0, enabled.getRawValue());
+        assertEquals(0.5, enabled.getNormalizedValue());
+    }
+
+    @Test
     void testWithOneLogInSetup(){
         final String code =
                 "*** Test Cases ***\n" +

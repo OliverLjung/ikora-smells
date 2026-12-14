@@ -37,7 +37,7 @@ public class KeywordCallParser {
         NodeList<Argument> arguments=new NodeList<>();int index=0;
         while(values.hasNext()) {
             Token token=values.next();
-            SourceNode value=VariableParser.parse(token).map(SourceNode.class::cast).orElseGet(()->new Literal(token));
+            Value value = ValueParser.parseCallArgument(token);
             arguments.add(new Argument(value,UnresolvedType.get(),index++));
         }
         call.setArgumentList(arguments);return call;

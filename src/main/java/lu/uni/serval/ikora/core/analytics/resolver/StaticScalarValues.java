@@ -1152,13 +1152,34 @@ public final class StaticScalarValues {
                                 if(advanceToContainingBranch(branch, call, state)) return true;
                         }
                         state.invalidate();
+                    } else if(block.getKind() == ControlBlock.Kind.FOR) {
+                        advanceToLoopBody(step, call, state);
                     } else state.invalidate();
-                } else if(step instanceof ForLoop) state.invalidate();
+                } else if(step instanceof ForLoop) advanceToLoopBody(step, call, state);
                 return true;
             }
             update(step, state, call.getSourceFile());
         }
         return false;
+    }
+
+    private static void advanceToLoopBody(Step loop, SourceNode call, State state) {
+        // The size walker supplies its own iteration frames.
+        if(SuiteAnalysisContext.hasSizeAnalysisContext()) {
+            state.invalidate();
+            return;
+        }
+        List<State> entries = new ArrayList<>();
+        for(var frame : knownLoopIterations(loop).orElse(List.of())) {
+            try(var iteration = SuiteAnalysisContext.restore(frame)) {
+                State entry = frame.getLoopEntry().state.copy();
+                if(advanceToCall(loop.getSteps(), call, entry)) entries.add(entry);
+            }
+        }
+        // A structural visitor visits the call once. Only retain facts that
+        // agree across all the iterations that can reach it.
+        if(entries.isEmpty() || SuiteAnalysisContext.analysisBudgetExhausted()) state.invalidate();
+        else state.retainAgreements(entries);
     }
 
     public static Optional<List<SuiteAnalysisContext.Snapshot>> loopIterations(Step step) {

@@ -34,6 +34,26 @@ import java.util.stream.Collectors;
 import static org.junit.jupiter.api.Assertions.*;
 
 class NativeControlFlowTest {
+    @Test void wrapperBranchSeparatorsAreSyntaxAndTheBranchTargetsStillLink() {
+        var result = build("""
+                    Run Keyword If    ${False}    Log    first
+                    ...    ELSE IF    ${False}    Log    second
+                    ...    ELSE    Log    third
+                    Log    ELSE
+                """);
+        noErrors(result);
+        var arguments = test(result).getStep(0).getArgumentList();
+        assertEquals(List.of("${False}", "Log", "ELSE IF", "${False}", "Log", "ELSE", "Log"),
+                arguments.stream().map(Argument::getName).toList());
+        assertFalse(arguments.get(2).isLiteral());
+        assertFalse(arguments.get(5).isLiteral());
+        for(int position : List.of(1, 4, 6)) {
+            var call = assertInstanceOf(KeywordCall.class, arguments.get(position).getDefinition());
+            assertEquals("log", call.getKeyword().orElseThrow().getName());
+        }
+        assertTrue(test(result).getStep(1).getArgumentList().get(0).isLiteral());
+    }
+
     @Test void declaringANativeVariableDoesNotCountAsUsingIt() {
         ControlBlock declaration = (ControlBlock) test(build("    VAR    ${unused}    value\n    No Operation\n")).getStep(0);
         assertTrue(declaration.getDeclaration().getDependencies().isEmpty());
@@ -263,6 +283,113 @@ class NativeControlFlowTest {
         noErrors(result);
         UserKeyword helper = result.getProjects().iterator().next().getUserKeywords().iterator().next();
         assertTrue(KeywordStatistics.getDependencies(helper).contains(test(result)));
+    }
+    @Test void smellTraversalFindsAnAssertionThroughAComputedCallInAForLoop() throws InterruptedException {
+        var result = Builder.build("""
+                *** Test Cases ***
+                Loop dispatch
+                    ${name}    Set Variable    Verify
+                    FOR    ${row}    IN RANGE    2
+                        Run Keyword    ${name}
+                    END
+                *** Keywords ***
+                Verify
+                    Should Be True    ${True}
+                """, true);
+        var detector = new SmellDetector(Set.of(SmellMetric.Type.MISSING_ASSERTION, SmellMetric.Type.OVER_CHECKING));
+        var metrics = detector.computeMetrics(test(result), new SmellConfiguration());
+        assertEquals(0.0, metrics.getRawValue(SmellMetric.Type.MISSING_ASSERTION));
+        assertEquals(1.0, metrics.getRawValue(SmellMetric.Type.OVER_CHECKING));
+    }
+    @Test void structuralTraversalDoesNotChooseOneOfSeveralLoopTargets() {
+        var result = build("    FOR    ${row}    IN    No Operation    Fail\n"
+                + "        Run Keyword    ${row}\n    END\n");
+        TestCase example = test(result);
+        KeywordCall wrapper = example.getStep(0).getSteps().get(0).getKeywordCall().orElseThrow();
+        KeywordCall target = assertInstanceOf(KeywordCall.class, wrapper.getArgumentList().get(0).getDefinition());
+        try(var ignored = SuiteAnalysisContext.forTest(example)) {
+            assertTrue(target.getKeyword().isEmpty());
+        }
+    }
+
+    @Test void allSmellChecksFindTheSameDefinitionsThroughNestedComputedCalls() throws InterruptedException {
+        var result = Builder.build("""
+                *** Variables ***
+                @{items}    e1    e2    e3    e4    e5    e6    e7    e8    e9    e10
+                *** Test Cases ***
+                Nested dispatch
+                    Expand Names    ${items}
+                *** Keywords ***
+                Expand Names
+                    [Arguments]    ${input}
+                    FOR    ${a}    IN    @{input}
+                        FOR    ${b}    IN    @{input}
+                            FOR    ${c}    IN    @{input}
+                                Run Keyword    Step ${a} ${b} ${c}
+                            END
+                        END
+                    END
+                Step ${x} ${y} ${z}
+                    No Operation
+                """, true);
+        var type = SmellMetric.Type.MISSING_DOCUMENTATION;
+        try(var session = SmellDetector.all().openSession()) {
+            for(int run = 0; run < 3; run++) {
+                var metrics = session.computeMetrics(test(result), new SmellConfiguration());
+                assertEquals(2.0, metrics.getRawValue(type));
+                assertEquals(1.0, metrics.getNormalizedValue(type));
+                assertEquals(Set.of("Expand Names", "Step ${x} ${y} ${z}"), metrics.getNodes(type).stream()
+                        .map(node -> ((UserKeyword) node).getName()).collect(Collectors.toSet()));
+            }
+        }
+    }
+    @Test void anUnknownEmbeddedArgumentCanStillHaveAProvenLocalTarget() throws InterruptedException {
+        var result = Builder.build("""
+                *** Test Cases ***
+                Embedded dispatch
+                    ${value}    Evaluate    object()
+                    Verify entry ${value}
+                *** Keywords ***
+                Verify entry ${argument}
+                    Should Be True    ${True}
+                """, true);
+        var metrics = new SmellDetector(Set.of(SmellMetric.Type.MISSING_ASSERTION))
+                .computeMetrics(test(result), new SmellConfiguration());
+        assertEquals(0.0, metrics.getRawValue(SmellMetric.Type.MISSING_ASSERTION));
+    }
+
+    @Test void anUnknownEmbeddedArgumentDoesNotOverrideAPossibleExactMatch() {
+        var result = Builder.build("""
+                *** Test Cases ***
+                Embedded dispatch
+                    ${value}    Evaluate    object()
+                    Verify entry ${value}
+                *** Keywords ***
+                Verify entry ${argument}
+                    Should Be True    ${True}
+                Verify entry fixed
+                    No Operation
+                """, true);
+        TestCase example = test(result);
+        try(var ignored = SuiteAnalysisContext.forTest(example)) {
+            assertTrue(example.getStep(1).getKeywordCall().orElseThrow().getKeyword().isEmpty());
+        }
+    }
+    @Test void locatorUsesTheValueOfAnEmbeddedKeywordArgument() throws InterruptedException {
+        var result = Builder.build("""
+                *** Settings ***
+                Library    SeleniumLibrary
+                *** Test Cases ***
+                Enter order
+                    Enter 1 for Glass Container
+                *** Keywords ***
+                Enter ${amount} for ${product}
+                    Input Text    xpath=.//input[@title='${product}']    ${amount}
+                """, true);
+        var metrics = new SmellDetector(Set.of(SmellMetric.Type.SENSITIVE_LOCATOR))
+                .computeMetrics(test(result), new SmellConfiguration());
+        assertEquals(1.0, metrics.getRawValue(SmellMetric.Type.SENSITIVE_LOCATOR));
+        assertEquals(1.0, metrics.getNormalizedValue(SmellMetric.Type.SENSITIVE_LOCATOR));
     }
     @Test void legacyForLoopsRemainSupported() {
         BuildResult result = build("    :FOR    ${i}    IN RANGE    2\n    \\    Log    ${i}\n    Log    after\n");

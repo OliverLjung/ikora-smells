@@ -55,11 +55,12 @@ class SourceFileParser {
                 if(!tokens.isEmpty() && tokens.first().isBlock())
                     tokens = new Tokens(tokens.first());
 
-                if(isSettings(tokens.toString())){
+                String header = tokens.toString();
+                if(isSettings(header)){
                     while(reader.getCurrent().isValid() && !LexerUtils.isBlock(reader.getCurrent().getText()))
                         reader.readLine();
                 }
-                else if(isTestCases(tokens.toString())){
+                else if(isTestCases(header)){
                     boolean previousTemplate = StepParser.templateRows.get();
                     StepParser.templateRows.set(suiteTemplate);
                     try {
@@ -67,11 +68,11 @@ class SourceFileParser {
                         sourceFile.setTestCaseTable(merge(sourceFile.getTestCases(), testCaseTable));
                     } finally { StepParser.templateRows.set(previousTemplate); }
                 }
-                else if(isKeywords(tokens.toString())){
+                else if(isKeywords(header)){
                     final SourceNodeTable<UserKeyword> nodeTable = KeywordTableParser.parse(reader, tokens, dynamicImports, errors);
                     sourceFile.setKeywordTable(merge(sourceFile.getUserKeywords(), nodeTable));
                 }
-                else if(isVariable(tokens.toString())){
+                else if(isVariable(header)){
                     final SourceNodeTable<VariableAssignment> variableTable = VariableTableParser.parse(reader, tokens, errors);
                     sourceFile.setVariableTable(merge(sourceFile.getVariables(), variableTable));
                 }

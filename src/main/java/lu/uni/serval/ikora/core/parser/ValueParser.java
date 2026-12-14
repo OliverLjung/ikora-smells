@@ -24,6 +24,11 @@ import java.util.Optional;
 public class ValueParser {
     private ValueParser() {}
 
+    static Value parseCallArgument(Token token) {
+        return VariableParser.parseArgument(token).map(Value.class::cast)
+                .orElseGet(() -> LiteralParser.parse(token));
+    }
+
     public static Optional<DictionaryEntry> parseEntry(Token token){
         final Pair<Token, Token> keyValuePair = LexerUtils.getKeyValuePair(token);
 

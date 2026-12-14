@@ -51,21 +51,11 @@ public final class SuiteAnalysisContext implements AutoCloseable {
 
     public static SuiteAnalysisContext restore(Snapshot frame) { return new SuiteAnalysisContext(frame); }
 
-    public static AnalysisProgress progress(Snapshot frame, String pass) {
-        Snapshot root = frame.testRoot;
-        var progress = new AnalysisProgress(pass, root.owner.getName(), root.workLimit,
-                root.remainingWork::get, root.memoizedPairs::sum);
-        root.progress = progress;
-        return progress;
-    }
-
     public static boolean chargeAnalysis(int work, Step step, AnalysisBudgetTrace.Phase phase) {
         Snapshot frame = active.get();
         if(frame == null) return true;
         Snapshot root = frame.testRoot;
         long previous = root.remainingWork.getAndUpdate(left -> Math.max(0, left - work));
-        if(root.progress != null && previous > 0 && work > 0)
-            root.progress.charge(phase, Math.min(previous, work));
         if(root.budgetTrace != null && previous > 0 && work > 0)
             root.budgetTrace.record(frame, step, phase, previous, work);
         return previous >= work;
@@ -80,6 +70,11 @@ public final class SuiteAnalysisContext implements AutoCloseable {
     public static boolean analysisBudgetExhausted() {
         Snapshot frame = active.get();
         return frame != null && frame.testRoot.remainingWork.get() == 0;
+    }
+
+    public static boolean hasSizeAnalysisContext() {
+        Snapshot frame = active.get();
+        return frame != null && frame.testRoot.budgetTrace != null;
     }
 
     public static long workAllowance() {
@@ -281,7 +276,7 @@ public final class SuiteAnalysisContext implements AutoCloseable {
             // An assignment's call can request a snapshot while replaying its
             // own return value. Only publish entry states for statements here.
             if(node instanceof KeywordCall step && node.getAstParent() == container) {
-                if(frame.stepScalars.putIfAbsent(step, result) == null) frame.testRoot.memoizedPairs.increment();
+                frame.stepScalars.putIfAbsent(step, result);
                 break;
             }
         }
@@ -335,8 +330,7 @@ public final class SuiteAnalysisContext implements AutoCloseable {
                 || analysisBudgetExhausted() || frame.stepScalars.containsKey(step)) return;
         // A runtime lookup that reenters the same import can observe an incomplete closure.
         // Do not publish that speculative entry for later independent queries.
-        if(resolvingImports.get() == null && frame.stepScalars.putIfAbsent(step, entry.get()) == null)
-            frame.testRoot.memoizedPairs.increment();
+        if(resolvingImports.get() == null) frame.stepScalars.putIfAbsent(step, entry.get());
     }
 
     public static StaticScalarValues.Result suiteSetupValues(TestCase test) {
@@ -518,9 +512,7 @@ public final class SuiteAnalysisContext implements AutoCloseable {
         private int loopMultiplier = 1;
         private final Snapshot testRoot;
         private final AtomicLong remainingWork;
-        private final LongAdder memoizedPairs;
         private final LongAdder replayCacheHits;
-        private AnalysisProgress progress;
         private final long workLimit;
         private long reusedWork;
         private long reuseHits;
@@ -561,7 +553,6 @@ public final class SuiteAnalysisContext implements AutoCloseable {
             this.testRoot = testRoot == null ? this : testRoot;
             this.workLimit = workLimit;
             this.remainingWork = testRoot == null ? new AtomicLong(workLimit) : null;
-            this.memoizedPairs = testRoot == null ? new LongAdder() : null;
             this.replayCacheHits = testRoot == null ? new LongAdder() : null;
             this.appliedEffects = testRoot == null ? new HashSet<>() : null;
             this.skippedReuse = testRoot == null ? new HashMap<>() : null;

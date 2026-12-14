@@ -18,6 +18,7 @@ package lu.uni.serval.ikora.core.parser;
 
 import lu.uni.serval.ikora.core.analytics.resolver.DynamicImports;
 import lu.uni.serval.ikora.core.error.ErrorManager;
+import lu.uni.serval.ikora.core.model.ForLoop;
 import lu.uni.serval.ikora.core.model.TestCase;
 import lu.uni.serval.ikora.core.model.Tokens;
 import org.junit.jupiter.api.Test;
@@ -61,6 +62,25 @@ class TestCaseParserTest {
         assertEquals("First Keyword from project B", testCase.getStep(0).getName());
         assertEquals(":FOR", testCase.getStep(1).getName());
         assertEquals("Run Keyword If", testCase.getStep(2).getName());
+    }
+
+    @Test
+    void legacyLoopSkipsCommentOnlyBodyRows() throws IOException {
+        String text = "Legacy loop\n" +
+                "    :FOR    ${item}    IN    one\n" +
+                "    \\    # Explain the next step\n" +
+                "    \\    Log    ${item}\n" +
+                "    No Operation\n";
+
+        ErrorManager errors = new ErrorManager();
+        TestCase testCase = createTestCase(text, errors);
+
+        assertTrue(errors.isEmpty());
+        assertEquals(2, testCase.getSteps().size());
+        ForLoop loop = assertInstanceOf(ForLoop.class, testCase.getStep(0));
+        assertEquals(1, loop.getSteps().size());
+        assertEquals("Log", loop.getSteps().get(0).getName());
+        assertEquals("No Operation", testCase.getStep(1).getName());
     }
 
     private TestCase createTestCase(String text, ErrorManager errors) throws IOException {

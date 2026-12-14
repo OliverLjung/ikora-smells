@@ -30,7 +30,7 @@ final class TemplateCallParser {
         NodeList<Argument> arguments = new NodeList<>();
         Token token = first;
         while(true){
-            SourceNode value = VariableParser.parse(token).map(SourceNode.class::cast).orElse(new Literal(token));
+            Value value = ValueParser.parseCallArgument(token);
             arguments.add(new Argument(value, UnresolvedType.get(), arguments.size()));
             if(!tokens.hasNext()) break;
             token = tokens.next();

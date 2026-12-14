@@ -20,12 +20,14 @@ import lu.uni.serval.ikora.core.Helpers;
 import lu.uni.serval.ikora.core.error.ErrorManager;
 import lu.uni.serval.ikora.core.model.Gherkin;
 import lu.uni.serval.ikora.core.model.KeywordCall;
+import lu.uni.serval.ikora.core.model.Literal;
 import lu.uni.serval.ikora.core.model.Token;
 
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
 import java.util.Iterator;
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -48,6 +50,37 @@ class KeywordCallParserTest {
 
         assertEquals("Log", call.getName());
         assertTrue(call.hasParameters());
+    }
+
+    @Test
+    void testQuotedArgumentPreservesItsEmbeddedVariable() throws IOException {
+        var call = createKeywordCall("    Log    '${value}'", new ErrorManager(), false);
+        var literal = assertInstanceOf(Literal.class, call.getArgumentList().get(0).getDefinition());
+
+        assertEquals("'${value}'", literal.getName());
+        assertEquals(1, literal.getVariables().size());
+        assertEquals("${value}", literal.getVariables().get(0).getDefinitionToken().getText());
+    }
+
+    @Test
+    void testAdjacentVariableReferencesStayInOneInterpolatedArgument() throws IOException {
+        var call = createKeywordCall("    Log    ${term}#${index}", new ErrorManager(), false);
+        var literal = assertInstanceOf(Literal.class, call.getArgumentList().get(0).getDefinition());
+
+        assertEquals("${term}#${index}", literal.getName());
+        assertEquals(2, literal.getVariables().size());
+        assertEquals("${term}", literal.getVariables().get(0).getDefinitionToken().getText());
+        assertEquals("${index}", literal.getVariables().get(1).getDefinitionToken().getText());
+    }
+
+    @Test
+    void testTemplateArgumentPreservesBothVariableReferences() {
+        var call = TemplateCallParser.parse(Token.fromString("${base}/${path}"), List.<Token>of().iterator());
+        var literal = assertInstanceOf(Literal.class, call.getArgumentList().get(0).getDefinition());
+
+        assertEquals(2, literal.getVariables().size());
+        assertEquals("${base}", literal.getVariables().get(0).getName());
+        assertEquals("${path}", literal.getVariables().get(1).getName());
     }
 
     @Test

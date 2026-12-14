@@ -151,16 +151,12 @@ public class Builder {
                     File base = dependency.getRootFolder().asFile();
 
                     if(FileUtils.isSubDirectory(base, external.getFile())){
-                        updateDependencies(project, dependency);
+                        project.addDependency(dependency);
                         break;
                     }
                 }
             }
         }
-    }
-
-    private static void updateDependencies(Project project, Project dependency) {
-        project.addDependency(dependency);
     }
 
     private static void resolve(Project project, ErrorManager errors, boolean link, AutoLibraryMetadata automatic,

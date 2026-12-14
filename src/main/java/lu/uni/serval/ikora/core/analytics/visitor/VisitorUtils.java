@@ -17,9 +17,6 @@
 package lu.uni.serval.ikora.core.analytics.visitor;
 import lu.uni.serval.ikora.core.model.*;
 
-import java.util.Optional;
-
-
 public class VisitorUtils {
     private VisitorUtils(){}
 
@@ -34,16 +31,11 @@ public class VisitorUtils {
 
         if(Dependable.class.isAssignableFrom(node.getClass())){
             for(Node dependency: ((Dependable)node).getDependencies()){
-                if(memory.isAcceptable(dependency)){
-                    dependency.accept(visitor, memory.getUpdated(dependency));
-                }
+                accept(visitor, dependency, memory);
             }
         }
         else if(SourceNode.class.isAssignableFrom(node.getClass())){
-            final SourceNode parent =  ((SourceNode)node).getAstParent();
-            if(memory.isAcceptable(parent)){
-                parent.accept(visitor, memory.getUpdated(parent));
-            }
+            accept(visitor, ((SourceNode)node).getAstParent(), memory);
         }
     }
 
@@ -63,9 +55,7 @@ public class VisitorUtils {
        memory = memory.getUpdated(keyword);
 
        for(Step step: keyword.getSteps()){
-            if(memory.isAcceptable(step)){
-                step.accept(visitor, memory.getUpdated(step));
-            }
+            accept(visitor, step, memory);
         }
     }
 
@@ -73,9 +63,7 @@ public class VisitorUtils {
         memory = memory.getUpdated(forLoop);
 
         for(Step step: forLoop.getSteps()){
-            if(memory.isAcceptable(step)){
-                step.accept(visitor, memory.getUpdated(step));
-            }
+            accept(visitor, step, memory);
         }
     }
 
@@ -88,26 +76,24 @@ public class VisitorUtils {
     public static void traverseKeywordCall(NodeVisitor visitor, KeywordCall call, VisitorMemory memory){
         memory = memory.getUpdated(call);
 
-        final Optional<Keyword> keyword = call.getKeyword();
+        Keyword keyword = call.getKeyword().orElse(null);
+        if(keyword == null) return;
 
-        if(keyword.isPresent()){
-            for(Argument argument: call.getArgumentList()){
-                if(memory.isAcceptable(argument)){
-                    argument.accept(visitor, memory.getUpdated(argument));
-                }
-            }
+        for(Argument argument: call.getArgumentList()){
+            accept(visitor, argument, memory);
+        }
 
-            if(memory.isAcceptable(keyword.get())){
-                try(SuiteAnalysisContext context = SuiteAnalysisContext.forCall(call, keyword.get())) {
-                    keyword.get().accept(visitor, memory.getUpdated(keyword.get()));
-                }
+        if(memory.isAcceptable(keyword)){
+            try(SuiteAnalysisContext context = SuiteAnalysisContext.forCall(call, keyword)) {
+                keyword.accept(visitor, memory.getUpdated(keyword));
             }
         }
     }
 
     public static void traverseArgument(NodeVisitor visitor, Argument argument, VisitorMemory memory){
-        if(memory.isAcceptable(argument.getDefinition())) {
-            argument.getDefinition().accept(visitor, memory.getUpdated(argument));
+        SourceNode definition = argument.getDefinition();
+        if(memory.isAcceptable(definition)) {
+            definition.accept(visitor, memory.getUpdated(argument));
         }
     }
 

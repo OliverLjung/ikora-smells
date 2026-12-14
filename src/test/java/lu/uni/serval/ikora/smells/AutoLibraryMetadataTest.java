@@ -70,6 +70,23 @@ class AutoLibraryMetadataTest {
         }
     }
 
+    @Test void unusableCacheDoesNotPreventReadingLibrariesOrVariableFiles() throws Exception {
+        write("Keywords.py", "def resolved_action(): pass\n");
+        write("values.py", "def get_variables(fragment):\n    return {'TARGET': fragment + ' Action'}\n");
+        Path input = suite("Library    Keywords.py\nVariables    values.py    Resolved\n",
+                "    Run Keyword    ${TARGET}\n    Resolved Action\n");
+        Path blockedCache = Files.writeString(directory.resolve("blocked-cache"), "ordinary file");
+        BuildConfiguration configuration = config();
+        configuration.setLibdocCacheDirectory(blockedCache.toFile());
+
+        healthy(build(input, configuration));
+        assertEquals("generated_uncached", report().get(0).get("status").asText());
+        assertEquals("ordinary file", Files.readString(blockedCache));
+
+        configuration.setLibdocReport(null);
+        healthy(build(input, configuration));
+    }
+
     private Path write(String name, String contents) throws Exception {
         Path path = source.resolve(name); Files.createDirectories(path.getParent()); Files.writeString(path, contents); return path;
     }

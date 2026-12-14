@@ -44,4 +44,19 @@ public class VariableParser {
 
         return Optional.ofNullable(variable);
     }
+
+    static Optional<Variable> parseArgument(Token name) {
+        return parse(name).filter(variable -> hasSingleOuterReference(name.getText()));
+    }
+
+    private static boolean hasSingleOuterReference(String text) {
+        int depth = 1;
+        for(int i = 2; i < text.length(); i++) {
+            char current = text.charAt(i);
+            if(current == '\\') i++;
+            else if(current == '{') depth++;
+            else if(current == '}' && --depth == 0) return i == text.length() - 1;
+        }
+        return false;
+    }
 }

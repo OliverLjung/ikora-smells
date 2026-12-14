@@ -59,6 +59,10 @@ public class ForLoopParser {
                     .skipIndent(true)
                     .iterator();
 
+            if(!contentTokenIterator.hasNext()){
+                continue;
+            }
+
             final Step step = StepParser.parse(contentTokens.getIndentSize(), reader, contentTokenIterator.next(), contentTokenIterator, false, errors);
             steps.add(step);
         }

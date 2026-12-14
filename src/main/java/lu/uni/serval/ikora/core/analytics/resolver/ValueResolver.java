@@ -87,6 +87,75 @@ public class ValueResolver {
         }
     }
 
+    /**
+     * Prove a local target even when values of its embedded arguments are unknown.
+     * A possible competing local name prevents this fallback.
+     */
+    public static Optional<Keyword> localEmbeddedTarget(KeywordCall call) {
+        SourceFile source = call.getSourceFile();
+        if(source != SuiteAnalysisContext.current() || SuiteAnalysisContext.analysisBudgetExhausted()
+                || SuiteAnalysisContext.hasSizeAnalysisContext()) return Optional.empty();
+        Token original = call.getOriginalKeywordToken();
+        String text = call.getDefinitionToken().getText().strip();
+        if(original != null && !original.getText().equals(call.getDefinitionToken().getText())
+                || text.chars().anyMatch(c -> ".\\[]%".indexOf(c) >= 0)) return Optional.empty();
+        Token partial = Token.fromString(text);
+        if(!Gherkin.getCleanName(partial).getText().equals(text)) return Optional.empty();
+        List<Token> references = findVariables(partial);
+        if(references.isEmpty() || !plainScalars(references)) return Optional.empty();
+        // The unknown value must not be able to introduce a BDD prefix.
+        int firstSpace = text.indexOf(' ');
+        if(firstSpace < 0 || firstSpace >= references.get(0).getStartOffset()) return Optional.empty();
+        NameEnds callEnds = nameEnds(text, references);
+
+        UserKeyword match = null;
+        for(UserKeyword keyword : source.getUserKeywords()) {
+            String name = keyword.getDefinitionToken().getText().strip();
+            List<Token> arguments = findVariables(Token.fromString(name));
+            NameEnds ends = nameEnds(name, arguments);
+            if(!overlap(callEnds, ends)) continue;
+            if(match != null || arguments.isEmpty() || !plainScalars(arguments)
+                    || !capturesReferences(name, text, arguments.size(), references)) return Optional.empty();
+            match = keyword;
+        }
+        return Optional.ofNullable(match);
+    }
+
+    private static boolean plainScalars(List<Token> variables) {
+        return variables.stream().allMatch(token -> token.getText().matches("\\$\\{[\\w -]+}"));
+    }
+
+    private record NameEnds(String first, String last) {}
+
+    private static NameEnds nameEnds(String text, List<Token> variables) {
+        String first = variables.isEmpty() ? text : text.substring(0, variables.get(0).getStartOffset());
+        String last = variables.isEmpty() ? text : plainScalars(variables)
+                ? text.substring(variables.get(variables.size() - 1).getEndOffset()) : "";
+        return new NameEnds(getGenericVariableName(first), getGenericVariableName(last));
+    }
+
+    private static boolean overlap(NameEnds left, NameEnds right) {
+        return (left.first.startsWith(right.first) || right.first.startsWith(left.first))
+                && (left.last.endsWith(right.last) || right.last.endsWith(left.last));
+    }
+
+    private static boolean capturesReferences(String declaration, String text, int count, List<Token> references) {
+        try {
+            Matcher match = buildRegex(declaration).matcher(new MatchInput(text, 0, text.length(),
+                    new int[]{EMBEDDED_MATCH_LIMIT}));
+            if(!match.matches() || match.groupCount() != count) return false;
+            for(Token reference : references) {
+                boolean captured = false;
+                for(int i = 1; i <= count; i++)
+                    captured |= match.start(i) <= reference.getStartOffset() && match.end(i) >= reference.getEndOffset();
+                if(!captured) return false;
+            }
+            return true;
+        } catch(java.util.regex.PatternSyntaxException | EmbeddedMatchLimit | StackOverflowError invalid) {
+            return false;
+        }
+    }
+
     public static boolean isVariable(Token token) {
         return isVariable(token.getText());
     }

@@ -94,11 +94,8 @@ public final class TestSizeCalculator {
 
     private Result calculate(TestCase test, BiConsumer<KeywordCall, Keyword> resolved, boolean observeInputs) {
         Objects.requireNonNull(test, "test");
-        try(SuiteAnalysisContext context = SuiteAnalysisContext.forSizeAnalysis(test);
-            var progress = SuiteAnalysisContext.progress(SuiteAnalysisContext.snapshot(), "size")) {
-            Result result = calculateInContext(test, resolved, observeInputs);
-            progress.completed();
-            return result;
+        try(SuiteAnalysisContext context = SuiteAnalysisContext.forSizeAnalysis(test)) {
+            return calculateInContext(test, resolved, observeInputs);
         }
     }
 

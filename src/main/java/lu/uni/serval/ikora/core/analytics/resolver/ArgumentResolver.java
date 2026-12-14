@@ -209,12 +209,11 @@ public class ArgumentResolver {
             call.setArgumentList(resolved);
             resolve.accept(nested);
             if(end == original.size()) return;
-            Argument marker = original.get(end++);
-            marker.setType(new StringType("branch"));
-            resolved.add(marker);
+            Token marker = original.get(end++).getDefinitionToken();
+            resolved.add(new Argument(new BranchSeparator(marker), new StringType("branch"), resolved.size()));
             if(seenElse) errors.registerSyntaxError(call.getSource(), "ELSE must be the last branch", call.getRange());
-            seenElse |= marker.getName().equals("ELSE");
-            if(marker.getName().equals("ELSE IF")){
+            seenElse |= marker.getText().equals("ELSE");
+            if(marker.getText().equals("ELSE IF")){
                 if(end >= original.size()){
                     errors.registerSyntaxError(call.getSource(), "ELSE IF requires a condition and keyword", call.getRange());
                     break;

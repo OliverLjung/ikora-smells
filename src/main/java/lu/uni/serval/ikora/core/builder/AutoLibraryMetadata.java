@@ -59,6 +59,7 @@ public final class AutoLibraryMetadata implements AutoCloseable {
     private boolean linking;
     private ReviewedKeywordTypes reviewedTypes;
     private List<String> reportedSourceRoots = Collections.emptyList(), reportedSourceDirectories = Collections.emptyList();
+    private boolean temporaryWorkspace;
 
     AutoLibraryMetadata(BuildConfiguration config, ErrorManager errors) { this.config = config; this.errors = errors; }
 
@@ -71,8 +72,7 @@ public final class AutoLibraryMetadata implements AutoCloseable {
                                             Map<String, Object> arguments) throws IOException {
         AutoLibraryMetadata bridge = new AutoLibraryMetadata(config, new ErrorManager());
         Path cache = config.getLibdocCacheDirectory().toPath().toAbsolutePath().normalize();
-        Files.createDirectories(cache);
-        Path work = Files.createTempDirectory(cache, "variables-");
+        Path work = createWorkspace(cache, "variables-");
         try {
             try(InputStream input = AutoLibraryMetadata.class.getResourceAsStream("/lu/uni/serval/ikora/core/builder/auto_libdoc.py")) {
                 if(input == null) throw new IOException("Embedded variable bridge is missing");
@@ -159,10 +159,10 @@ public final class AutoLibraryMetadata implements AutoCloseable {
                     }
                 });
             }
-            context.put("sourceDirectories", new ArrayList<>(sourceDirectories));
-            context.put("sourceRoots", sourceRoots.stream().map(Path::toString).collect(java.util.stream.Collectors.toList()));
-            reportedSourceRoots = sourceRoots.stream().map(Path::toString).collect(java.util.stream.Collectors.toList());
+            reportedSourceRoots = sourceRoots.stream().map(Path::toString).toList();
             reportedSourceDirectories = new ArrayList<>(sourceDirectories);
+            context.put("sourceDirectories", reportedSourceDirectories);
+            context.put("sourceRoots", reportedSourceRoots);
             if(config.getLibdocDependencyPaths() != null) {
                 List<String> dependencies = new ArrayList<>();
                 for(File path : config.getLibdocDependencyPaths()) dependencies.add(path.getAbsolutePath());
@@ -190,30 +190,33 @@ public final class AutoLibraryMetadata implements AutoCloseable {
                     errors.registerLibraryError(library.getName(),"Library file does not exist at its resolved import path");
                     continue;
                 }
+                Map<String,Object> request;
+                boolean declarationsOnly = false;
                 try {
-                    Map<String,Object> request = ImportPathResolver.libraryArguments(library, config);
-                    String id = Integer.toString(requests.size());
-                    request.put("id", id); request.put("library", library.getResolvedName());
-                    requests.add(request); libraries.put(id, library);
-                    row.put("id", id); row.put("status", "pending");
+                    request = ImportPathResolver.libraryArguments(library, config);
                 } catch(IllegalArgumentException error) {
                     try {
-                        Map<String,Object> request = ImportPathResolver.libraryArguments(library, config, true);
+                        request = ImportPathResolver.libraryArguments(library, config, true);
                         request.put("staticDeclarationOnly", true);
-                        String id = Integer.toString(requests.size());
-                        request.put("id", id); request.put("library", library.getResolvedName());
-                        requests.add(request); libraries.put(id, library);
-                        row.put("id", id); row.put("status", "pending");
-                        row.put("constructorArgumentsResolved", false);
+                        declarationsOnly = true;
                     } catch(IllegalArgumentException unknownAlias) {
                         row.put("status", "unresolved_arguments");
                         errors.registerSymbolError(library.getSource(), unknownAlias.getMessage(), Range.fromToken(library.getDefinitionToken()));
+                        continue;
                     }
                 }
+                String id = Integer.toString(requests.size());
+                request.put("id", id);
+                request.put("library", identifier);
+                requests.add(request);
+                libraries.put(id, library);
+                row.put("id", id);
+                row.put("status", "pending");
+                if(declarationsOnly) row.put("constructorArgumentsResolved", false);
             }
             if(requests.isEmpty()) return;
-            Files.createDirectories(cache.resolve("specs"));
-            work = Files.createTempDirectory(cache, "work-");
+            work = createWorkspace(cache, "work-");
+            temporaryWorkspace |= !work.getParent().equals(cache);
             if(bridge == null) {
                 try(InputStream input = AutoLibraryMetadata.class.getResourceAsStream("/lu/uni/serval/ikora/core/builder/auto_libdoc.py")) {
                     if(input == null) throw new IOException("Embedded Libdoc bridge is missing");
@@ -330,7 +333,22 @@ public final class AutoLibraryMetadata implements AutoCloseable {
         }
     }
 
+    private static Path createWorkspace(Path cache, String prefix) throws IOException {
+        try {
+            Files.createDirectories(cache);
+            return Files.createTempDirectory(cache, prefix);
+        } catch(IOException cacheFailure) {
+            try {
+                return Files.createTempDirectory("ikora-libdoc-" + prefix);
+            } catch(IOException temporaryFailure) {
+                temporaryFailure.addSuppressed(cacheFailure);
+                throw temporaryFailure;
+            }
+        }
+    }
+
     private void publish(Path source, Path target) throws IOException {
+        Files.createDirectories(target.getParent());
         Path temporary = Files.createTempFile(target.getParent(), ".publish-", ".tmp");
         try {
             Files.copy(source, temporary, StandardCopyOption.REPLACE_EXISTING);
@@ -504,10 +522,14 @@ public final class AutoLibraryMetadata implements AutoCloseable {
             Map<String,Object> data = new LinkedHashMap<>();
             data.put("schema", 1); data.put("python", interpreter == null ? config.getLibdocPython() : interpreter);
             data.put("robotVersion", robotVersion); data.put("libraries", publicRows);
+            if(temporaryWorkspace) data.put("temporaryWorkspace", true);
             if(reviewedTypes != null && !reviewedTypes.hashes().isEmpty())
                 data.put("reviewedCatalogSha256", reviewedTypes.hashes());
             data.put("sourceRoots", reportedSourceRoots); data.put("sourceDirectories", reportedSourceDirectories);
             json.writerWithDefaultPrettyPrinter().writeValue(output.toFile(), data);
-        } catch(IOException error) { errors.registerLibraryError("Libdoc", "Cannot write automatic metadata report"); }
+        } catch(IOException error) {
+            if(config.getLibdocReport() != null || !temporaryWorkspace)
+                errors.registerLibraryError("Libdoc", "Cannot write automatic metadata report");
+        }
     }
 }

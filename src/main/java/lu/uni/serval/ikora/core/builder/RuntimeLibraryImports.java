@@ -162,8 +162,7 @@ public final class RuntimeLibraryImports {
     void discoverComputedPaths(Project project) {
         discoveringComputedPaths = true;
         try {
-            for(TestCase test : project.getTestCases()) try(var context = SuiteAnalysisContext.forTest(test);
-                var progress = SuiteAnalysisContext.progress(SuiteAnalysisContext.snapshot(), "import_discovery")) {
+            for(TestCase test : project.getTestCases()) try(var context = SuiteAnalysisContext.forTest(test)) {
                 importFreeInvocations.clear();
                 importCalls = 0;
                 var result = new VisibleImports(new LinkedHashSet<>(), new LinkedHashSet<>());
@@ -173,7 +172,6 @@ public final class RuntimeLibraryImports {
                 effects(test.getSetup().orElse(settings.getTestSetup()), result, active);
                 effectsOfSteps(test.getSteps(), result, active);
                 effects(test.getTearDown().orElse(settings.getTestTeardown()), result, active);
-                progress.completed();
             }
         } finally {
             discoveringComputedPaths = false;
