@@ -1,0 +1,6 @@
+CMDS_A:
+  cmd-a: [Target Keyword A]
+  cmd-b: [Target Keyword B]
+ROWS_A:
+  - [CLI, cmd-a]
+  - [CLI, cmd-b]

@@ -1,0 +1,9 @@
+entries:
+  - target: Step Red
+  - target: Step Blue
+group:
+  names: [Red, Blue]
+commands:
+  first: [helper_lib.Helper Target, p1, p2]
+folder: .
+script: run_me.sh

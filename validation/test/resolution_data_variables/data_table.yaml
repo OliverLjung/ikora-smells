@@ -1,0 +1,7 @@
+# command table
+TABLE:
+  key one:
+    [Probe Red, arg,
+     second]
+  "key two: x":
+    [Probe Blue, "q:1"]

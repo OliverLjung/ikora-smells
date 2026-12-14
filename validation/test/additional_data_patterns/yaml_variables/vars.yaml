@@ -1,0 +1,12 @@
+DEFAULTS: &defaults
+  command: Actual Keyword
+TARGETS:
+  <<: *defaults
+INTEGER_KEYS:
+  1: Actual Keyword
+BOOLEAN_KEYS:
+  true: Actual Keyword
+FLOAT_KEYS:
+  1.5: Actual Keyword
+NULL_KEYS:
+  null: Actual Keyword

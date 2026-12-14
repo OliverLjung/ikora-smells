@@ -1,0 +1,9 @@
+YAML_CFG:
+  kind: Foo
+  ids:
+    - 1
+    - 2
+    - 3
+KW_ROWS:
+  a: Target Keyword A
+  b: Target Keyword B

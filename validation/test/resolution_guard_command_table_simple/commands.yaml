@@ -1,0 +1,7 @@
+CMDS_A:
+  start:
+    - Target Keyword A
+    - arg1
+CMDS_B:
+  stop:
+    - Target Keyword B

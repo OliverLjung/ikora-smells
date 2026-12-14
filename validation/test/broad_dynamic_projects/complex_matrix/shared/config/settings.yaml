@@ -1,0 +1,5 @@
+SERVICE: Tool
+COMMAND: Launch Action
+ROUTES:
+  - {namespace: Ignore, command: Missing, enabled: false}
+  - {namespace: Tool, command: Launch Action, enabled: true}

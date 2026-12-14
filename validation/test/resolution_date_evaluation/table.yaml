@@ -1,0 +1,7 @@
+CMDS_A:
+  cmd-a:
+    - Target Keyword A
+    - arg1
+CMDS_B:
+  cmd-b:
+    - Target Keyword B

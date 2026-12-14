@@ -1,0 +1,1145 @@
+{
+  "fixtures": {
+    "perf_p1_blocks8": {
+      "P1 Eight Sequential Branches Append To Same Variable": {
+        "role": "performance",
+        "accept": [
+          {
+            "unresolved": 0
+          },
+          {
+            "unresolved": 1,
+            "reasons": [
+              "dynamic_target"
+            ]
+          }
+        ]
+      }
+    },
+    "perf_p2_blocks12": {
+      "P2 Twelve Sequential Branches Append To Same Variable": {
+        "role": "performance",
+        "accept": [
+          {
+            "unresolved": 0
+          },
+          {
+            "unresolved": 1,
+            "reasons": [
+              "dynamic_target"
+            ]
+          }
+        ]
+      }
+    },
+    "perf_p3_blocks16": {
+      "P3 Sixteen Sequential Branches Append To Same Variable": {
+        "role": "performance",
+        "accept": [
+          {
+            "unresolved": 0
+          },
+          {
+            "unresolved": 1,
+            "reasons": [
+              "dynamic_target"
+            ]
+          }
+        ]
+      }
+    },
+    "perf_p4_blocks16_control": {
+      "P4 Sixteen Sequential Branches Overwrite Same Variable": {
+        "role": "performance",
+        "accept": [
+          {
+            "unresolved": 0
+          }
+        ]
+      }
+    },
+    "perf_p5_loops3x30": {
+      "P5 Three Nested Loops Over Thirty Items Call A Helper": {
+        "role": "performance",
+        "accept": [
+          {
+            "unresolved": 0
+          },
+          {
+            "unresolved": 1,
+            "reasons": [
+              "dynamic_target"
+            ]
+          }
+        ]
+      }
+    },
+    "perf_p6_depth_recursion": {
+      "P6 Helper Calls Itself Twice Per Level Depth Twelve": {
+        "role": "performance",
+        "accept": [
+          {
+            "unresolved": 0
+          },
+          {
+            "unresolved": 1,
+            "reasons": [
+              "dynamic_target"
+            ]
+          }
+        ]
+      }
+    },
+    "perf_p7_loops3x3_control": {
+      "P7 Three Nested Loops Over Three Items Call A Helper": {
+        "role": "performance",
+        "accept": [
+          {
+            "unresolved": 0
+          },
+          {
+            "unresolved": 1,
+            "reasons": [
+              "dynamic_target"
+            ]
+          }
+        ]
+      }
+    },
+    "perf_p8_depth_single_control": {
+      "P8 Helper Calls Itself Once Per Level Depth Twelve": {
+        "role": "performance",
+        "accept": [
+          {
+            "unresolved": 0
+          },
+          {
+            "unresolved": 1,
+            "reasons": [
+              "dynamic_target"
+            ]
+          }
+        ]
+      }
+    },
+    "budget_shared": {
+      "Q1 First Test Reaches Shared Helper With Large List": {
+        "role": "performance",
+        "accept": [
+          {
+            "unresolved": 0
+          },
+          {
+            "unresolved": 1,
+            "reasons": [
+              "dynamic_target"
+            ]
+          }
+        ]
+      },
+      "Q2 Second Test Reaches Same Helper With Large List": {
+        "role": "performance",
+        "accept": [
+          {
+            "unresolved": 0
+          },
+          {
+            "unresolved": 1,
+            "reasons": [
+              "dynamic_target"
+            ]
+          }
+        ]
+      },
+      "Q3 Control Reaches Same Helper With Small List": {
+        "role": "performance",
+        "accept": [
+          {
+            "unresolved": 0
+          }
+        ]
+      }
+    },
+    "budget_size": {
+      "R1 Helper Reached Twice In One Test": {
+        "role": "must_not_crash"
+      },
+      "R2 Helper Then Evaluated Name": {
+        "role": "must_not_crash"
+      },
+      "R3 Control Small List Only": {
+        "role": "guard",
+        "accept": [
+          {
+            "unresolved": 0
+          }
+        ]
+      }
+    },
+    "budget_depth": {
+      "D1 Fan Two With Name Never Defined": {
+        "role": "performance",
+        "accept": [
+          {
+            "unresolved": 0
+          },
+          {
+            "unresolved": 1,
+            "reasons": [
+              "dynamic_target"
+            ]
+          }
+        ]
+      },
+      "D2 Fan Two With Known Name": {
+        "role": "performance",
+        "accept": [
+          {
+            "unresolved": 0
+          }
+        ]
+      },
+      "D3 Control Fan One With Name Never Defined": {
+        "role": "performance",
+        "accept": [
+          {
+            "unresolved": 0
+          },
+          {
+            "unresolved": 1,
+            "reasons": [
+              "dynamic_target"
+            ]
+          }
+        ]
+      }
+    },
+    "budget_sweep": {
+      "S1 First Test Reaches Shared Helper With Medium List": {
+        "role": "performance",
+        "accept": [
+          {
+            "unresolved": 0
+          },
+          {
+            "unresolved": 1,
+            "reasons": [
+              "dynamic_target"
+            ]
+          }
+        ]
+      },
+      "S2 Second Test Reaches Same Helper With Medium List": {
+        "role": "performance",
+        "accept": [
+          {
+            "unresolved": 0
+          },
+          {
+            "unresolved": 1,
+            "reasons": [
+              "dynamic_target"
+            ]
+          }
+        ]
+      },
+      "S3 Control Reaches Same Helper With Tiny List": {
+        "role": "performance",
+        "accept": [
+          {
+            "unresolved": 0
+          }
+        ]
+      }
+    },
+    "literal_loop": {
+      "L1 First Test Runs Literal Loop Helper": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "L2 Second Test Runs Literal Loop Helper": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "L3 Control Runs Literal Loop Helper With Two Items": {
+        "role": "guard",
+        "unresolved": 0
+      }
+    },
+    "heavy_consumer": {
+      "H1 First Test Reaches Heavy Nested Helper": {
+        "role": "provenance",
+        "accept": [
+          {
+            "unresolved": 0
+          },
+          {
+            "unresolved": 1,
+            "reasons": [
+              "dynamic_target"
+            ]
+          }
+        ]
+      },
+      "H2 Second Test Reaches Heavy Nested Helper": {
+        "role": "provenance",
+        "accept": [
+          {
+            "unresolved": 0
+          },
+          {
+            "unresolved": 1,
+            "reasons": [
+              "dynamic_target"
+            ]
+          }
+        ]
+      },
+      "H3 Control Reaches Heavy Nested Helper With Two Items": {
+        "role": "guard",
+        "accept": [
+          {
+            "unresolved": 0
+          }
+        ]
+      }
+    },
+    "budget_grant": {
+      "G1 Test Needs More Than Initial Budget": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "G2 Twin Needs More Than Initial Budget": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "G3 Control Stays Within Initial Budget": {
+        "role": "guard",
+        "unresolved": 0
+      }
+    },
+    "second_cheaper": {
+      "C1 First Test Reaches Expensive Helper": {
+        "role": "performance",
+        "accept": [
+          {
+            "unresolved": 0
+          },
+          {
+            "unresolved": 1,
+            "reasons": [
+              "dynamic_target"
+            ]
+          }
+        ]
+      },
+      "C2 Second Test Reaches Same Expensive Helper": {
+        "role": "performance",
+        "accept": [
+          {
+            "unresolved": 0
+          },
+          {
+            "unresolved": 1,
+            "reasons": [
+              "dynamic_target"
+            ]
+          }
+        ]
+      },
+      "C3 Control Reaches Same Helper With Two Items": {
+        "role": "performance",
+        "accept": [
+          {
+            "unresolved": 0
+          }
+        ]
+      }
+    },
+    "varname_origin": {
+      "V1 Environment Name After Exhausting Loop": {
+        "role": "must_stay_dynamic",
+        "unresolved": 1,
+        "reasons": [
+          "dynamic_target"
+        ],
+        "expected_origin": "environment_value"
+      },
+      "V2 Library Value Name After Exhausting Loop": {
+        "role": "must_stay_dynamic",
+        "unresolved": 1,
+        "reasons": [
+          "dynamic_target"
+        ],
+        "expected_origin": "library_return"
+      },
+      "V3 Control Literal Name After Exhausting Loop": {
+        "role": "guard",
+        "unresolved": 0
+      }
+    },
+    "budget_bucket": {
+      "B1 Exhausted Call Goes To Budget Bucket": {
+        "role": "performance",
+        "accept": [
+          {
+            "unresolved": 0
+          },
+          {
+            "unresolved": 1,
+            "reasons": [
+              "dynamic_target"
+            ]
+          }
+        ]
+      },
+      "B2 Twin Exhausted Call Goes To Budget Bucket": {
+        "role": "performance",
+        "accept": [
+          {
+            "unresolved": 0
+          },
+          {
+            "unresolved": 1,
+            "reasons": [
+              "dynamic_target"
+            ]
+          }
+        ]
+      },
+      "B3 Control Has No Exhausted Call": {
+        "role": "guard",
+        "accept": [
+          {
+            "unresolved": 0
+          }
+        ]
+      }
+    },
+    "no_crash": {
+      "N1 Exhausting Loop With Unsupported Expression": {
+        "role": "must_not_crash"
+      },
+      "N2 Twin Exhausting Loop With Unsupported Expression": {
+        "role": "must_not_crash"
+      },
+      "N3 Control Single Item With Unsupported Expression": {
+        "role": "must_not_crash"
+      }
+    },
+    "unknown_list": {
+      "U1 First Test Visits Library List": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "U2 Second Test Visits Library List": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "U3 Control Visits Short Library List": {
+        "role": "guard",
+        "unresolved": 0
+      }
+    },
+    "state_replay": {
+      "R1 First Test Switches Many Times": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "R2 Second Test Switches Many Times": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "R3 Control Switches Twice": {
+        "role": "guard",
+        "unresolved": 0
+      }
+    },
+    "order_forward": {
+      "O1 Same Body First": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "O2 Same Body Second": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "O3 Control Name From Environment": {
+        "role": "must_stay_dynamic",
+        "unresolved": 1,
+        "reasons": [
+          "dynamic_target"
+        ],
+        "expected_origin": "environment_value"
+      }
+    },
+    "order_reversed": {
+      "O1 Control Name From Environment First": {
+        "role": "must_stay_dynamic",
+        "unresolved": 1,
+        "reasons": [
+          "dynamic_target"
+        ],
+        "expected_origin": "environment_value"
+      },
+      "O2 Same Body Second": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "O3 Same Body Third": {
+        "role": "fix",
+        "unresolved": 0
+      }
+    },
+    "order_repeat": {
+      "O1 Repeat One": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "O2 Repeat Two": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "O3 Repeat Three": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "O4 Repeat Four": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "O5 Repeat Five": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "O6 Control Name From Environment": {
+        "role": "must_stay_dynamic",
+        "unresolved": 1,
+        "reasons": [
+          "dynamic_target"
+        ],
+        "expected_origin": "environment_value"
+      }
+    },
+    "list_prologue": {
+      "L1 Prologue Helper In Loop": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "L2 Prologue Helper In Loop Twin": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "L3 Prologue Helper Once Control": {
+        "role": "guard",
+        "unresolved": 0
+      }
+    },
+    "item_branch": {
+      "B1 Item Helper In Nested Loop": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "B2 Item Helper In Nested Loop Twin": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "B3 Item Helper Once Control": {
+        "role": "guard",
+        "unresolved": 0
+      }
+    },
+    "state_reset": {
+      "S1 Reset Helper In Nested Loop": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "S2 Reset Helper In Nested Loop Twin": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "S3 Reset Helper Twice Control": {
+        "role": "guard",
+        "unresolved": 0
+      }
+    },
+    "default_nested": {
+      "N1 Default Helper In Nested Loop": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "N2 Default Helper In Nested Loop Twin": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "N3 Default Helper Once Control": {
+        "role": "guard",
+        "unresolved": 0
+      }
+    },
+    "qualified_mix": {
+      "Q1 Mixed Helper In Nested Loop": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "Q2 Mixed Helper In Nested Loop Twin": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "Q3 Mixed Helper Once Control": {
+        "role": "guard",
+        "unresolved": 0
+      }
+    },
+    "closure_ctl5": {
+      "T0001 Probe C00": {
+        "role": "guard",
+        "accept": [
+          {
+            "unresolved": 0
+          },
+          {
+            "unresolved": 1,
+            "expected_origin": "unknown_input"
+          }
+        ]
+      },
+      "T0002 Literal Tail C02": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "T0003 Missing Import C02": {
+        "role": "guard",
+        "unresolved": 1,
+        "reasons": [
+          "keyword_not_found"
+        ]
+      },
+      "T0004 Probe C01": {
+        "role": "guard",
+        "accept": [
+          {
+            "unresolved": 0
+          },
+          {
+            "unresolved": 1,
+            "expected_origin": "unknown_input"
+          }
+        ]
+      },
+      "T0005 Literal Tail C01": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "T0006 Misspelled C00": {
+        "role": "guard",
+        "unresolved": 1,
+        "reasons": [
+          "keyword_not_found"
+        ]
+      },
+      "T0007 Probe C03": {
+        "role": "guard",
+        "accept": [
+          {
+            "unresolved": 0
+          },
+          {
+            "unresolved": 1,
+            "expected_origin": "unknown_input"
+          }
+        ]
+      },
+      "T0008 Probe C00": {
+        "role": "guard",
+        "accept": [
+          {
+            "unresolved": 0
+          },
+          {
+            "unresolved": 1,
+            "expected_origin": "unknown_input"
+          }
+        ]
+      },
+      "T0009 Literal Tail C03": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "T0010 Literal Tail C03": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "T0011 Probe C04": {
+        "role": "guard",
+        "accept": [
+          {
+            "unresolved": 0
+          },
+          {
+            "unresolved": 1,
+            "expected_origin": "unknown_input"
+          }
+        ]
+      },
+      "T0012 Literal Tail C04": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "T0013 Probe C01": {
+        "role": "guard",
+        "accept": [
+          {
+            "unresolved": 0
+          },
+          {
+            "unresolved": 1,
+            "expected_origin": "unknown_input"
+          }
+        ]
+      },
+      "T0014 Probe C04": {
+        "role": "guard",
+        "accept": [
+          {
+            "unresolved": 0
+          },
+          {
+            "unresolved": 1,
+            "expected_origin": "unknown_input"
+          }
+        ]
+      },
+      "T0015 Literal Tail C05": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "T0016 Missing Import C05": {
+        "role": "guard",
+        "unresolved": 1,
+        "reasons": [
+          "keyword_not_found"
+        ]
+      },
+      "T0017 Probe C02": {
+        "role": "guard",
+        "accept": [
+          {
+            "unresolved": 0
+          },
+          {
+            "unresolved": 1,
+            "expected_origin": "unknown_input"
+          }
+        ]
+      },
+      "T0018 Probe C05": {
+        "role": "guard",
+        "accept": [
+          {
+            "unresolved": 0
+          },
+          {
+            "unresolved": 1,
+            "expected_origin": "unknown_input"
+          }
+        ]
+      },
+      "T0019 Misspelled C01": {
+        "role": "guard",
+        "unresolved": 1,
+        "reasons": [
+          "keyword_not_found"
+        ]
+      },
+      "T0020 Probe C00": {
+        "role": "guard",
+        "accept": [
+          {
+            "unresolved": 0
+          },
+          {
+            "unresolved": 1,
+            "expected_origin": "unknown_input"
+          }
+        ]
+      }
+    },
+    "closure_fail10": {
+      "T0001 Probe C00": {
+        "role": "fix",
+        "accept": [
+          {
+            "unresolved": 0
+          },
+          {
+            "unresolved": 1,
+            "expected_origin": "unknown_input"
+          }
+        ]
+      },
+      "T0002 Probe C00": {
+        "role": "fix",
+        "accept": [
+          {
+            "unresolved": 0
+          },
+          {
+            "unresolved": 1,
+            "expected_origin": "unknown_input"
+          }
+        ]
+      },
+      "T0003 Literal Tail C04": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "T0004 Misspelled C04": {
+        "role": "guard",
+        "unresolved": 1,
+        "reasons": [
+          "keyword_not_found"
+        ]
+      },
+      "T0005 Probe C05": {
+        "role": "fix",
+        "accept": [
+          {
+            "unresolved": 0
+          },
+          {
+            "unresolved": 1,
+            "expected_origin": "unknown_input"
+          }
+        ]
+      },
+      "T0006 Missing Import C02": {
+        "role": "guard",
+        "unresolved": 1,
+        "reasons": [
+          "keyword_not_found"
+        ]
+      },
+      "T0007 Probe C03": {
+        "role": "fix",
+        "accept": [
+          {
+            "unresolved": 0
+          },
+          {
+            "unresolved": 1,
+            "expected_origin": "unknown_input"
+          }
+        ]
+      },
+      "T0008 Literal Tail C01": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "T0009 Probe C03": {
+        "role": "fix",
+        "accept": [
+          {
+            "unresolved": 0
+          },
+          {
+            "unresolved": 1,
+            "expected_origin": "unknown_input"
+          }
+        ]
+      },
+      "T0010 Literal Tail C02": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "T0011 Literal Tail C00": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "T0012 Misspelled C01": {
+        "role": "guard",
+        "unresolved": 1,
+        "reasons": [
+          "keyword_not_found"
+        ]
+      },
+      "T0013 Probe C02": {
+        "role": "fix",
+        "accept": [
+          {
+            "unresolved": 0
+          },
+          {
+            "unresolved": 1,
+            "expected_origin": "unknown_input"
+          }
+        ]
+      },
+      "T0014 Literal Tail C01": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "T0015 Literal Tail C05": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "T0016 Missing Import C04": {
+        "role": "guard",
+        "unresolved": 1,
+        "reasons": [
+          "keyword_not_found"
+        ]
+      },
+      "T0017 Probe C03": {
+        "role": "fix",
+        "accept": [
+          {
+            "unresolved": 0
+          },
+          {
+            "unresolved": 1,
+            "expected_origin": "unknown_input"
+          }
+        ]
+      },
+      "T0018 Probe C00": {
+        "role": "fix",
+        "accept": [
+          {
+            "unresolved": 0
+          },
+          {
+            "unresolved": 1,
+            "expected_origin": "unknown_input"
+          }
+        ]
+      },
+      "T0019 Probe C01": {
+        "role": "fix",
+        "accept": [
+          {
+            "unresolved": 0
+          },
+          {
+            "unresolved": 1,
+            "expected_origin": "unknown_input"
+          }
+        ]
+      },
+      "T0020 Probe C00": {
+        "role": "fix",
+        "accept": [
+          {
+            "unresolved": 0
+          },
+          {
+            "unresolved": 1,
+            "expected_origin": "unknown_input"
+          }
+        ]
+      }
+    },
+    "closure_scale20": {
+      "T0001 Probe C00": {
+        "role": "fix",
+        "accept": [
+          {
+            "unresolved": 0
+          },
+          {
+            "unresolved": 1,
+            "expected_origin": "unknown_input"
+          }
+        ]
+      },
+      "T0002 Probe C05": {
+        "role": "fix",
+        "accept": [
+          {
+            "unresolved": 0
+          },
+          {
+            "unresolved": 1,
+            "expected_origin": "unknown_input"
+          }
+        ]
+      },
+      "T0003 Probe C04": {
+        "role": "fix",
+        "accept": [
+          {
+            "unresolved": 0
+          },
+          {
+            "unresolved": 1,
+            "expected_origin": "unknown_input"
+          }
+        ]
+      },
+      "T0004 Missing Import C01": {
+        "role": "guard",
+        "unresolved": 1,
+        "reasons": [
+          "keyword_not_found"
+        ]
+      },
+      "T0005 Misspelled C00": {
+        "role": "guard",
+        "unresolved": 1,
+        "reasons": [
+          "keyword_not_found"
+        ]
+      },
+      "T0006 Literal Tail C00": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "T0007 Probe C02": {
+        "role": "fix",
+        "accept": [
+          {
+            "unresolved": 0
+          },
+          {
+            "unresolved": 1,
+            "expected_origin": "unknown_input"
+          }
+        ]
+      },
+      "T0008 Literal Tail C04": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "T0009 Probe C02": {
+        "role": "fix",
+        "accept": [
+          {
+            "unresolved": 0
+          },
+          {
+            "unresolved": 1,
+            "expected_origin": "unknown_input"
+          }
+        ]
+      },
+      "T0010 Literal Tail C03": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "T0011 Literal Tail C02": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "T0012 Probe C01": {
+        "role": "fix",
+        "accept": [
+          {
+            "unresolved": 0
+          },
+          {
+            "unresolved": 1,
+            "expected_origin": "unknown_input"
+          }
+        ]
+      },
+      "T0013 Probe C01": {
+        "role": "fix",
+        "accept": [
+          {
+            "unresolved": 0
+          },
+          {
+            "unresolved": 1,
+            "expected_origin": "unknown_input"
+          }
+        ]
+      },
+      "T0014 Misspelled C04": {
+        "role": "guard",
+        "unresolved": 1,
+        "reasons": [
+          "keyword_not_found"
+        ]
+      },
+      "T0015 Probe C00": {
+        "role": "fix",
+        "accept": [
+          {
+            "unresolved": 0
+          },
+          {
+            "unresolved": 1,
+            "expected_origin": "unknown_input"
+          }
+        ]
+      },
+      "T0016 Literal Tail C05": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "T0017 Probe C05": {
+        "role": "fix",
+        "accept": [
+          {
+            "unresolved": 0
+          },
+          {
+            "unresolved": 1,
+            "expected_origin": "unknown_input"
+          }
+        ]
+      },
+      "T0018 Missing Import C03": {
+        "role": "guard",
+        "unresolved": 1,
+        "reasons": [
+          "keyword_not_found"
+        ]
+      },
+      "T0019 Literal Tail C03": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "T0020 Probe C00": {
+        "role": "fix",
+        "accept": [
+          {
+            "unresolved": 0
+          },
+          {
+            "unresolved": 1,
+            "expected_origin": "unknown_input"
+          }
+        ]
+      }
+    },
+    "cycle_import": {
+      "Y1 First Test Uses Cyclic Resources": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "Y2 Second Test Uses Cyclic Resources": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "Y3 Control Uses One Way Resources": {
+        "role": "guard",
+        "unresolved": 0
+      }
+    },
+    "cycle_keyword": {
+      "Z1 First Test Starts Mutual Recursion": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "Z2 Second Test Starts Mutual Recursion": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "Z3 Control Calls One Way": {
+        "role": "guard",
+        "unresolved": 0
+      }
+    }
+  }
+}

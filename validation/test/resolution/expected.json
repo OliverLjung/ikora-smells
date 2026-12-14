@@ -1,0 +1,3084 @@
+{
+  "fixtures": {
+    "breadth": {
+      "K01 Name Kept After Should Not Contain": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "L01 Loop Item Kept After Should Not Contain": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "K02 Name Kept After Should Not Be Equal": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "L02 Loop Item Kept After Should Not Be Equal": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "K03 Name Kept After Should Be True": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "L03 Loop Item Kept After Should Be True": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "K04 Name Kept After Should Not Be Empty": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "L04 Loop Item Kept After Should Not Be Empty": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "K05 Name Kept After Should Be Empty": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "L05 Loop Item Kept After Should Be Empty": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "K06 Name Kept After Should Match": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "L06 Loop Item Kept After Should Match": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "K07 Name Kept After Should Start With": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "L07 Loop Item Kept After Should Start With": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "K08 Name Kept After Should End With": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "L08 Loop Item Kept After Should End With": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "K09 Name Kept After Should Contain Any": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "L09 Loop Item Kept After Should Contain Any": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "K10 Name Kept After Should Not Contain Any": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "L10 Loop Item Kept After Should Not Contain Any": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "K11 Name Kept After Length Should Be": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "L11 Loop Item Kept After Length Should Be": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "K12 Name Kept After Should Be Equal As Strings": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "L12 Loop Item Kept After Should Be Equal As Strings": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "K13 Name Kept After Should Be Equal As Integers": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "L13 Loop Item Kept After Should Be Equal As Integers": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "K14 Name Kept After Should Be Equal": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "L14 Loop Item Kept After Should Be Equal": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "K15 Name Kept After Should Contain": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "L15 Loop Item Kept After Should Contain": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "K16 Name Kept After Should Not Match": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "L16 Loop Item Kept After Should Not Match": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "K17 Name Kept After Should Be Equal As Numbers": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "L17 Loop Item Kept After Should Be Equal As Numbers": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "K18 Name Kept After Convert To String": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "L18 Loop Item Kept After Convert To String": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "K19 Name Kept After Convert To Integer": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "L19 Loop Item Kept After Convert To Integer": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "K20 Name Kept After Convert To Number": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "L20 Loop Item Kept After Convert To Number": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "K21 Name Kept After Convert To Boolean": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "L21 Loop Item Kept After Convert To Boolean": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "K22 Name Kept After Get Count": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "L22 Loop Item Kept After Get Count": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "K23 Name Kept After Get Length": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "L23 Loop Item Kept After Get Length": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "K24 Name Kept After Sleep": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "L24 Loop Item Kept After Sleep": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "K25 Name Kept After Comment": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "L25 Loop Item Kept After Comment": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "K26 Name Kept After Log Many": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "L26 Loop Item Kept After Log Many": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "K27 Name Kept After Get Time": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "L27 Loop Item Kept After Get Time": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "K28 Name Kept After Keyword Should Exist": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "L28 Loop Item Kept After Keyword Should Exist": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "K29 Name Kept After Variable Should Exist": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "L29 Loop Item Kept After Variable Should Exist": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "K30 Name Kept After Run Keyword And Expect Error": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "L30 Loop Item Kept After Run Keyword And Expect Error": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "K31 Name Kept After Run Keyword And Continue On Failure": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "L31 Loop Item Kept After Run Keyword And Continue On Failure": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "K32 Name Kept After Run Keyword And Warn On Failure": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "L32 Loop Item Kept After Run Keyword And Warn On Failure": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "K33 Name Kept After Repeat Keyword": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "L33 Loop Item Kept After Repeat Keyword": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "K34 Name Kept After Replace Variables": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "L34 Loop Item Kept After Replace Variables": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "K35 Name Kept After Set Variable If": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "L35 Loop Item Kept After Set Variable If": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "K36 Name Kept After Create Dictionary": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "L36 Loop Item Kept After Create Dictionary": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "K37 Name Kept After Evaluate": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "L37 Loop Item Kept After Evaluate": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "K38 Name Kept After Set Log Level": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "L38 Loop Item Kept After Set Log Level": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "K39 Name Kept After Get Variable Value": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "L39 Loop Item Kept After Get Variable Value": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "K40 Name Kept After Run Keyword Unless": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "L40 Loop Item Kept After Run Keyword Unless": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "K41 Name Kept After Create List": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "L41 Loop Item Kept After Create List": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "K42 Name Kept After Append To List": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "L42 Loop Item Kept After Append To List": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "K43 Name Kept After Dictionary Should Contain Key": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "L43 Loop Item Kept After Dictionary Should Contain Key": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "K44 Name Kept After Get From List": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "L44 Loop Item Kept After Get From List": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "K45 Name Kept After List Should Contain Value": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "L45 Loop Item Kept After List Should Contain Value": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "K46 Name Kept After Sort List": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "L46 Loop Item Kept After Sort List": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "K47 Name Kept After Copy List": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "L47 Loop Item Kept After Copy List": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "K48 Name Kept After Copy Dictionary": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "L48 Loop Item Kept After Copy Dictionary": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "K49 Name Kept After Get Dictionary Values": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "L49 Loop Item Kept After Get Dictionary Values": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "K50 Name Kept After Combine Lists": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "L50 Loop Item Kept After Combine Lists": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "K51 Name Kept After Remove Values From List": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "L51 Loop Item Kept After Remove Values From List": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "K52 Name Kept After Set To Dictionary": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "L52 Loop Item Kept After Set To Dictionary": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "K53 Name Kept After Convert To Upper Case": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "L53 Loop Item Kept After Convert To Upper Case": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "K54 Name Kept After Split String": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "L54 Loop Item Kept After Split String": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "K55 Name Kept After Replace String": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "L55 Loop Item Kept After Replace String": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "K56 Name Kept After Get Substring": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "L56 Loop Item Kept After Get Substring": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "K57 Name Kept After Should Be String": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "L57 Loop Item Kept After Should Be String": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "K58 Name Kept After Fetch From Left": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "L58 Loop Item Kept After Fetch From Left": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "K59 Name Kept After Strip String": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "L59 Loop Item Kept After Strip String": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "K60 Name Kept After Get Regexp Matches": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "L60 Loop Item Kept After Get Regexp Matches": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "K61 Name Kept After Format String": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "L61 Loop Item Kept After Format String": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "K62 Name Kept After File Should Not Exist": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "L62 Loop Item Kept After File Should Not Exist": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "K63 Name Kept After Directory Should Exist": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "L63 Loop Item Kept After Directory Should Exist": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "K64 Name Kept After Join Path": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "L64 Loop Item Kept After Join Path": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "K65 Name Kept After Normalize Path": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "L65 Loop Item Kept After Normalize Path": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "K66 Name Kept After List Directory": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "L66 Loop Item Kept After List Directory": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "K67 Name Kept After Set Environment Variable": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "L67 Loop Item Kept After Set Environment Variable": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "K68 Name Kept After Get Current Date": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "L68 Loop Item Kept After Get Current Date": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "K69 Name Kept After Add Time To Date": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "L69 Loop Item Kept After Add Time To Date": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "K70 Name Kept After Convert Date": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "L70 Loop Item Kept After Convert Date": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "K71 Name Kept After Stub Action": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "L71 Loop Item Kept After Stub Action": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "K72 Name Kept After Stub Text": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "L72 Loop Item Kept After Stub Text": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "K73 Name Kept After Stub Parts": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "L73 Loop Item Kept After Stub Parts": {
+        "role": "fix",
+        "unresolved": 0
+      }
+    },
+    "runtime_values": {
+      "A01 Runtime List Expanded After Known Name": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "A02 Evaluate Slice Of Runtime List Expanded After Known Name": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "A03 Runtime Dict Expanded After Known Name": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "A04 Runtime Scalar Argument After Known Name": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "A05 Runtime List Expanded Inside Called Keyword": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "A06 Runtime List Expanded In Wrapper": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "A07 Runtime List Expanded In Retry Wrapper In Loop": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "A08 Runtime List Expanded After Literal Name": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "A09 Known List Expanded After Known Name": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "A10 Evaluate Slice Of Known List": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "A11 Runtime Value Not Passed To The Call": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "A12 Evaluate With Runtime Value Substituted Into Expression": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "B01 Loop Over List Appended Under Runtime Branch": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "B02 Loop Over List Reduced Under Runtime Branch": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "B03 Loop Item Passed To Keyword With Library Calls": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "B04 Loop Item Kept When Called Keyword Reassigns A Suite Variable": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "B05 Loop Item Through Catenate In Called Keyword After Library Calls": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "B06 May Appended Loop Item Passed To Catenate Keyword": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "B07 Loop Item Passed With Runtime Argument Then Catenate Keyword": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "B08 Two Runtime Branches Append Then Catenate Keyword": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "B08a Two Runtime Branches Append Then Catenate Keyword Without Login": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "B08b One Runtime Branch Appending Two Then Login And Catenate Keyword": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "B08c Two Runtime Branches Append Then Direct Call": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "B08d Two Runtime Branches Append Then Login And Direct Call": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "B08e Known Single Item Loop With Login And Catenate Keyword": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "H01 Loop Item Kept When Called Keyword Loops Over List With Runtime Item": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "H02 Loop Item Kept When Called Keyword Reassigns Its Own Loop Variable": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "H03 Loop Item Kept When Called Keyword Loops Over Runtime List": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "H04 Known Name Kept When Called Keyword Loops Over List With Runtime Item": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "H05 Loop Item Kept When Called Keyword Asserts On Runtime Value In Known Loop": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "H06 Loop Item Kept When Called Keyword Calls Library In Runtime Loop": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "H07 Loop Item Kept When Called Keyword Asserts Without Loop": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "H08 Loop Item Kept After Direct Assertion On Runtime Value": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "H09 Loop Item Kept When Called Keyword Asserts On Known Values": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "H10 Known Name Kept After Conditional Fail On Runtime Value": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "H11 Loop Item Kept After Conditional Fail On Runtime Value": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "H12 Known Name Kept After Assertion On Runtime Value": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "H13 Loop Over Known List After Nested Suite Dict Patched With Runtime Value": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "H14 Loop Over Known List After Suite Dict Item Patched With Runtime Value": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "H15 Known Name Kept After Nested Suite Dict Patched In Runtime Branch": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "C01 Library Keyword With Runtime Argument Erases Known Name": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "C02 Unassigned Library Keyword With Runtime Argument": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "C03 User Keyword With Runtime Argument": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "C04 If Condition On Runtime Value": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "C05 Loop Item Kept When Keyword Gets Runtime Argument": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "C06 Known Name Assigned After Runtime Argument Call": {
+        "role": "guard",
+        "unresolved": 0
+      }
+    },
+    "scale": {
+      "D01 1 Runtime Branches Before Known Name": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "D02 2 Runtime Branches Before Known Name": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "D03 3 Runtime Branches Before Known Name": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "D04 4 Runtime Branches Before Known Name": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "D05 5 Runtime Branches Before Known Name": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "D06 6 Runtime Branches Before Known Name": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "D08 8 Runtime Branches Before Known Name": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "D10 10 Runtime Branches Before Known Name": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "E01 1 Runtime Branches In Loop Body": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "E02 2 Runtime Branches In Loop Body": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "E03 3 Runtime Branches In Loop Body": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "E04 4 Runtime Branches In Loop Body": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "E06 6 Runtime Branches In Loop Body": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "E08 8 Runtime Branches In Loop Body": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "F01 Called Keyword With 1 Runtime Branches Then Loop Item": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "F02 Called Keyword With 2 Runtime Branches Then Loop Item": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "F03 Called Keyword With 3 Runtime Branches Then Loop Item": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "F04 Called Keyword With 4 Runtime Branches Then Loop Item": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "F06 Called Keyword With 6 Runtime Branches Then Loop Item": {
+        "role": "fix",
+        "unresolved": 0
+      }
+    },
+    "provenance": {
+      "P01 Environment Value": {
+        "role": "provenance",
+        "unresolved": 1,
+        "reasons": [
+          "dynamic_target"
+        ],
+        "expected_origin": "environment_value"
+      },
+      "P02 Library Return Value": {
+        "role": "provenance",
+        "unresolved": 1,
+        "reasons": [
+          "dynamic_target"
+        ],
+        "expected_origin": "library_return"
+      },
+      "P03 Unsupported Evaluate": {
+        "role": "provenance",
+        "unresolved": 1,
+        "reasons": [
+          "dynamic_target"
+        ],
+        "expected_origin": "unsupported_evaluate"
+      },
+      "P04 Undefined Variable": {
+        "role": "provenance",
+        "unresolved": 1,
+        "reasons": [
+          "dynamic_target"
+        ],
+        "expected_origin": "undefined_variable"
+      },
+      "P05 Unknown Keyword Argument": {
+        "role": "provenance",
+        "unresolved": 1,
+        "reasons": [
+          "dynamic_target"
+        ],
+        "expected_origin": "unknown_input"
+      },
+      "P06 Branch Join With One Runtime Side": {
+        "role": "provenance",
+        "unresolved": 1,
+        "reasons": [
+          "dynamic_target"
+        ],
+        "expected_origin": [
+          "undecidable_branch",
+          "library_return"
+        ]
+      },
+      "P07 Loop Over Runtime List": {
+        "role": "provenance",
+        "unresolved": 1,
+        "reasons": [
+          "dynamic_target"
+        ],
+        "expected_origin": "unknown_loop_iterable"
+      }
+    },
+    "nested_values": {
+      "N01 Evaluate Get On Unknown Argument Before Loop Item Call": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "N01a Evaluate Get On Unknown Dict In Loop Over Created Dicts": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "N01b Evaluate Get On Unknown Dict Then Method Call Name In Branch": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "N02 Names From Variable File Imported In Suite Setup": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "N02a Names From Variable File Imported In Test Body Used In Called Keyword": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "N02b Names From One Of Two Variable Files Chosen At Run Time": {
+        "role": "fix",
+        "unresolved": 0
+      }
+    },
+    "loop_values": {
+      "R00 Loop After Runtime Branch That Only Appends": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "R01 Loop After Runtime Branch That Appends And Calls A Keyword": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "R01a Runtime String Condition And Direct Name": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "R01b Keyword Call Only In Runtime Branch Then Known Loop": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "R01c Keyword Call In Runtime Branch Then Known Name": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "L01 Name From Dict In Outer Loop Used In Inner Loop With Empty Item": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "L01a Literal Name In Outer Loop Used In Inner Loop With Empty Item": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "L01b Literal Name Used In Single Loop With Empty Item": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "L01c Literal Name In Outer Loop Used In Inner Loop Without Empty Item": {
+        "role": "fix",
+        "unresolved": 0
+      }
+    },
+    "data_values": {
+      "W01 Name Set Before A Loop Used In Every Iteration": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "W01a Name Set In Outer Loop Used In Inner Loop": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "W01b Name Set Before A Loop With An Unmodelled Keyword After The Call In The Body": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "W01c Name Set Before A Loop Callee Uses A Keyword That Keeps The State": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "W01d Name Used Twice In Straight Line Callee Uses An Unmodelled Keyword": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "R02 Loop After Runtime Branch That Patches A Variable File Dictionary": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "R02a Loop After Runtime Branch That Calls A Path Lookup Helper": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "R02b Loop After Straight Line Call To A Path Lookup Helper": {
+        "role": "fix",
+        "unresolved": 0
+      }
+    },
+    "import_variables": {
+      "V01 Name From A Variable File Imported In The Suite Through An Import Variable": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "V01a Name From A Variable File Imported In A Resource Through An Import Variable": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "V01b Path Shaped Target From Two Values Of A Variable File Imported Through An Import Variable": {
+        "role": "guard",
+        "unresolved": 1,
+        "reasons": [
+          "keyword_not_found"
+        ]
+      },
+      "VR01 Name From A Variable File Imported By A Relative Path": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "VR02 Path Shaped Target From Two Values Of A Variable File Imported By A Relative Path": {
+        "role": "guard",
+        "unresolved": 1,
+        "reasons": [
+          "keyword_not_found"
+        ]
+      }
+    },
+    "branch": {
+      "R03 Loop After Runtime Branch That Calls A Path Reader": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "R03a Name Parts Known At Start Used After A Runtime Branch That Calls A Path Reader": {
+        "role": "fix",
+        "unresolved": 1,
+        "reasons": [
+          "keyword_not_found"
+        ]
+      },
+      "R03b Runtime Branch With A Path Reader Inside The Loop Body": {
+        "role": "fix",
+        "unresolved": 0
+      }
+    },
+    "loop": {
+      "W02 Name Parts Known At Start Used In A Loop After A Wrapped Call": {
+        "role": "fix",
+        "unresolved": 1,
+        "reasons": [
+          "keyword_not_found"
+        ]
+      },
+      "W02a Name Parts Known At Start Used In A Loop After A Direct Call": {
+        "role": "fix",
+        "unresolved": 1,
+        "reasons": [
+          "keyword_not_found"
+        ]
+      },
+      "W02b Name Parts Known At Start Used In A Range Loop Branch After A Wrapped Call": {
+        "role": "fix",
+        "unresolved": 1,
+        "reasons": [
+          "keyword_not_found"
+        ]
+      }
+    },
+    "enumeration": {
+      "E01 Enumerate With Start Option": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "E01a Enumerate With Start Option Over Dictionaries Read Through Evaluate": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "E01b Enumerate With Start Zero And Item Access": {
+        "role": "fix",
+        "unresolved": 0
+      }
+    },
+    "data_variables": {
+      "Y01 Name From A Table In A Variable File With Multi Line Lists": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "Y01a Name From A Variable File With Comments And Placeholder Text": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "Y01b Path Shaped Target From Two Values Of A Variable File With Comments And Placeholder Text": {
+        "role": "fix",
+        "unresolved": 1,
+        "reasons": [
+          "keyword_not_found"
+        ]
+      }
+    },
+    "named_arguments": {
+      "N01 Named Argument For A Declared Parameter Before A Collector": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "N01a Named Argument Over A List Of Dictionaries Before A Collector": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "N01b Same Value Passed By Position": {
+        "role": "guard",
+        "unresolved": 0
+      }
+    },
+    "resource_variables": {
+      "V02 Name From A Variable File In A Resource With Unreadable Sibling Imports": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "V02a Name From A Variable File Imported Next To Unreadable Siblings In The Suite": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "V02b Name From A Variable File In A Resource Without Sibling Imports": {
+        "role": "guard",
+        "unresolved": 0
+      }
+    },
+    "twins": {
+      "T16a Method Upper In Name Inside Loop": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "T16b Method In Name Built In Other File And Returned": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "T16c Method In Name Through Retry Wrapper": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "T17a Suite Variable Kept After Runtime Value In Branch": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "T17b Argument Kept After Runtime Library Value In Other File": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "T17c Loop Item Kept After Runtime Value Through Status Wrapper": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "T17d Name Kept After Runtime Value In Try": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "T17e Name Kept After Runtime Value In While": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "T17f Argument Kept After Unresolvable Keyword In Other File": {
+        "role": "fix",
+        "unresolved": 1,
+        "reasons": [
+          "keyword_not_found"
+        ]
+      },
+      "T17g Returned Name Kept Through Run Keywords": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "T17h Global Name Kept At Depth Three": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "T18a Created Bag Returned From Other File": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "T18b Created Names In Created Dict Looped Via Wrapper": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "T18c Two Level Created Dicts": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "T19a Evaluate On Runtime Input Then Name Assigned Before": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "T19b Evaluate On Runtime Input Then Name Assigned After": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "T19c Evaluate On Runtime Input In Other File": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "T19d Evaluate On Runtime Input In Loop Through Wrapper": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "T19e Evaluate On Runtime Input In If Condition Only": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "T19f Inline Python Expression On Runtime Input": {
+        "role": "fix",
+        "unresolved": 0
+      }
+    },
+    "minimal": {
+      "R16a Method Call In Keyword Name": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "R16b Method Call With Variable Argument In Keyword Name": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "R16c Method Call Result Matched With Underscores": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "R17a Library Return Value Erases Known Variable": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "R17b Python Library Return Value Erases Known Variable": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "R17c Nondeterministic Evaluate Erases Known Variable": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "R17d Unsupported Evaluate Erases Known Variable": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "R17e Unmodelled Builtin Result Erases Known Variable": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "R17f Run Keyword Result Of Library Keyword Erases Known Variable": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "R17g User Keyword Returning Runtime Value Erases Known Variable": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "R17h Called Keyword With Internal Runtime Value Erases Caller Variable": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "R17i Variable File Value Erased By Runtime Value": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "R17j Evaluate On Branch Dependent Value In Loop": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "R17k Unassigned Library Keyword Erases Known Variable": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "R17l Unassigned File Keyword Erases Known Variable": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "R17m Unresolvable Keyword Call Erases Known Variable": {
+        "role": "fix",
+        "unresolved": 1,
+        "reasons": [
+          "keyword_not_found"
+        ]
+      },
+      "R17n Wrapped Library Call Erases Known Variable": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "R18a Item Of Created Dict Held In Created List": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "R18b List Item Of Created Dict": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "R18c Loop Over Created Dicts In Created List": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "G01 Runtime Value Assigned After Call": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "G02 Name Assigned After Runtime Value": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "G03 Literal Call After Runtime Value": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "G04 Supported Evaluate Then Call": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "G05 Modelled Collections Result Then Call": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "G06 Known Run Keyword Result In Loop": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "G07 Branch Set Variable In Loop Then Call": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "G08 Branch Evaluate Without Loop": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "G09 Item Of Created Dict": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "G10 Variable File Nested Data": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "G11 Branch Picks Created List Then Inner Loop": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "G12 Underscore And Catenate Names": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "G13 Library Keyword From Data Table": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "G15 Modelled Builtin Calls Keep State": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "G14 Path Built From Known Values Is Not Dynamic": {
+        "role": "guard",
+        "unresolved": 1,
+        "reasons": [
+          "keyword_not_found"
+        ]
+      }
+    },
+    "nested_loop_try": {
+      "A Outer Loop Only": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "B Nested Literal Loop": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "C Try In Loop": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "D Try Without Loop": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "E Inner Loop Unknown Item": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "F Inner Loop Over Split String": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "G Unknown Evaluate Before Call": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "H Dict Value Unknown Unused": {
+        "role": "guard",
+        "unresolved": 0
+      }
+    },
+    "command_table": {
+      "A Three Dict Merge Literal Key": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "B Replace String With Unknown": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "C Key Normalising Comprehension": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "D Membership Guard": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "F Key From Data Rows": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "G Key Unknown Table Known": {
+        "role": "guard",
+        "accept": [
+          {
+            "unresolved": 1,
+            "reasons": [
+              "dynamic_data_driven"
+            ],
+            "candidates": [
+              "Target Keyword A",
+              "Target Keyword B"
+            ]
+          },
+          {
+            "unresolved": 0
+          }
+        ]
+      }
+    },
+    "isolation": {
+      "N1 Loop Then Log Then Call": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "N2 Loop Var Into Nested Loop": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "N3 Loop Var Into If": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "N4 Set Variable Then Nested Loop No Outer Loop": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "N5 Evaluate Dollar Syntax In Loop": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "N6 Unsupported Evaluate Unrelated": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "N7 Unsupported Evaluate In Loop Unrelated": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "N8 Unknown If No Assignment": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "N9 Unknown If Call Inside": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "N10 Unknown If Fail Inside": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "N11 Replace String Token Absent Literal": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "N12 Replace String Token Absent Unknown Replacement": {
+        "role": "guard",
+        "unresolved": 0
+      }
+    },
+    "guard_branches_and_setters": {
+      "If Else Assign": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "If Unknown Condition": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "Set Variable If Name": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "Test Variable Setter": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "Suite Variable Setter": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "Suite Setup Value": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "Setter Overrides Table": {
+        "role": "guard",
+        "unresolved": 0
+      }
+    },
+    "guard_loops": {
+      "For Literal List": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "For Created List": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "For Enumerate": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "For Suite List": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "For Dict Items": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "For Dict Keys Item Access": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "For Unknown List": {
+        "role": "must_stay_dynamic",
+        "unresolved": 1,
+        "reasons": [
+          "dynamic_target"
+        ]
+      }
+    },
+    "guard_loop_lookup": {
+      "L1 Item Access": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "L2 Loop Binds Value": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "L3 Lookup With Loop Key": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "L4 Item Access With Loop Key": {
+        "role": "guard",
+        "unresolved": 0
+      }
+    },
+    "guard_command_table_simple": {
+      "L1 Literal Index": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "L2 Get From Variable File Dict": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "L3 Key As Wrapper Argument": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "L4 Evaluate Merge Literal Key": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "Literal Command": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "Other Command": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "Command From Loop": {
+        "role": "guard",
+        "unresolved": 0
+      }
+    },
+    "guard_step_executor": {
+      "L1 Loop Over Data List": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "L2 Enumerate Over Data List": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "L3 Evaluate Get On Loop Item": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "L4 Wrapper Gets List": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "Run Login Plan": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "Run Logout Plan": {
+        "role": "guard",
+        "unresolved": 0
+      }
+    },
+    "guard_evaluate_and_args": {
+      "Evaluate Variable Reference": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "Evaluate Constant Ternary": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "Replace String Literal": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "Loop Calls Wrapper": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "Varargs Loop": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "Recursion Changed Argument": {
+        "role": "guard",
+        "unresolved": 0
+      }
+    },
+    "guard_names_and_wrappers": {
+      "Wrapper Kinds": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "Normalised Names": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "Bdd Prefix": {
+        "role": "guard",
+        "unresolved": 0
+      }
+    },
+    "guard_variable_files": {
+      "Yaml Get From Dictionary": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "Yaml Key From Argument": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "Python Scalar": {
+        "role": "guard",
+        "unresolved": 0
+      }
+    },
+    "must_stay_dynamic": {
+      "Environment Value": {
+        "role": "must_stay_dynamic",
+        "unresolved": 1,
+        "reasons": [
+          "dynamic_target"
+        ]
+      },
+      "Random Value": {
+        "role": "must_stay_dynamic",
+        "unresolved": 1,
+        "reasons": [
+          "dynamic_target"
+        ]
+      },
+      "Undefined Variable": {
+        "role": "must_stay_dynamic",
+        "unresolved": 1,
+        "reasons": [
+          "dynamic_target"
+        ]
+      },
+      "Wrapper Called With Unknown": {
+        "role": "must_stay_dynamic",
+        "unresolved": 1,
+        "reasons": [
+          "dynamic_target"
+        ]
+      },
+      "Branch One Side Unknown": {
+        "role": "must_stay_dynamic",
+        "unresolved": 1,
+        "reasons": [
+          "dynamic_target"
+        ]
+      },
+      "Unknown Evaluate Assigns The Name": {
+        "role": "must_stay_dynamic",
+        "unresolved": 1,
+        "reasons": [
+          "dynamic_target"
+        ]
+      }
+    },
+    "branch_join": {
+      "A1 If Else Unknown Condition Assign": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "A2 Default Then If Without Else": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "A3 Else If Chain Unknown Conditions": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "A4 Branch Selects List Then Loop": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "A5 Branch Flag Then Conditional Continue": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "A6 Unknown And False Is False": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "A7 Unknown Or True Is True": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "A9 Unknown Continue Then Loop Var Call": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "A10 Unknown Break Then Loop Var Call": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "A12 Dollar Unknown If Else Assign": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "A13 Inline Unknown Condition Log Only": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "A14 Dollar Unknown Continue": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "A15 Dollar Unknown Break After Call": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "A16 Inline Defined Unknown Value Log Only": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "A11 Known Branch Assign Guard": {
+        "role": "guard",
+        "unresolved": 0
+      }
+    },
+    "command_table_keys": {
+      "B0 Literal Key Guard": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "B0b Literal Name List Guard": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "B1 Unknown Key Known Table": {
+        "role": "guard",
+        "accept": [
+          {
+            "unresolved": 1,
+            "reasons": [
+              "dynamic_data_driven"
+            ],
+            "candidates": [
+              "Target Keyword A",
+              "Target Keyword B"
+            ]
+          },
+          {
+            "unresolved": 0
+          }
+        ]
+      },
+      "B2 Dynamic List Name Literal": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "B3 Dynamic List Name From Loop": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "B5a Inline Merge Comprehension Only": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "B5b Slice Args Only": {
+        "role": "guard",
+        "unresolved": 0
+      }
+    },
+    "loop_unknown_item": {
+      "C4 Evaluate On Unknown Item No Loop": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "C8 Evaluate Known Item Guard": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "C9 Evaluate Unknown Dollar Syntax": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "C10 Evaluate Defined Unknown Value": {
+        "role": "guard",
+        "unresolved": 0
+      }
+    },
+    "cycle": {
+      "C01 Name From A Variable File In A Resource That Imports Its Importer Back": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "C01a Name From A Variable File In A Resource On A Ring Of Three Imports": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "C01b Name From A Variable File In A Resource Without A Cycle": {
+        "role": "guard",
+        "unresolved": 0
+      }
+    },
+    "conditional_selection": {
+      "M01 Name From An Inner Loop Item Over Data Taken From An Outer Loop Item": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "M01a Same With The Values Read By Evaluate And A Skipped Group": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "M01b Name From A Single Loop Item": {
+        "role": "guard",
+        "unresolved": 0
+      }
+    },
+    "scope": {
+      "Z01 Variable File Name Kept After An Unmodelled Keyword": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "Z01a Variable File Name Kept In A Called Keyword After An Unmodelled Keyword In The Caller": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "Z01b Variable File Name With No Keyword In Between": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "Z01c Variable File Table Lookup After An Unmodelled Keyword": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "Z01d Suite Variables Section Name Kept After An Unmodelled Keyword": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "Z01e Suite Variables Section Name With No Keyword In Between": {
+        "role": "guard",
+        "unresolved": 0
+      }
+    },
+    "value_selection": {
+      "M02 Name From A Loop Item Over Data Composed In The Variables Section": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "M03 Name From A Loop Item Over Lists Read With Evaluate Get": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "M04 Name From A Loop Item Over A List Chosen In An IF ELSE IF Chain": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "M05 Name From A Loop Item After A Group Skipped With Continue": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "M06 Name From An Inner Loop Item Of An Enumerate With Start": {
+        "role": "fix",
+        "unresolved": 0
+      }
+    },
+    "keyword_body": {
+      "N01 Name Read By Evaluate From A Loop Item": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "N01a Name Read By Item Access From A Loop Item": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "N01b Name Read By Evaluate From A Dictionary Outside A Loop": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "N02 Name From A Loop Item With An Expanded Dictionary Changed In The Loop": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "N02a Name From A Loop Item With An Expanded Dictionary Not Changed": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "N02b Name From A Loop Item With A Dictionary Changed But Not Expanded": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "N03 Call Assigned In One Branch And Plain In The Other With The Branch From A Read List": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "N03a Plain Call Only": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "N03b Assigned Call Only": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "N04 Name Assigned From A Loop Item Before Several Unmodelled Keywords": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "N04a Name Assigned From A Loop Item After The Same Keywords": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "N04b Name Assigned From A Loop Item With No Keyword In Between": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "N10 Name From A Loop Item Over A List Of Dictionaries From The Variables Section": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "N11 Name From Nested Variables Section Data Without A Loop": {
+        "role": "fix",
+        "unresolved": 0
+      }
+    },
+    "nested_keyword_bodies": {
+      "Q01 Name From A Loop Item Kept After A Runtime Branch That Calls A Path Reader": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "Q01a Name From A Loop Item Assigned After The Runtime Branch": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "Q02 Name From A Loop Item Kept After An Inner Loop That Calls A Path Reader": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "Q02a Name From A Loop Item Kept After An Inner Loop That Calls A Library Keyword": {
+        "role": "fix",
+        "unresolved": 0
+      }
+    },
+    "keyword_body_values": {
+      "X01 Name From A Loop Item Kept After A Skip Guard On A Run Time Flag": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "X01a Name From A Loop Item Kept After A Skip Guard Written With A Plain Reference": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "X01b Name From A Loop Item Kept After A Guard On A Run Time Flag With A Log Body": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "X01c Name From A Loop Item Kept After A Skip Guard On A Known Flag": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "X02 Name From A Loop Item With Run Time Key And Value Written Into The Expanded Dictionary": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "X02a Name From A Loop Item With A Literal Key And A Run Time Value In The Expanded Dictionary": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "X02b Name From A Loop Item With A Run Time Key And A Literal Value In The Expanded Dictionary": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "X02c Name From A Loop Item With Run Time Key And Value Written Into A Dictionary That Is Not Expanded": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "X03 Name From A Loop Item Kept After A Branch On An Expression Over A Run Time Value": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "X03a Name From A Loop Item Kept After The Same Branch With Library Keywords Only": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "X03b Name From A Loop Item Kept After An Expression Over A Run Time Value Without A Branch": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "X03c Name From A Loop Item Kept After A Decided Branch That Calls A Path Reader": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "X04 Name From A Loop Item Kept After A Keyword From Another File Called With A Run Time Argument": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "X04a Name From A Loop Item Kept After A Keyword From Another File Called With A Literal Argument": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "X04b Name From A Loop Item Assigned After A Keyword From Another File Called With A Run Time Argument": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "X04c Name From A Loop Item Kept After A Library Keyword Called With A Run Time Argument": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "X05 Name From A Loop Item Kept When A Run Time Dictionary Is Expanded In The Call": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "X05a Name From A Loop Item Kept When A Run Time List Is Expanded In The Call": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "X05b Name From A Loop Item Kept When A Run Time Value Is Passed By Position": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "X05c Name From A Loop Item Kept When A Known Dictionary Is Expanded In The Call": {
+        "role": "guard",
+        "unresolved": 0
+      }
+    },
+    "keyword_body_conditions": {
+      "Y01 Name From A Loop Item Kept After A Skip Guard On An Undefined Flag": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "Y01a Name From A Loop Item Kept After A Break Guard On An Undefined Flag": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "Y01b Name From A Loop Item Kept After A Read Of An Undefined Flag In A Log": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "Y02 Name From A Loop Item Kept After A Skip Guard On A Known Flag In A Helper Keyword": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "Y02a Name From A Loop Item Kept After A Skip Guard On A Flag Passed To A Helper Keyword": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "Y02b Name From A Loop Item Kept In A Helper Keyword Without A Guard": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "Y03 Name From A Loop Item Kept After A Skip Guard Before A Branch With The Call": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "Y03a Name From A Loop Item Kept After A Logging Guard Before A Branch With The Call": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "Y04 Name From A Loop Item In A List With Two Items After A Skip Guard On A Run Time Flag": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "Y04a Name From A Loop Item In A List With Two Items After A Logging Guard On A Run Time Flag": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "X03d Name From A Loop Item Kept After A Branch That Is Never Taken And Calls A Path Reader": {
+        "role": "guard",
+        "unresolved": 0
+      }
+    },
+    "keyword_body_branches": {
+      "Z01 Log Then Continue In The Guard Body": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "Z01a Assignment Then Continue In The Guard Body": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "Z01b Log Without Continue In The Guard Body": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "Z02 User Keyword Then Continue In The Guard Body": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "Z02a Comment Then Continue In The Guard Body": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "Z02b Only Continue In The Guard Body": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "Z03 Two Logs Then Continue In The Guard Body": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "Z03a Four Logs Then Continue In The Guard Body": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "Z03b Zero Statements Before Continue In The Guard Body": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "Z04 Dead Log After Continue In The Guard Body": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "Z04a Log Around Continue In The Guard Body": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "Z04b Log Only In The Guard Body Of Two Statements": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "Z05 Guard Then Three Assignments Before The Call": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "Z05a Three Assignments Then Guard Before The Call": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "Z05b Three Assignments Without A Guard Before The Call": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "Z06 Inline If With Continue": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "Z06a Old Continue For Loop If Keyword": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "Z06b Inline If With Log": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "Z07 Continue For Loop In A Block After A Log": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "Z07a Exit For Loop If After A Log": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "Z07b Log Then Nothing After A Log": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "Z08 Continue In The Else Branch Of The Guard": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "Z08a Continue In An Else If Branch Of The Guard": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "Z08b Logs In Both Branches Of The Guard": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "Z09 Continue In A Nested If After A Log": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "Z09a Continue First In A Nested If": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "Z09b Log In A Nested If": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "Z10 Continue In A Try Block After A Log": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "Z10a Continue In An Inner Loop After A Log": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "Z10b Try Block With A Log Only": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "Z11 Flag From A User Keyword Then Log And Continue": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "Z11a Flag From A User Keyword Then Continue": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "Z11b Flag From A User Keyword With A Log Only": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "Z12 Guard Before The Name Assignment After A Log": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "Z12a Guard Between Two Assignments Of The Name": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "Z12b Name Assigned After A Log Only Guard": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "Z13 Guard After The Call With A Log First": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "Z13a Guard After The Call With Continue Only": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "Z13b Log Guard After The Call": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "Z14 Name By Evaluate Then Log And Continue": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "Z14a Name By Evaluate Then Continue": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "Z14b Name By Evaluate With A Log Only Guard": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "Z15 Branch Call After A Log And Continue Guard": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "Z15a Branch Call After A Continue Only Guard": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "Z15b Branch Call After A Log Only Guard": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "Z16 Enumerate Loop With A Log And Continue Guard": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "Z16a Enumerate Loop With A Continue Only Guard": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "Z16b Enumerate Loop With A Log Only Guard": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "Z17 Name Initialised Before The Loop With A Log And Continue Guard": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "Z17a Name Initialised Before The Loop With A Continue Only Guard": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "Z17b Name Initialised Before The Loop With A Log Only Guard": {
+        "role": "guard",
+        "unresolved": 0
+      }
+    },
+    "composite": {
+      "CA1 File Scope Values After Helper Chain": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "CA2 Unknown Assigned After Helper Chain Control": {
+        "role": "must_stay_dynamic",
+        "unresolved": 1,
+        "reasons": [
+          "dynamic_target"
+        ]
+      },
+      "CA3 Nested For If While Try Known Data": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "CA4 Nested Reassign In If Control": {
+        "role": "must_stay_dynamic",
+        "unresolved": 1,
+        "reasons": [
+          "dynamic_target"
+        ]
+      },
+      "CB1 Composed Variables Table In Loop": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "CB2 Set To Dictionary Unknown Key Known Entry": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "CB3 Set To Dictionary Unknown Key Lookup Control": {
+        "role": "must_stay_dynamic",
+        "unresolved": 1,
+        "reasons": [
+          "dynamic_target"
+        ]
+      },
+      "CB4 Loop Exit With Statement In If": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "CB5 Loop Without Exit Control": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "CC1 Runtime Names In If And While": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "CC2 Comprehension Unknown Inline And Partly Known Dict": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "CC3 Reduced List And Deep Loop Nest Known Data": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "CC4 Deep Loop Nest Unknown Type Control": {
+        "role": "must_stay_dynamic",
+        "unresolved": 1,
+        "reasons": [
+          "dynamic_target"
+        ]
+      },
+      "CC5 User Keyword Call In Runtime Branch": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "CC6 Literal Comprehension Control": {
+        "role": "guard",
+        "unresolved": 0
+      }
+    },
+    "evaluate_dictionary": {
+      "E1 Unknown Inline Value In Dict Comprehension": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "E2 Nested List Comprehension With Isinstance": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "E3 Literal Inline Value In Nested Comprehension": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "E4 Unknown Value In The Name Control": {
+        "role": "must_stay_dynamic",
+        "unresolved": 1,
+        "reasons": [
+          "dynamic_target"
+        ]
+      }
+    },
+    "try_loops": {
+      "T1 For Try For With Evaluate And Except": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "T2 For Try For With Finally": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "T3 Unknown Name Inside Try Control": {
+        "role": "must_stay_dynamic",
+        "unresolved": 1,
+        "reasons": [
+          "dynamic_target"
+        ]
+      }
+    },
+    "embedded": {
+      "V1 Known Data Replace Expression In The Name": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "V2 Known Data Passed To A Helper Keyword": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "V3 Plain Variable In The Name Control": {
+        "role": "guard",
+        "unresolved": 0
+      }
+    },
+    "evaluate_merge": {
+      "M1 Merge And Comprehension In One Evaluate": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "M2 Merge Result Feeds A Second Evaluate": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "M3 Merge Then Literal Replacement Control": {
+        "role": "guard",
+        "unresolved": 0
+      }
+    },
+    "yaml_data_shapes": {
+      "Y1 Key With Spaces": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "Y2 Multi Line Flow Sequence": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "Y3 Plain Key Block Sequence Control": {
+        "role": "guard",
+        "unresolved": 0
+      }
+    },
+    "caller": {
+      "C1 Nested Name Loop Row Item Assigned In If": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "C2 Rows Filtered By Evaluate Then Loop": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "C3 Literal Key Control": {
+        "role": "guard",
+        "unresolved": 0
+      },
+      "C4 Unknown Key Control": {
+        "role": "guard",
+        "accept": [
+          {
+            "unresolved": 1,
+            "reasons": [
+              "dynamic_data_driven"
+            ],
+            "candidates": [
+              "Target Keyword A",
+              "Target Keyword B"
+            ]
+          },
+          {
+            "unresolved": 1,
+            "reasons": [
+              "dynamic_target"
+            ]
+          }
+        ]
+      }
+    },
+    "dictionary_loops": {
+      "D1 Values From Variable File Item Access": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "D2 Get From Dictionary On Partly Known Dictionary": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "D3 Literal Values Control": {
+        "role": "guard",
+        "unresolved": 0
+      }
+    },
+    "mutated_values": {
+      "U1 Mutated By A Keyword Before The Loop": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "U2 Serialised By Evaluate Before The Loop": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "U3 Local Dictionary Control": {
+        "role": "guard",
+        "unresolved": 0
+      }
+    },
+    "inner_loops": {
+      "I1 Inner Loop Mixed Item List": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "I2 Evaluate Over The Unknown Inner Item": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "I3 Known Inner Items Control": {
+        "role": "guard",
+        "unresolved": 0
+      }
+    },
+    "reducedlist": {
+      "R1 List Reduced In Unknown String Condition": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "R2 List Reduced In Unknown Dollar Condition": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "R3 List Reduced Without IF Control": {
+        "role": "guard",
+        "unresolved": 0
+      }
+    },
+    "budget": {
+      "B1 Four Nested Loops Known Data": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "B2 Five Nested Loops Known Data": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "B3 Four Nested Loops Unknown Type Control": {
+        "role": "must_stay_dynamic",
+        "unresolved": 1,
+        "reasons": [
+          "dynamic_target"
+        ]
+      }
+    },
+    "loop_size": {
+      "L1 Three Outer Items Inner Item Assigned In The Loop": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "L2 Three Outer Items Literal Inner List": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "L3 Two Outer Items Size Control": {
+        "role": "guard",
+        "unresolved": 0
+      }
+    },
+    "argument_binding": {
+      "G1 Default Parameter Value": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "G4 Unknown Source Argument Control": {
+        "role": "must_stay_dynamic",
+        "unresolved": 1,
+        "reasons": [
+          "dynamic_target"
+        ]
+      },
+      "G2 Explicit Positional Argument": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "G3 Explicit Named Argument": {
+        "role": "fix",
+        "unresolved": 0
+      }
+    },
+    "date_evaluation": {
+      "P1 Name Set Before Date And Replace": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "P2 Table Row Read Before Date And Replace": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "P3 Replaced Value Used As Name Control": {
+        "role": "must_stay_dynamic",
+        "unresolved": 1,
+        "reasons": [
+          "dynamic_target"
+        ]
+      }
+    },
+    "typo": {
+      "A1 Exact Name In Wait Until Keyword Succeeds": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "A2 Exact Name In Run Keyword And Return Status": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "A3 Doubled Suffix Control": {
+        "role": "guard",
+        "unresolved": 1,
+        "reasons": [
+          "keyword_not_found"
+        ]
+      }
+    },
+    "keyword_execution": {
+      "B1 Run Keywords And Run Keyword If In The Body": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "B2 Run Keywords And Run Keyword If In The Teardown": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "B3 Abbreviated Name Control": {
+        "role": "guard",
+        "unresolved": 1,
+        "reasons": [
+          "keyword_not_found"
+        ]
+      }
+    },
+    "resource_imports": {
+      "C1 Resource Imported By Relative Path": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "C2 Resource Imported Through Curdir": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "C3 Resource Not Imported Control": {
+        "role": "guard",
+        "unresolved": 1,
+        "reasons": [
+          "keyword_not_found"
+        ]
+      }
+    },
+    "resource_paths_from_variables": {
+      "D1 Resource Path From A Suite Variable": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "D2 Resource Path Through Execdir": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "D3 Resource Path From Undefined Variable Control": {
+        "role": "guard",
+        "unresolved": 1,
+        "reasons": [
+          "keyword_not_found"
+        ]
+      }
+    },
+    "transitive_resources": {
+      "E1 Inner Keyword Called Directly": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "E2 Outer Keyword Calling Inner Keyword": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "E3 Inner Keyword Without Any Import Control": {
+        "role": "guard",
+        "unresolved": 1,
+        "reasons": [
+          "keyword_not_found"
+        ]
+      }
+    },
+    "library_imports": {
+      "G1 Library Imported By Relative Path": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "G2 Library Imported Through Curdir": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "G3 Library Not Imported Control": {
+        "role": "guard",
+        "unresolved": 1,
+        "reasons": [
+          "keyword_not_found"
+        ]
+      }
+    },
+    "library_alias": {
+      "H1 Alias Prefix": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "H2 Bare Name With Alias Import": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "H3 Undefined Alias Control": {
+        "role": "guard",
+        "unresolved": 1,
+        "reasons": [
+          "keyword_not_found"
+        ]
+      }
+    },
+    "library_alias_syntax": {
+      "I1 Alias Prefix With As": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "I2 Bare Name With As Import": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "I3 Module Name Prefix Hidden By Alias Control": {
+        "role": "guard",
+        "unresolved": 1,
+        "reasons": [
+          "keyword_not_found"
+        ]
+      }
+    },
+    "prefix": {
+      "J1 Standard Library Prefix": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "J2 Resource Name Prefix": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "J3 Prefix With Missing Keyword Control": {
+        "role": "guard",
+        "unresolved": 1,
+        "reasons": [
+          "keyword_not_found"
+        ]
+      }
+    },
+    "embedded_keyword_patterns": {
+      "K1 Embedded Plain": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "K2 Embedded With Regular Expression": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "K3 Embedded Regular Expression Mismatch Control": {
+        "role": "guard",
+        "unresolved": 1,
+        "reasons": [
+          "keyword_not_found"
+        ]
+      }
+    },
+    "names": {
+      "L1 Upper Case Name": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "L2 Underscores And No Spaces": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "L3 Hyphen Is Not Ignored Control": {
+        "role": "guard",
+        "unresolved": 1,
+        "reasons": [
+          "keyword_not_found"
+        ]
+      }
+    },
+    "static_keyword_execution": {
+      "M1 Run Keyword Static Name": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "M2 Run Keyword And Ignore Error Static Name": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "M3 Run Keyword Misspelled Control": {
+        "role": "guard",
+        "unresolved": 1,
+        "reasons": [
+          "keyword_not_found"
+        ]
+      }
+    },
+    "conditional_keyword_execution": {
+      "N1 Run Keyword If With Else": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "N2 Run Keyword If With Else If And Else": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "N3 Misspelled Name In Else Branch Control": {
+        "role": "guard",
+        "unresolved": 1,
+        "reasons": [
+          "keyword_not_found"
+        ]
+      }
+    },
+    "variable_arguments": {
+      "W1 Python Variable File Without Arguments": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "W2 Python Variable File With Argument": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "W3 Name From Undefined Variable Control": {
+        "role": "must_stay_dynamic",
+        "unresolved": 1
+      }
+    },
+    "relative_resources": {
+      "P1 Resource In A Subfolder": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "P2 Resource Through A Parent Folder": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "P3 Resource Path That Does Not Exist Control": {
+        "role": "guard",
+        "unresolved": 1,
+        "reasons": [
+          "keyword_not_found"
+        ]
+      }
+    },
+    "keyword_name_slots": {
+      "Q1 Name Present In Run Keyword And Return Status": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "Q2 Name Present In Two Line Form": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "Q3 Name Dropped Path In Name Slot Control": {
+        "role": "guard",
+        "unresolved": 1,
+        "reasons": [
+          "keyword_not_found"
+        ]
+      }
+    },
+    "branch_selection": {
+      "T1 Two Literal Names Chosen By Condition": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "T2 Branch Assigned Name In A Helper": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "T3 One Branch From Environment Control": {
+        "role": "must_stay_dynamic",
+        "unresolved": 1,
+        "reasons": [
+          "dynamic_target"
+        ],
+        "expected_origin": [
+          "unmodelled_call",
+          "environment_value",
+          "undecidable_branch",
+          "unknown_input"
+        ]
+      }
+    },
+    "merge": {
+      "M1 Two Known Dicts Merged Literal Key": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "M2 Comprehension Over Merged Dicts Key From Loop": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "M3 One Operand Value From Environment Control": {
+        "role": "provenance",
+        "unresolved": 1,
+        "reasons": [
+          "dynamic_target"
+        ],
+        "expected_origin": [
+          "library_return",
+          "unsupported_evaluate",
+          "unmodelled_call",
+          "environment_value"
+        ],
+        "chain_min_links": 3
+      }
+    },
+    "nested_loops": {
+      "N1 Two Nested Loops Of Six Known Items": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "N2 Helper With Three Nested Loops Over A Known List": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "N3 Two Nested Loops Of Six Name From Environment Control": {
+        "role": "must_stay_dynamic",
+        "unresolved": 1,
+        "reasons": [
+          "dynamic_target"
+        ],
+        "expected_origin": "environment_value"
+      }
+    },
+    "library_paths": {
+      "F1 Library In A Subfolder Through Curdir": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "F2 Library Path With Parent Segment": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "F3 Library Path One Level Wrong Control": {
+        "role": "guard",
+        "unresolved": 2,
+        "reasons": [
+          "keyword_not_found",
+          "keyword_not_found"
+        ]
+      }
+    },
+    "analysis_robustness": {
+      "X1 Deep Literal Nest Calling A Helper With An Unknown Name": {
+        "role": "must_not_crash"
+      },
+      "X2 Unknown Name Through A Multi Step Chain": {
+        "role": "must_not_crash"
+      },
+      "X3 Trivial Test Control": {
+        "role": "must_not_crash"
+      },
+      "X4 Two Variable Loop Over An Unknown Or Empty Dictionary": {
+        "role": "must_not_crash"
+      },
+      "X5 Attribute Access And Condition On A Possibly None Result": {
+        "role": "must_not_crash"
+      },
+      "X6 Helper Without Steps Called In A Loop And A Condition": {
+        "role": "must_not_crash"
+      }
+    },
+    "path_joining": {
+      "P1 Slash Name From Suite Variables": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "P2 Slash Name From Local Values": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "P3 Slash Name With Environment Leaf Control": {
+        "role": "must_stay_dynamic",
+        "unresolved": 1,
+        "reasons": [
+          "dynamic_target"
+        ],
+        "expected_origin": "environment_value"
+      }
+    },
+    "static_control": {
+      "P1 Misspelled Keyword After Budget Loop": {
+        "role": "guard",
+        "unresolved": 1,
+        "reasons": [
+          "keyword_not_found"
+        ]
+      },
+      "P2 Missing Library Import After Budget Loop": {
+        "role": "guard",
+        "unresolved": 1,
+        "reasons": [
+          "keyword_not_found"
+        ]
+      },
+      "P3 Correct Names After Budget Loop Control": {
+        "role": "guard",
+        "unresolved": 0
+      }
+    },
+    "dispatch": {
+      "D1 Dispatch Over Literal Names": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "D2 Dispatch Nested Over Literal Names": {
+        "role": "fix",
+        "unresolved": 0
+      },
+      "D3 Dispatch With Environment Name Control": {
+        "role": "must_stay_dynamic",
+        "unresolved": 1,
+        "reasons": [
+          "dynamic_target"
+        ],
+        "expected_origin": "environment_value"
+      }
+    }
+  }
+}

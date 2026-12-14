@@ -1,0 +1,7 @@
+CMDS_A:
+  alpha list --all: [helper.Target Keyword A, --opt, stdin_file=a.txt]
+  beta show:
+    [helper.Target Keyword B,
+     --opt]
+  gamma:
+    - helper.Target Keyword A

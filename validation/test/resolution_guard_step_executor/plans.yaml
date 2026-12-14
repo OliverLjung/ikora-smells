@@ -1,0 +1,7 @@
+PLAN:
+  login:
+    - keyword: Target Keyword A
+      args: {x: 1}
+    - keyword: Target Keyword B
+  logout:
+    - keyword: Target Keyword B

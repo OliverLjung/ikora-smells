@@ -1,0 +1,19 @@
+CMDS_A:
+  cmd-a:
+    - Target Keyword A
+    - arg1
+  cmd-TOKEN:
+    - Target Keyword B
+    - "x-TOKEN"
+CMDS_B:
+  cmd-b:
+    - Target Keyword B
+    - opt=in.json
+GROUP_ONE:
+  - [CLI, cmd-a]
+  - [REST, /path, GET]
+GROUP_TWO:
+  - [CLI, cmd-b]
+GROUPS:
+  - GROUP_ONE
+  - GROUP_TWO

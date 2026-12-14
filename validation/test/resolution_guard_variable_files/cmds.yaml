@@ -1,0 +1,6 @@
+COMMANDS:
+  cmd-a:
+    - Target Keyword A
+  cmd-b:
+    - Target Keyword B
+    - arg1

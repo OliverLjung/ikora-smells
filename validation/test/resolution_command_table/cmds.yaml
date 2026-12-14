@@ -1,0 +1,14 @@
+CMDS_A:
+  cmd-a:
+    - Target Keyword A
+    - arg1
+CMDS_B:
+  cmd-b:
+    - Target Keyword B
+CMDS_C:
+  cmd-c:
+    - Target Keyword A
+    - opt=file.json
+OPS_A:
+  - [CLI, cmd-a]
+  - [CLI, cmd-b]

@@ -1,0 +1,4 @@
+KIND: System
+BASE: ABC
+SUFFIX: _foo
+OPTIONS: {kind: System, base: ABC, suffix: _foo}

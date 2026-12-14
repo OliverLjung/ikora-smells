@@ -1,0 +1,4 @@
+WORKDIR: tools
+script_name: do_thing
+ns: Tool
+kw: Perform Task

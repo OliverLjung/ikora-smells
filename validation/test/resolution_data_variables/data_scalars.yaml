@@ -1,0 +1,8 @@
+DIR: .
+
+# placeholders and quoted text
+VAR_ONE: ${other}
+VAR_TWO: (${list[@]})
+NAME_A: Probe Red
+SCRIPT: run.sh
+CHECK: "/bin/sh run.sh "

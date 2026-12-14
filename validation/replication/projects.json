@@ -1,0 +1,284 @@
+{
+  "replication_package": "https://github.com/kabinja/suit-smells-replication-package/tree/192dfe2544f02c8220f8d2a3861dc6e1a86b6cb4",
+  "projects": [
+    {
+      "name": "apinf",
+      "repository": "apinf/platform",
+      "folder": "tests",
+      "date": "2018-11-12T13:55:03Z",
+      "revision": "673e5b690dd7547d890f3ff509de93ccb1ed9ed0",
+      "archive_tests": 74,
+      "source": {
+        "revision": "673e5b690dd7547d890f3ff509de93ccb1ed9ed0",
+        "files": 42,
+        "sha256": "5caddd94b9a61b2c5824fdc5ff63a86e2b02faa11ac090bdbc7f21031487c00e"
+      }
+    },
+    {
+      "name": "autosleep",
+      "repository": "cloudfoundry-community/autosleep",
+      "folder": "acceptance",
+      "date": "2016-02-08T16:12:48Z",
+      "revision": "c9a23aac3738c0f73b8de51d3d0bc5ddb9f51e3a",
+      "archive_tests": 18,
+      "source": {
+        "revision": "c9a23aac3738c0f73b8de51d3d0bc5ddb9f51e3a",
+        "files": 10,
+        "sha256": "99fa82240d143c55a25de726b0c1b34f4369f35484f4e28fe333d6e82d6ad519"
+      }
+    },
+    {
+      "name": "baobablims",
+      "repository": "BaobabLims/baobab.lims",
+      "folder": "baobab/lims/tests",
+      "date": "2021-02-19T18:08:23Z",
+      "revision": "fe034776bef45ec6c3ff0c409d26d9b5486cfd62",
+      "archive_tests": 8,
+      "source": {
+        "revision": "fe034776bef45ec6c3ff0c409d26d9b5486cfd62",
+        "files": 22,
+        "sha256": "3442532afbe6d5069c3a62a81f71899f5096dc15f080ad99f378ed76531d6bb9"
+      }
+    },
+    {
+      "name": "bikalims",
+      "repository": "bikalims/bika.lims.legacy",
+      "folder": "bika/lims/tests",
+      "date": "2017-11-07T10:42:22Z",
+      "revision": "4f9104357f170e31a4e5e953b38dde6e3e2aaccf",
+      "archive_tests": 76,
+      "source": {
+        "revision": "4f9104357f170e31a4e5e953b38dde6e3e2aaccf",
+        "files": 103,
+        "sha256": "6de2ded95234433671d5ddf0fd871569c6e5f054700ff0452e536520b1a2b6a2"
+      },
+      "published_repository": "bikalims/bika.lims"
+    },
+    {
+      "name": "brasil-gov-portal",
+      "repository": "plonegovbr/brasil.gov.portal",
+      "folder": "src/brasil/gov/portal/tests/robot",
+      "date": "2019-09-04T18:07:47Z",
+      "revision": "5e2f995d835a8aad2bfb86725520ca95c6d55a66",
+      "archive_tests": 25,
+      "source": {
+        "revision": "5e2f995d835a8aad2bfb86725520ca95c6d55a66",
+        "files": 17,
+        "sha256": "4bb041748823eb862c9063addfe6e05152e3f34082900b33cbd327f227793e90"
+      }
+    },
+    {
+      "name": "collective-cover",
+      "repository": "collective/collective.cover",
+      "folder": "src/collective/cover/tests",
+      "date": "2020-10-14T14:17:01Z",
+      "revision": "be307c52a7857c5b54c4dfb15b94e33e59f16ed9",
+      "archive_tests": 24,
+      "source": {
+        "revision": "be307c52a7857c5b54c4dfb15b94e33e59f16ed9",
+        "files": 60,
+        "sha256": "5fa39d387b960b5296c63a6faaa9c00e89f73286e134faa44acdceb03795113f"
+      }
+    },
+    {
+      "name": "cumulus-ci",
+      "repository": "SFDO-Tooling/CumulusCI",
+      "folder": "cumulusci/robotframework",
+      "date": "2021-04-28T22:24:05Z",
+      "revision": "b753a9a75fd235616b5a71636c254898c3dcaf33",
+      "archive_tests": 132,
+      "source": {
+        "revision": "b753a9a75fd235616b5a71636c254898c3dcaf33",
+        "files": 44,
+        "sha256": "39feb2a14c0c8eb116f61961f2e2f816726b9877aa748352d654cef7045f4340"
+      }
+    },
+    {
+      "name": "dcache",
+      "repository": "dCache/dcache",
+      "folder": "packages/system-test/src/main/skel/share/robot",
+      "date": "2017-09-26T07:06:32Z",
+      "revision": "74ba7de921aaa69d01aed581ac8abf1049e982bd",
+      "archive_tests": 2,
+      "source": {
+        "revision": "74ba7de921aaa69d01aed581ac8abf1049e982bd",
+        "files": 4,
+        "sha256": "840711d302d5f7f343b1fd72e4fbc22029b06154aa74b0653bf8b9cf36b5d561"
+      }
+    },
+    {
+      "name": "harbor",
+      "repository": "goharbor/harbor",
+      "folder": "tests",
+      "date": "2021-04-28T02:22:16Z",
+      "revision": "afa3f6d3e4eafc8314c6a2694682dfe7ef07728a",
+      "archive_tests": 204,
+      "source": {
+        "revision": "afa3f6d3e4eafc8314c6a2694682dfe7ef07728a",
+        "files": 336,
+        "sha256": "f3106830cd7192d68bb8bddcbf7d96a945c2e21265ed2906daa466583dbd2d79"
+      }
+    },
+    {
+      "name": "ifs",
+      "repository": "InnovateUKGitHub/innovation-funding-service",
+      "folder": "robot-tests/IFS_acceptance_tests",
+      "date": "2016-08-23T10:35:50Z",
+      "revision": "1d2272244ef18059ddd8fd99e4ee7d6c6877d8ec",
+      "archive_tests": 488,
+      "source": {
+        "revision": "1d2272244ef18059ddd8fd99e4ee7d6c6877d8ec",
+        "files": 83,
+        "sha256": "3dfed7ccd5460a3ecff627b25952fee98ce2b2cbcf86686495327febf0d98490"
+      },
+      "upstream_parse_failure": {
+        "file": "tests/04__Comp_Admin/03__Competition_setup/02__Create_new_competition.robot",
+        "exception": "java.util.NoSuchElementException"
+      }
+    },
+    {
+      "name": "litex",
+      "repository": "timvideos/litex-buildenv",
+      "folder": "tests",
+      "date": "2020-08-26T08:11:33Z",
+      "revision": "7163ceb0613bbd5097641b7b0c3f69f33ea4150b",
+      "archive_tests": 5,
+      "source": {
+        "revision": "7163ceb0613bbd5097641b7b0c3f69f33ea4150b",
+        "files": 6,
+        "sha256": "da213372d21a7fa00d7205747dad3fac84e7d5070dd5c363895bfc0f80d062bf"
+      }
+    },
+    {
+      "name": "mms-alfresco",
+      "repository": "Open-MBEE/mms-alfresco",
+      "folder": "mms-ent/runner/src/test/robotframework",
+      "date": "2018-08-30T16:56:32Z",
+      "revision": "42c768c3bf14b6dfc14fb7e097b3009aacd1ad2d",
+      "archive_tests": 155,
+      "source": {
+        "revision": "42c768c3bf14b6dfc14fb7e097b3009aacd1ad2d",
+        "files": 270,
+        "sha256": "e188c078476b8228ddf7207867ab247800b09ca8eddbe2a391a37ceacade52b7"
+      }
+    },
+    {
+      "name": "mu-plus",
+      "repository": "microsoft/mu_plus",
+      "folder": "DfciPkg/UnitTests/DfciTests",
+      "date": "2021-04-14T00:51:24Z",
+      "revision": "d7df3a31ee49e8b8ecb53bbdf99ec05b7a96f7a8",
+      "archive_tests": 79,
+      "source": {
+        "revision": "d7df3a31ee49e8b8ecb53bbdf99ec05b7a96f7a8",
+        "files": 94,
+        "sha256": "e85abf108427c6d36fc4a78fd91e0dbab7f12dc2c66984c540c4a15bd060aecd"
+      },
+      "branch": "archived/release/202008"
+    },
+    {
+      "name": "mystamps",
+      "repository": "php-coder/mystamps",
+      "folder": "src/test/robotframework",
+      "date": "2021-01-31T16:06:05Z",
+      "revision": "9a378b8fa3f4597ee01410bd97754b7554c62180",
+      "archive_tests": 212,
+      "source": {
+        "revision": "9a378b8fa3f4597ee01410bd97754b7554c62180",
+        "files": 66,
+        "sha256": "f9bb493a3b9fc1ee4a457fbc69605e8fae0d05d0552ef798e12ff988a779180e"
+      }
+    },
+    {
+      "name": "ozone",
+      "repository": "apache/ozone",
+      "folder": "hadoop-ozone/dist/src/main/smoketest",
+      "date": "2021-04-22T14:12:10Z",
+      "revision": "fb3dee83d85d383bb00d3f5093b7902f2f4f5943",
+      "archive_tests": 231,
+      "source": {
+        "revision": "fb3dee83d85d383bb00d3f5093b7902f2f4f5943",
+        "files": 81,
+        "sha256": "cb58a69c20a9d3dad816ff7f5dc426f6818087877e30de964610db154af4e779"
+      }
+    },
+    {
+      "name": "plone-intranet",
+      "repository": "ploneintranet/ploneintranet",
+      "folder": "src/ploneintranet/suite/tests",
+      "date": "2017-09-22T13:55:37Z",
+      "revision": "4f9ba744b5b636602ce5625c4a98f301d06bbeca",
+      "archive_tests": 213,
+      "source": {
+        "revision": "4f9ba744b5b636602ce5625c4a98f301d06bbeca",
+        "files": 41,
+        "sha256": "1ba0e0fc1c3ca8933e713172e9ddc4eff3220ac31f3aaa3ad85a68c426594257"
+      }
+    },
+    {
+      "name": "plone",
+      "repository": "plone/Products.CMFPlone",
+      "folder": "Products/CMFPlone/tests/robot",
+      "date": "2021-04-22T15:32:10Z",
+      "revision": "32f84879fe49a033f616f817dad655319365fe26",
+      "archive_tests": 183,
+      "source": {
+        "revision": "32f84879fe49a033f616f817dad655319365fe26",
+        "files": 42,
+        "sha256": "c73361fa3df063c6984df7c5e442c6e01baeba41e710fe20b1a47f189df18935"
+      }
+    },
+    {
+      "name": "rspamd",
+      "repository": "rspamd/rspamd",
+      "folder": "test/functional/cases",
+      "date": "2021-04-29T08:31:59Z",
+      "revision": "8a2ba3a5c355209ac8db01bcf036ceb911f81258",
+      "archive_tests": 428,
+      "source": {
+        "revision": "8a2ba3a5c355209ac8db01bcf036ceb911f81258",
+        "files": 74,
+        "sha256": "8dec4cf9f311b2afc59225403ea08d51fb1000786d954bb943b5e555edbfea02"
+      },
+      "support": {
+        "test/functional/lib": {
+          "revision": "8a2ba3a5c355209ac8db01bcf036ceb911f81258",
+          "files": 4,
+          "sha256": "7409237f11830291b2467614e209c84c0a4deeff75b92a2289a0982883f69f43"
+        }
+      }
+    },
+    {
+      "name": "rubix",
+      "repository": "qubole/rubix",
+      "folder": "rubix-tests/src/test/robotframework",
+      "date": "2020-04-16T18:04:23Z",
+      "revision": "f51ca6acd2845c3873bb6a562a9d86780e93546b",
+      "archive_tests": 10,
+      "source": {
+        "revision": "f51ca6acd2845c3873bb6a562a9d86780e93546b",
+        "files": 15,
+        "sha256": "c1df187757da8429854f464b3ef0515fcf37d2ae18b2403cca95421a2eeafdee"
+      }
+    },
+    {
+      "name": "testlink",
+      "repository": "orenault/TestLink-API-Python-client",
+      "folder": "robot",
+      "date": "2018-07-06T10:17:12Z",
+      "revision": "0b843e3c8d15c60f0ded8f7cb983a423c0e29836",
+      "archive_tests": 12,
+      "source": {
+        "revision": "0b843e3c8d15c60f0ded8f7cb983a423c0e29836",
+        "files": 7,
+        "sha256": "ea2737fb85cb9799f976c1d2c28074e81d57d42efdc457996491379f33a6a51a"
+      }
+    }
+  ],
+  "unavailable_sources": [
+    {
+      "name": "bgl",
+      "reason": "The industrial archive contains results and does not include test source or a public checkout."
+    }
+  ]
+}
